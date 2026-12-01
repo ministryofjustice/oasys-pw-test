@@ -29,6 +29,7 @@ export function createAssessmentInputParams(assessment: OgrsAssessment, datePara
 
     const o6_8Lookup = utils.lookupInteger('6.8', assessment.qaData)
     const o6_8 = o6_8Lookup === undefined ? null : o6_8Lookup === null ? 3 : o6_8Lookup
+    const o1_38 = oasysDateTime.stringToDate(utils.lookupString('1.38', assessment.qaData))
 
     const result = {
 
@@ -49,9 +50,9 @@ export function createAssessmentInputParams(assessment: OgrsAssessment, datePara
         DATE_RECENT_SEXUAL_OFFENCE: oasysDateTime.stringToDate(utils.lookupString('1.33', assessment.qaData)),
         CURR_SEX_OFF_MOTIVATION: q141(utils.lookupString('1.30', assessment.qaData), utils.lookupString(after6_26 ? '1.41' : '1.31', assessment.qaData, utils.yesNoToYNLookup), assessment.offence, assessment.additionalOffences),
         MOST_RECENT_OFFENCE: oasysDateTime.stringToDate(utils.lookupString('1.43', assessment.qaData)),
-        COMMUNITY_DATE: assessment.prisonInd == 'C' && after7_10 && !after7_12
+        COMMUNITY_DATE: assessment.prisonInd == 'C' && after7_10 && !after7_12 && !o1_38
             ? oasysDateTime.testStartDate
-            : oasysDateTime.stringToDate(utils.lookupString('1.38', assessment.qaData)),
+            : o1_38,
         ONE_POINT_THIRTY: utils.lookupString('1.30', assessment.qaData, utils.yesNoToYNLookup),
         TWO_POINT_TWO: q22(utils.lookupString('2.2_V2_WEAPON', assessment.qaData), utils.lookupString('2.2', assessment.qaData), after6_35),
         THREE_POINT_FOUR: utils.lookupIntegerMissingAs0('3.4', assessment.qaData),

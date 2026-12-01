@@ -25,7 +25,7 @@ export function createCsrpInputParams(csrp: OgrsCsrp): OgrsInputParams {
         DATE_RECENT_SEXUAL_OFFENCE: csrp.s1_33_date_recent_sex_offence,
         CURR_SEX_OFF_MOTIVATION: q141(csrp.s1_30_sexual_element, csrp.s1_41_current_sexual_mot, csrp.offence),
         MOST_RECENT_OFFENCE: csrp.s1_43_last_offence_date,
-        COMMUNITY_DATE: csrp.prisonInd == 'C' && after7_10 && !after7_12
+        COMMUNITY_DATE: csrp.prisonInd == 'C' && after7_10 && !after7_12 && !csrp.s1_38_community_date
             ? oasysDateTime.testStartDate
             : csrp.s1_38_community_date,
         ONE_POINT_THIRTY: lookupValue(csrp.s1_30_sexual_element, utils.yesNoToYNLookup),

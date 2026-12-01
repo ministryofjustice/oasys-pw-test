@@ -305,7 +305,7 @@ export function pniCalc(pniParams: PniParams): PniCalcResult {
     }
 
     result.missingFields = result.pniCalculation == 'O' ? missingFields.join('\n') : ''
-    if (result.missingFields && missingFields[0] != '1.30 Have they ever committed a sexual or sexually motivated offence?') {
+    if (result.missingFields && missingFields[0] != '1.30 Have they ever committed a sexual or sexually motivated offence?' && missingFields[0][0] != '\n') {
         result.missingFields = `\n${result.missingFields}`
     }
     result.apiMissingFields = result.pniCalculation == 'O' ? missingFields : null

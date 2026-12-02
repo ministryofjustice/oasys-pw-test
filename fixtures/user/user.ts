@@ -23,9 +23,9 @@ export class User {
     readonly admin = new TestUser(this, { username: 'AUTOADMIN', forename1: 'Autotest', surname: 'ADMIN' })
     readonly adminProfiles: { provider: string, frameworkRole: FrameworkRole, defaultCountersigner: TestUser, roles: string[] }[] = [
         { provider: providers.prob.nonSan, frameworkRole: null, defaultCountersigner: null, roles: ['Sys Admin (Central)'] },
-        { provider: providers.prob.san, frameworkRole: null, defaultCountersigner: null, roles: ['Sys Admin (Central)'] },
+        { provider: providers.prob.san, frameworkRole: null, defaultCountersigner: null, roles: ['Sys Admin (Central)', 'San Service', 'Trainer', 'SP Service'] },
         { provider: providers.pris.nonSan, frameworkRole: null, defaultCountersigner: null, roles: ['Sys Admin (Central)'] },
-        { provider: providers.pris.san, frameworkRole: null, defaultCountersigner: null, roles: ['Sys Admin (Central)'] },
+        { provider: providers.pris.san, frameworkRole: null, defaultCountersigner: null, roles: ['Sys Admin (Central)', 'San Service', 'Trainer', 'SP Service'] },
     ]
 
     async adhocLogin(username: string, password: string, provider?: string) {

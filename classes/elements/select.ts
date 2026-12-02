@@ -14,8 +14,12 @@ export class Select<T extends string> {
 
     async setValue(value: T) {
 
-        await this.selector.click()
-        await this.selector.selectOption(value as string)
+        if (!value) {
+            await this.setValueByIndex(0)
+        } else {
+            await this.selector.click()
+            await this.selector.selectOption(value as string)
+        }
     }
 
     async setValueByIndex(index: number) {

@@ -168,7 +168,7 @@ export class V4TimelineAssessment {
         } else {
             delete this.partcompStatus
         }
-        if (['LOCKED_INCOMPLETE', 'COMPLETE'].includes(this.status)) {
+        if (['LOCKED_INCOMPLETE', 'COMPLETE', 'GUILLOTINED'].includes(this.status)) {
             this.completedDate = dbAssessment.completedDate
         } else {
             delete this.completedDate

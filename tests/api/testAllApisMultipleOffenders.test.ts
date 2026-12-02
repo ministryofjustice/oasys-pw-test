@@ -35,6 +35,8 @@ const testDataIssues = [
     `'X778253'`,  // SAN issue
     `'R698334'`,  // OASYS 1 assessment
     `'E530075'`,  // control character issues
+    `'E453292'`,  // 1.29 date format
+    `'S711921'`,  // 1.29 date format
 ]
 
 for (let i = 0; i < dateConditions.length; i++) {

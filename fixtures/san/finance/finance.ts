@@ -4,6 +4,7 @@ import { Page2 } from './page2'
 import { Page3 } from './page3'
 import { Page4 } from './page4'
 import { Page5 } from './page5'
+import { Page6 } from './page6'
 import { PractitionerAnalysis } from '../pages'
 
 
@@ -17,6 +18,7 @@ export class Finance extends BaseSanSection {
     readonly page3 = new Page3(this.page)
     readonly page4 = new Page4(this.page)
     readonly page5 = new Page5(this.page)
+    readonly page6 = new Page6(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
     async populateMinimal() {

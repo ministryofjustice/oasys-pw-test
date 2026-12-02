@@ -103,7 +103,7 @@ for (const mode of ['community', 'custody']) {
         await san.gotoSan('health', true)
         await san.health.saveAndContinue()
         await san.health.saveAndContinue()
-        await san.health.wantChanges.setValue('madeChanges')
+        await san.health.page3.wantChanges.setValue('madeChanges')
         await san.health.saveAndContinue()
         await san.returnToOASys()
 

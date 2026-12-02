@@ -7,6 +7,7 @@ import { Page5 } from './page5'
 import { Page6 } from './page6'
 import { Page7 } from './page7'
 import { Page8 } from './page8'
+import { Page9 } from './page9'
 import { PractitionerAnalysis } from '../pages'
 
 
@@ -23,6 +24,7 @@ export class Relationships extends BaseSanSection {
     readonly page6 = new Page6(this.page)
     readonly page7 = new Page7(this.page)
     readonly page8 = new Page8(this.page)
+    readonly page9 = new Page9(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
     async populateMinimal() {
@@ -36,7 +38,7 @@ export class Relationships extends BaseSanSection {
         await this.saveAndContinue()
         await this.page7.populateMinimal()
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page9.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()
@@ -59,7 +61,7 @@ export class Relationships extends BaseSanSection {
         await this.page3.currentFamilyRelationship.setValue('mixed')
         await this.page3.childhoodExperience.setValue('mixed')
         await this.page3.behaviouralProblems.setValue('yes')
-        await this.page3.partOfGroups.setValue('Some groups')
+        await this.page3.partOfGroups.setValue('yes')
         await this.page3.inARelationship.setValue('no')
         await this.page3.happyWithStatus.setValue('unhappy')
         await this.page3.history.setValue('mixed')
@@ -68,7 +70,7 @@ export class Relationships extends BaseSanSection {
         await this.saveAndContinue()
         await this.page7.domesticAbuseVictim.setValue('no')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('wantToChange')
+        await this.page9.wantChanges.setValue('wantToChange')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateWithRiskOfHarm()
@@ -84,7 +86,7 @@ export class Relationships extends BaseSanSection {
         await this.page3.currentFamilyRelationship.setValue('mixed')
         await this.page3.childhoodExperience.setValue('mixed')
         await this.page3.behaviouralProblems.setValue('yes')
-        await this.page3.partOfGroups.setValue('Some groups')
+        await this.page3.partOfGroups.setValue('yes')
         await this.page3.inARelationship.setValue('no')
         await this.page3.happyWithStatus.setValue('someConcerns')
         await this.page3.history.setValue('unstable')
@@ -99,7 +101,7 @@ export class Relationships extends BaseSanSection {
         await this.saveAndContinue()
         await this.page7.domesticAbuseVictim.setValue('no')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('wantToChange')
+        await this.page9.wantChanges.setValue('wantToChange')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()

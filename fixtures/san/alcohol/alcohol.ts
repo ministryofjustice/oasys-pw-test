@@ -2,6 +2,7 @@ import { BaseSanSection } from '../sanSection'
 import { Page1 } from './page1'
 import { Page2 } from './page2'
 import { Page3 } from './page3'
+import { Page4 } from './page4'
 import { PractitionerAnalysis } from '../pages'
 
 
@@ -13,6 +14,8 @@ export class Alcohol extends BaseSanSection {
     readonly page1 = new Page1(this.page)
     readonly page2 = new Page2(this.page)
     readonly page3 = new Page3(this.page)
+    readonly page4 = new Page4(this.page)
+
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
     async populateMinimal() {
@@ -35,7 +38,7 @@ export class Alcohol extends BaseSanSection {
         await this.saveAndContinue()
         await this.page3.anythingHelped.setValue('no')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page4.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()

@@ -84,7 +84,7 @@ for (const mode of ['community', 'custody']) {
         await san.alcohol.page2.populateMinimal()
         await san.alcohol.saveAndContinue()
         await san.alcohol.page3.anythingHelped.setValue('no')
-        await san.alcohol.wantChanges.setValue('madeChanges')
+        await san.alcohol.page4.wantChanges.setValue('madeChanges')
         await san.alcohol.saveAndContinue()
         await san.returnToOASys()
 

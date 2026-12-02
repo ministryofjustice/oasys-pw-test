@@ -16,6 +16,7 @@ import { Health } from './health/health'
 import { Relationships } from './relationships/relationships'
 import { Thinking } from './thinking/thinking'
 import { OffenceAnalysis } from './offenceAnalysis/offenceAnalysis'
+import { localSanUrl } from 'localSettings'
 
 
 export class San {
@@ -172,6 +173,20 @@ export class San {
         }
     }
 
+    async launchLocalSan(section: SanSection = null) {
+
+        await this.page.goto(localSanUrl)
+        await this.page.getByRole('button', { name: 'Start session' }).first().click()
+        await this.page.getByRole('combobox', { name: 'Service to open' }).selectOption({ index: 1 })
+        await this.page.getByRole('button', { name: 'Generate link' }).first().click()
+        await this.landingPage.confirmCheck.setValue(true)
+        await this.landingPage.confirm.click()
+
+        if (section) {
+            await this[section].goto()
+        }
+    }
+
     /**
      * Navigates to the SAN assessment in readonly mode (no landingPage), assuming you are somewhere in the OASys assessment.
      * 
@@ -192,7 +207,7 @@ export class San {
      */
     async returnToOASys() {
 
-        await this.page.getByRole('button', {name: 'Return to OASys'}).first().click()
+        await this.page.getByRole('button', { name: 'Return to OASys' }).first().click()
         await waitForPageUpdate(this.page)
     }
 

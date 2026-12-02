@@ -81,7 +81,9 @@ for (const mode of ['community', 'custody']) {
                 await san.offenceAnalysis.page1.victimTargetedDetails.setValue('Victim targeted details')
             }
             await san.offenceAnalysis.saveAndContinue()
-            await san.offenceAnalysis.change()
+            if (test.ref > 2) {
+                await san.offenceAnalysis.change()
+            }
 
             // Set values on SAN, return to OASys and check the results
             await scenario(test, san)

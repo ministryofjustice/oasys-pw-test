@@ -2,6 +2,7 @@ import { BaseSanSection } from '../sanSection'
 import { Page1 } from './page1'
 import { Page2 } from './page2'
 import { Page3 } from './page3'
+import { Page4 } from './page4'
 import { PractitionerAnalysis } from '../pages'
 
 
@@ -13,6 +14,7 @@ export class Thinking extends BaseSanSection {
     readonly page1 = new Page1(this.page)
     readonly page2 = new Page2(this.page)
     readonly page3 = new Page3(this.page)
+    readonly page4 = new Page4(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
     async populateMinimal(params?: SanPopulationParams) {
@@ -49,7 +51,7 @@ export class Thinking extends BaseSanSection {
         await this.page1.acceptSupervision.setValue('no')
         await this.page1.supportCriminalBehaviour.setValue('no')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page4.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         if (!params?.o1_30Yes) {
             await this.page2.riskOfSexualHarm.setValue('yes')
@@ -78,7 +80,7 @@ export class Thinking extends BaseSanSection {
         await this.page1.acceptSupervision.setValue('no')
         await this.page1.supportCriminalBehaviour.setValue('no')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page4.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.page2.riskOfSexualHarm.setValue('no')
         await this.saveAndContinue()
@@ -105,7 +107,7 @@ export class Thinking extends BaseSanSection {
         await this.page1.acceptSupervision.setValue('no')
         await this.page1.supportCriminalBehaviour.setValue('yes')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page4.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         if (!params?.o1_30Yes) {
             await this.page2.riskOfSexualHarm.setValue('yes')
@@ -137,7 +139,7 @@ export class Thinking extends BaseSanSection {
         await this.page1.acceptSupervision.setValue('no')
         await this.page1.supportCriminalBehaviour.setValue('yes')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page4.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.page2.riskOfSexualHarm.setValue('no')
         await this.saveAndContinue()

@@ -3,6 +3,7 @@ import { Page1 } from './page1'
 import { Page2 } from './page2'
 import { Page3 } from './page3'
 import { Page4 } from './page4'
+import { Page5 } from './page5'
 import { PractitionerAnalysis } from '../pages'
 
 
@@ -15,6 +16,7 @@ export class Employment extends BaseSanSection {
     readonly page2 = new Page2(this.page)
     readonly page3 = new Page3(this.page)
     readonly page4 = new Page4(this.page)
+    readonly page5 = new Page5(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
     async populateMinimal() {
@@ -24,7 +26,7 @@ export class Employment extends BaseSanSection {
         await this.saveAndContinue()
         await this.page3.populateMinimal()
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page5.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()
@@ -43,7 +45,7 @@ export class Employment extends BaseSanSection {
         await this.page4.readingLevel.setValue('some')
         await this.page4.numeracyLevel.setValue('some')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page5.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
     }
 
@@ -62,7 +64,7 @@ export class Employment extends BaseSanSection {
         await this.page3.skills.setValue('yes')
         await this.page3.difficulties.setValue(['none'])
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page5.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()

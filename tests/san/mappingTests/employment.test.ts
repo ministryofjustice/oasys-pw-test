@@ -53,18 +53,18 @@ for (const mode of ['community', 'custody']) {
             { ref: 5, employmentStatus: 'unavailable', everHadAJob: 'no', employmentHistory: null, anyQual: null, skills: null, difficulties: null, readingLevel: null, writingLevel: null, numeracyLevel: null },
             { ref: 6, employmentStatus: 'unemployed', everHadAJob: 'yes', employmentHistory: null, anyQual: null, skills: null, difficulties: null, readingLevel: null, writingLevel: null, numeracyLevel: null },
             { ref: 7, employmentStatus: 'unemployed', everHadAJob: 'no', employmentHistory: null, anyQual: 'no', skills: 'no', difficulties: ['reading', 'writing', 'numeracy'], readingLevel: null, writingLevel: null, numeracyLevel: null },
-            { ref: 8, employmentStatus: 'employed', everHadAJob: null, employmentHistory: 'continuous', anyQual: 'yes', skills: 'yes', difficulties: ['none'], readingLevel: null, writingLevel: null, numeracyLevel: null },
-            { ref: 9, employmentStatus: 'retired', everHadAJob: null, employmentHistory: 'generallyEmployed', anyQual: 'no', skills: 'no', difficulties: ['reading'], readingLevel: 'some', writingLevel: null, numeracyLevel: null },
-            { ref: 10, employmentStatus: 'unavailable', everHadAJob: 'yes', employmentHistory: 'unstable', anyQual: 'yes', skills: 'some', difficulties: ['writing'], readingLevel: null, writingLevel: 'some', numeracyLevel: null },
-            { ref: 11, employmentStatus: 'unavailable', everHadAJob: 'no', employmentHistory: null, anyQual: 'no', skills: 'yes', difficulties: ['numeracy'], readingLevel: null, writingLevel: null, numeracyLevel: 'some' },
+            { ref: 8, employmentStatus: 'employed', everHadAJob: null, employmentHistory: 'continuous', anyQual: 'no', skills: 'yes', difficulties: ['none'], readingLevel: null, writingLevel: null, numeracyLevel: null },
+            { ref: 9, employmentStatus: 'retired', everHadAJob: null, employmentHistory: 'generallyEmployed', anyQual: 'no', skills: null, difficulties: ['reading'], readingLevel: 'some', writingLevel: null, numeracyLevel: null },
+            { ref: 10, employmentStatus: 'unavailable', everHadAJob: 'yes', employmentHistory: 'unstable', anyQual: 'no', skills: 'some', difficulties: ['writing'], readingLevel: null, writingLevel: 'some', numeracyLevel: null },
+            { ref: 11, employmentStatus: 'unavailable', everHadAJob: 'no', employmentHistory: null, anyQual: 'yes', skills: 'yes', difficulties: ['numeracy'], readingLevel: null, writingLevel: null, numeracyLevel: 'some' },
             { ref: 12, employmentStatus: 'unemployed', everHadAJob: 'yes', employmentHistory: 'unknown', anyQual: 'yes', skills: 'no', difficulties: ['reading', 'writing'], readingLevel: 'significant', writingLevel: 'some', numeracyLevel: null },
-            { ref: 13, employmentStatus: 'unemployed', everHadAJob: 'no', employmentHistory: null, anyQual: 'no', skills: 'some', difficulties: ['reading', 'numeracy'], readingLevel: 'some', writingLevel: null, numeracyLevel: 'significant' },
+            { ref: 13, employmentStatus: 'unemployed', everHadAJob: 'no', employmentHistory: null, anyQual: 'yes', skills: 'some', difficulties: ['reading', 'numeracy'], readingLevel: 'some', writingLevel: null, numeracyLevel: 'significant' },
             { ref: 14, employmentStatus: 'employed', everHadAJob: null, employmentHistory: 'unstable', anyQual: 'yes', skills: 'yes', difficulties: ['writing', 'numeracy'], readingLevel: null, writingLevel: 'significant', numeracyLevel: 'some' },
-            { ref: 15, employmentStatus: 'retired', everHadAJob: null, employmentHistory: 'unknown', anyQual: 'no', skills: 'no', difficulties: ['reading', 'writing', 'numeracy'], readingLevel: 'significant', writingLevel: 'significant', numeracyLevel: 'significant' },
-            { ref: 16, employmentStatus: 'unavailable', everHadAJob: 'yes', employmentHistory: 'continuous', anyQual: 'yes', skills: 'some', difficulties: ['reading', 'writing'], readingLevel: 'some', writingLevel: 'significant', numeracyLevel: null },
-            { ref: 17, employmentStatus: 'unavailable', everHadAJob: 'no', employmentHistory: null, anyQual: 'no', skills: 'yes', difficulties: ['reading', 'numeracy'], readingLevel: 'significant', writingLevel: null, numeracyLevel: 'some' },
-            { ref: 18, employmentStatus: 'unemployed', everHadAJob: 'yes', employmentHistory: 'generallyEmployed', anyQual: 'yes', skills: 'no', difficulties: ['writing', 'numeracy'], readingLevel: null, writingLevel: 'some', numeracyLevel: 'significant' },
-            { ref: 19, employmentStatus: 'unemployed', everHadAJob: 'no', employmentHistory: null, anyQual: 'no', skills: 'some', difficulties: ['reading', 'writing', 'numeracy'], readingLevel: 'some', writingLevel: 'some', numeracyLevel: 'some' },
+            { ref: 15, employmentStatus: 'retired', everHadAJob: null, employmentHistory: 'unknown', anyQual: 'unknown', skills: null, difficulties: ['reading', 'writing', 'numeracy'], readingLevel: 'significant', writingLevel: 'significant', numeracyLevel: 'significant' },
+            { ref: 16, employmentStatus: 'unavailable', everHadAJob: 'yes', employmentHistory: 'continuous', anyQual: 'unknown', skills: 'some', difficulties: ['reading', 'writing'], readingLevel: 'some', writingLevel: 'significant', numeracyLevel: null },
+            { ref: 17, employmentStatus: 'unavailable', everHadAJob: 'no', employmentHistory: null, anyQual: 'unknown', skills: 'yes', difficulties: ['reading', 'numeracy'], readingLevel: 'significant', writingLevel: null, numeracyLevel: 'some' },
+            { ref: 18, employmentStatus: 'unemployed', everHadAJob: 'yes', employmentHistory: 'generallyEmployed', anyQual: 'unknown', skills: 'no', difficulties: ['writing', 'numeracy'], readingLevel: null, writingLevel: 'some', numeracyLevel: 'significant' },
+            { ref: 19, employmentStatus: 'unemployed', everHadAJob: 'no', employmentHistory: null, anyQual: 'unknown', skills: 'some', difficulties: ['reading', 'writing', 'numeracy'], readingLevel: 'some', writingLevel: 'some', numeracyLevel: 'some' },
         ]
 
 
@@ -95,7 +95,7 @@ for (const mode of ['community', 'custody']) {
         await san.employment.page1.populateMinimal()
         await san.employment.saveAndContinue()
         await san.employment.page3.populateMinimal()
-        await san.employment.wantChanges.setValue('madeChanges')
+        await san.employment.page5.wantChanges.setValue('madeChanges')
         await san.employment.saveAndContinue()
         await san.returnToOASys()
 
@@ -117,8 +117,13 @@ async function scenario(test: TestCase, san: San) {
         await san.employment.saveAndContinue()
     }
 
-    if (test.anyQual) {
+    if (test.employmentHistory) {
+        await san.employment.page3.employmentHistory.setValue(test.employmentHistory)
+        await san.employment.page3.additionalCommitments.setValue(['none'])
         await san.employment.page3.anyQual.setValue(test.anyQual)
+        if (test.anyQual == 'yes') {
+            await san.employment.page3.qualDetails.setValue('details')
+        }
         await san.employment.page3.skills.setValue(test.skills)
         await san.employment.page3.difficulties.setValue(test.difficulties)
         await san.employment.saveAndContinue()

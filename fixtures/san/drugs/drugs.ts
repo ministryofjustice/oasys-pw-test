@@ -6,6 +6,7 @@ import { Page3 } from './page3'
 import { Page4 } from './page4'
 import { Page5 } from './page5'
 import { Page6 } from './page6'
+import { Page7 } from './page7'
 import { PractitionerAnalysis } from '../pages'
 
 
@@ -21,6 +22,7 @@ export class Drugs extends BaseSanSection {
     readonly page4 = new Page4(this.page)
     readonly page5 = new Page5(this.page)
     readonly page6 = new Page6(this.page)
+    readonly page7 = new Page7(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
     async populateMinimal() {
@@ -58,7 +60,7 @@ export class Drugs extends BaseSanSection {
         await this.page6.treatment.setValue('no')
         await this.page6.motivatedToStop.setValue('motivated')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page7.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()
@@ -88,7 +90,7 @@ export class Drugs extends BaseSanSection {
         await this.page6.treatment.setValue('no')
         await this.page6.motivatedToStop.setValue('someMotivation')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('notAnswering')
+        await this.page7.wantChanges.setValue('notAnswering')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()

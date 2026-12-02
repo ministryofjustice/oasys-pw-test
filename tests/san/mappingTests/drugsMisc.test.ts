@@ -104,7 +104,7 @@ for (const mode of ['community', 'custody']) {
 
         // Complete everything needed for PA
         await san.gotoSan('drugs', true)
-        await san.drugs.wantChanges.setValue('madeChanges')
+        await san.drugs.page7.wantChanges.setValue('madeChanges')
         await san.drugs.saveAndContinue()
         await san.returnToOASys()
 

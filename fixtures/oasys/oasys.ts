@@ -104,6 +104,7 @@ export class Oasys {
 
     async screenshot() {
 
+        await this.page.waitForTimeout(250)
         const path = `playwright-report/${Temporal.Now.plainTimeISO().toString().replaceAll('/', '-').replaceAll(':', '.')}.png`
         const screenshot = await this.page.screenshot({ path: path, fullPage: true })
         await this.testInfo.attach(path, { body: screenshot, contentType: 'image/png' })

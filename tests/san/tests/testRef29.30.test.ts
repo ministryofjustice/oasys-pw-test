@@ -134,7 +134,7 @@ test('SAN integration - test ref 29/30', async ({ oasys, user, signing, offender
     await san.thinking.page1.acceptSupervision.setValue('no')
     await san.thinking.page1.supportCriminalBehaviour.setValue('yes')
     await san.thinking.saveAndContinue()
-    await san.thinking.wantChanges.setValue('madeChanges')
+    await san.thinking.page4.wantChanges.setValue('madeChanges')
     await san.thinking.saveAndContinue()
     await san.thinking.saveAndContinue()
     await san.thinking.page3.emotionalIntimacy.setValue('yes')

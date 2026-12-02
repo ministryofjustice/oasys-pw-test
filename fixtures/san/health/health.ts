@@ -1,6 +1,7 @@
 import { BaseSanSection } from '../sanSection'
 import { Page1 } from './page1'
 import { Page2 } from './page2'
+import { Page3 } from './page3'
 import { PractitionerAnalysis } from '../pages'
 
 
@@ -11,6 +12,7 @@ export class Health extends BaseSanSection {
 
     readonly page1 = new Page1(this.page)
     readonly page2 = new Page2(this.page)
+    readonly page3 = new Page3(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
     async populateMinimal() {
@@ -20,7 +22,7 @@ export class Health extends BaseSanSection {
         await this.saveAndContinue()
         await this.page2.populateMinimal()
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page3.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()
@@ -52,7 +54,7 @@ export class Health extends BaseSanSection {
         await this.page2.selfHarmedDetails.setValue('Details')
         await this.page2.suicide.setValue('no')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page3.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateWithRiskOfHarm()
@@ -75,7 +77,7 @@ export class Health extends BaseSanSection {
         await this.page2.suicide.setValue('yes')
         await this.page2.suicideDetails.setValue('Details')
         await this.saveAndContinue()
-        await this.wantChanges.setValue('madeChanges')
+        await this.page3.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()

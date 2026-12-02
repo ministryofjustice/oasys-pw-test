@@ -125,7 +125,7 @@ for (const mode of ['community', 'custody']) {
         await san.relationships.saveAndContinue()
         await san.relationships.page7.populateMinimal()
         await san.relationships.saveAndContinue()
-        await san.relationships.wantChanges.setValue('madeChanges')
+        await san.relationships.page9.wantChanges.setValue('madeChanges')
         await san.relationships.saveAndContinue()
 
         await san.returnToOASys()
@@ -139,6 +139,13 @@ for (const mode of ['community', 'custody']) {
 async function scenario(test: TestCase, san: San) {
 
     await san.relationships.page1.anyChildren.setValue(test.page1.anyChildren)
+    if (test.page1.anyChildren.includes('yesLiveWith')) {
+        await san.relationships.page1.childrenLiveWithDetails.setValue('some details')
+    }
+    if (test.page1.anyChildren.includes('yesLiveElsewhere')) {
+        await san.relationships.page1.childrenLiveElsewhereDetails.setValue('some details')
+    }
+
     await san.relationships.saveAndContinue()
     if (test.page2) {
         if (sanMode == 'custody') {
@@ -152,7 +159,7 @@ async function scenario(test: TestCase, san: San) {
         await san.relationships.page3.currentFamilyRelationship.setValue(test.page3.currentFamilyRelationship)
         await san.relationships.page3.childhoodExperience.setValue(test.page3.childhoodExperience)
         await san.relationships.page3.behaviouralProblems.setValue(test.page3.behaviouralProblems)
-        await san.relationships.page3.partOfGroups.setValue('Some groups')
+        await san.relationships.page3.partOfGroups.setValue('yes')
         await san.relationships.page3.inARelationship.setValue(test.page3.inARelationship)
         await san.relationships.page3.happyWithStatus.setValue(test.page3.happyWithStatus)
         await san.relationships.page3.history.setValue(test.page3.history)
@@ -162,8 +169,16 @@ async function scenario(test: TestCase, san: San) {
             await san.relationships.saveAndContinue()
             if (test.page5) {
                 await san.relationships.page5.domesticAbusePerpetratorType.setValue(test.page5.domesticAbusePerpetratorType)
-                await san.relationships.saveAndContinue()
-                if (test.page5.domesticAbusePerpetratorType.includes('partner')) {
+                if (test.page5.domesticAbusePerpetratorType?.includes('partner')) {
+                    await san.relationships.page5.partnerPerpetratorDetails.setValue('some details')
+                    await san.relationships.page5.controlling.setValue('no')
+                    await san.relationships.saveAndContinue()
+                }
+                if (test.page5.domesticAbusePerpetratorType?.includes('family')) {
+                    await san.relationships.page5.familyPerpetratorDetails.setValue('some details')
+                    await san.relationships.saveAndContinue()
+                }
+                if (test.page5.domesticAbusePerpetratorType?.includes('partner')) {
                     await san.relationships.page6.strangulation.setValue('no')
                     await san.relationships.page6.strangulationNoDetails.setValue('details')
                     await san.relationships.saveAndContinue()

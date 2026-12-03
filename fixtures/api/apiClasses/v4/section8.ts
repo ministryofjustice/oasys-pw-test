@@ -47,6 +47,7 @@ export class Section8Assessment extends v4Common.V4AssessmentCommon {
     steroidsCurrentUsage: string
     spiceCurrentUsage: string
     otherCurrentUsage: string
+    mephedroneCurrentUsage: string
     methadoneCurrentUsage: string
     otherOpiatesCurrentUsage: string
     crackCocaineCurrentUsage: string
@@ -59,6 +60,7 @@ export class Section8Assessment extends v4Common.V4AssessmentCommon {
     heroinCurrentInject: string
     steroidsCurrentInject: string
     otherCurrentInject: string
+    mephedroneCurrentInject: string
     methadoneCurrentInject: string
     otherOpiatesCurrentInject: string
     crackCocaineCurrentInject: string
@@ -74,6 +76,7 @@ export class Section8Assessment extends v4Common.V4AssessmentCommon {
     steroidsPreviousUsage: string
     spicePreviousUsage: string
     otherPreviousUsage: string
+    mephedronePreviousUsage: string
     methadonePreviousUsage: string
     otherOpiatesPreviousUsage: string
     crackCocainePreviousUsage: string
@@ -86,6 +89,7 @@ export class Section8Assessment extends v4Common.V4AssessmentCommon {
     heroinPreviousInject: string
     steroidsPreviousInject: string
     otherPreviousInject: string
+    mephedronePreviousInject: string
     methadonePreviousInject: string
     otherOpiatesPreviousInject: string
     crackCocainePreviousInject: string
@@ -115,6 +119,7 @@ export class Section8Assessment extends v4Common.V4AssessmentCommon {
         this.steroidsCurrentUsage = dbAssessment.qaData.getString('8.2.13.1')
         this.spiceCurrentUsage = dbAssessment.qaData.getString('8.2.15.1')
         this.otherCurrentUsage = dbAssessment.qaData.getString('8.2.14.1')
+        this.mephedroneCurrentUsage = dbAssessment.qaData.getString('8.2.17.1')
         this.methadoneCurrentUsage = dbAssessment.qaData.getString('8.2.2.1')
         this.otherOpiatesCurrentUsage = dbAssessment.qaData.getString('8.2.3.1')
         this.crackCocaineCurrentUsage = dbAssessment.qaData.getString('8.2.4.1')
@@ -127,6 +132,7 @@ export class Section8Assessment extends v4Common.V4AssessmentCommon {
         this.heroinCurrentInject = dbAssessment.qaData.getString('8.2.1.2')
         this.steroidsCurrentInject = dbAssessment.qaData.getString('8.2.13.2')
         this.otherCurrentInject = dbAssessment.qaData.getString('8.2.14.2')
+        this.mephedroneCurrentInject = dbAssessment.qaData.getString('8.2.17.2')
         this.methadoneCurrentInject = dbAssessment.qaData.getString('8.2.2.2')
         this.otherOpiatesCurrentInject = dbAssessment.qaData.getString('8.2.3.2')
         this.crackCocaineCurrentInject = dbAssessment.qaData.getString('8.2.4.2')
@@ -142,6 +148,7 @@ export class Section8Assessment extends v4Common.V4AssessmentCommon {
         this.steroidsPreviousUsage = dbAssessment.qaData.getString('8.2.13.3')
         this.spicePreviousUsage = dbAssessment.qaData.getString('8.2.15.3')
         this.otherPreviousUsage = dbAssessment.qaData.getString('8.2.14.3')
+        this.mephedronePreviousUsage = dbAssessment.qaData.getString('8.2.17.3')
         this.methadonePreviousUsage = dbAssessment.qaData.getString('8.2.2.3')
         this.otherOpiatesPreviousUsage = dbAssessment.qaData.getString('8.2.3.3')
         this.crackCocainePreviousUsage = dbAssessment.qaData.getString('8.2.4.3')
@@ -154,6 +161,7 @@ export class Section8Assessment extends v4Common.V4AssessmentCommon {
         this.heroinPreviousInject = dbAssessment.qaData.getString('8.2.1.4')
         this.steroidsPreviousInject = dbAssessment.qaData.getString('8.2.13.4')
         this.otherPreviousInject = dbAssessment.qaData.getString('8.2.14.4')
+        this.mephedronePreviousInject = dbAssessment.qaData.getString('8.2.17.4')
         this.methadonePreviousInject = dbAssessment.qaData.getString('8.2.2.4')
         this.otherOpiatesPreviousInject = dbAssessment.qaData.getString('8.2.3.4')
         this.crackCocainePreviousInject = dbAssessment.qaData.getString('8.2.4.4')

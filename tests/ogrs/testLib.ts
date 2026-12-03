@@ -22,14 +22,8 @@ export async function ogrsCsvTest(dataFile: string, staticFlag: 'Y' | 'N', mephe
         testCaseParams.MEPHEDRONE = mephedrone
 
         // Call the calculator in Oracle
-        // TODO temporary hack until release 7.12 goes in to correct the 4.2 parameter and revert the coefficients
-        testCaseParams.FOUR_POINT_TWO = testCaseParams.FOUR_POINT_TWO == null ? null : testCaseParams.FOUR_POINT_TWO / 2
-
         const functionCall = ogrs.getFunctionCall(testCaseParams)
         const oracleTestCaseResult = await ogrs.getOracleResult(functionCall)
-
-        // TODO temporary hack until release 7.12 goes in to correct the 4.2 parameter and revert the coefficients
-        testCaseParams.FOUR_POINT_TWO = testCaseParams.FOUR_POINT_TWO == null ? null : testCaseParams.FOUR_POINT_TWO * 2
 
         const testCaseIdentifier = (i)?.toString() ?? 'null'
         const testCaseResult = ogrs.calculateOgrsAndCompare(testCaseParams, oracleTestCaseResult, testCaseIdentifier, reportMode)
@@ -75,14 +69,8 @@ export async function ogrsOracleTest(type: AssessmentOrCsrp, count: number, wher
                 testCaseParams.STATIC_CALC = staticFlag
 
                 // Call the calculator in Oracle
-                // TODO temporary hack until release 7.12 goes in to correct the 4.2 parameter and revert the coefficients
-                testCaseParams.FOUR_POINT_TWO = testCaseParams.FOUR_POINT_TWO == null ? null : testCaseParams.FOUR_POINT_TWO / 2
-
                 const functionCall = ogrs.getFunctionCall(testCaseParams)
                 const oracleTestCaseResult = await ogrs.getOracleResult(functionCall)
-
-                // TODO temporary hack until release 7.12 goes in to correct the 4.2 parameter and revert the coefficients
-                testCaseParams.FOUR_POINT_TWO = testCaseParams.FOUR_POINT_TWO == null ? null : testCaseParams.FOUR_POINT_TWO * 2
 
                 // Call the calculator in Cypress and compare against the Oracle result
                 const testCaseResult = ogrs.calculateOgrsAndCompare(testCaseParams, oracleTestCaseResult, assessmentOrRsr.pk.toString(), reportMode)

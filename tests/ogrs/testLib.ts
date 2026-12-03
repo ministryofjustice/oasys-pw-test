@@ -322,7 +322,7 @@ function loadParameterSetFromDf453(parameters: string[]): OgrsInputParams {
         HALLUCINOGENS: utils.getString(parameters[i++]),
         HEROIN: utils.getString(parameters[i++]),
         KETAMINE: utils.getString(parameters[i++]),
-        // MEPHEDRONE: null,           // TODO add mephedrone for NOD-1387
+        MEPHEDRONE: utils.getString(parameters[i++]),
         METHADONE: utils.getString(parameters[i++]),
         MISUSED_PRESCRIBED: utils.getString(parameters[i++]),
         OTHER_OPIATE: utils.getString(parameters[i++]),

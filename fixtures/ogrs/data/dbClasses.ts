@@ -78,6 +78,7 @@ const csrpColumns: Columns = {
     hallucinogens_curr_use: { name: 'hallucinogens_curr_use', type: 'string' },
     heroin_curr_use: { name: 'heroin_curr_use', type: 'string' },
     ketamine_curr_use: { name: 'ketamine_curr_use', type: 'string' },
+    mephedrone_curr_use: { name: 'mephedrone_curr_use', type: 'string' },
     methadone_curr_use: { name: 'methadone_curr_use', type: 'string' },
     misused_prescribed_curr_use: { name: 'misused_prescribed_curr_use', type: 'string' },
     other_curr_use: { name: 'other_curr_use', type: 'string' },
@@ -164,6 +165,7 @@ export class OgrsRsr {
     hallucinogens_curr_use: string
     heroin_curr_use: string
     ketamine_curr_use: string
+    mephedrone_curr_use: string
     methadone_curr_use: string
     misused_prescribed_curr_use: string
     other_curr_use: string

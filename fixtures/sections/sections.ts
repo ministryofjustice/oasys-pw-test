@@ -39,6 +39,7 @@ export class Sections {
      * - M Steroids
      * - P Spice
      * - Q Ketamine
+     * - R Mephedrone
      * - N Other
      */
     readonly predictorQuestions = new pages.PredictorQuestions(this.page)
@@ -59,6 +60,7 @@ export class Sections {
      * - M Steroids
      * - P Spice
      * - Q Ketamine
+     * - R Mephedrone
      * - N Other
      */
     readonly roshaPredictors = new pages.RoshaPredictors(this.page)
@@ -71,6 +73,26 @@ export class Sections {
     readonly section5 = new pages.Section5(this.page)
     readonly section6 = new pages.Section6(this.page)
     readonly section7 = new pages.Section7(this.page)
+
+    /**    
+     * - A Heroin
+     * - B Methadone(not prescribed)
+     * - C Other opiates
+     * - D Crack/Cocaine
+     * - E Cocaine Hydrochloride
+     * - F Misused prescribed drugs
+     * - G Benzodiazepines
+     * - H Amphetamines
+     * - I Hallucinogens
+     * - J Ecstasy
+     * - K Cannabis
+     * - L Solvents
+     * - M Steroids
+     * - P Spice
+     * - Q Ketamine
+     * - R Mephedrone
+     * - N Other
+     */
     readonly section8 = new pages.Section8(this.page)
     readonly section9 = new pages.Section9(this.page)
     readonly section10 = new pages.Section10(this.page)

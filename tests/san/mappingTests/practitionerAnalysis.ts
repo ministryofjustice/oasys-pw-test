@@ -83,7 +83,7 @@ function getText(question: 'strengths' | 'riskOfHarm' | 'riskOfReoffending', yes
         case 'normal':
             return `${question} text - ${yes ? 'yes' : 'no'} selected`
         case 'max':
-            return utils.oasysString(question == 'riskOfReoffending' ? 1000 : 1425)
+            return utils.oasysString(1425)
         case 'empty':
             return ''
     }

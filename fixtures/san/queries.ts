@@ -143,8 +143,6 @@ export class Queries {
      *  - expectedVersion: version number that should be returned by SAN
      *  - expectedSpVersion: version number that should be returned by SAN for the Sentence Plan
      */
-    // async checkSanCreateAssessmentCall(pk: number, previousSanPk: number, previousSpPk: number,
-    //     expectedUser: TestUser, expectedProvider: string, expectedPlanType: 'INITIAL' | 'REVIEW' | 'UPW' | 'PSR_OUTLINE', spOnly = false, newPeriodOfSupervision: 'Y' | 'N' = null) {
     async checkSanCreateAssessmentCall(params: CreateAssessmentCallParams) {
 
         log('', `Check CreateAssessment API call for ${params.pk}, previous SAN: ${params.previousSanPk}, previous SP: ${params.previousSpPk}`)
@@ -195,24 +193,23 @@ export class Queries {
                 log(`Expected new period of supervision: ${params.newPeriodOfSupervision}, found ${callData['newPeriodOfSupervision']}`)
                 failed = true
             }
-            // TODO add this for release 7.13 (NOD-1374/1342)
             const sanAssessmentType = params.spOnly ? null : sanMode.toUpperCase()
-            // if (callData['sanAssessmentType'] != sanAssessmentType) {
-            //     log(`Expected sanAssessmentType: ${sanAssessmentType}, found ${callData['sanAssessmentType']}`)
-            //     failed = true
-            // }
-            // if (params.expectPrepop) {
-            //     await this.oasysData.getOasysData(params.pk, this.oasysDb)
-            //     Object.keys(this.oasysData).forEach((key) => {
-            //         if (callData['oasysData'][key] != this.oasysData[key as keyof OasysData]) {
-            //             log(`Expected value for ${key}: ${this.oasysData[key as keyof OasysData]}, found ${callData['oasysData'][key]}`)
-            //             failed = true
-            //         }
-            //     })
-            // } else if (callData['oasysData'] != null) {
-            //     log(`SAN createAssessment pre-prop data not expected, found found ${callData['oasysData']}`)
-            //     failed = true
-            // }
+            if (callData['sanAssessmentType'] != sanAssessmentType) {
+                log(`Expected sanAssessmentType: ${sanAssessmentType}, found ${callData['sanAssessmentType']}`)
+                failed = true
+            }
+            if (params.expectPrepop) {
+                await this.oasysData.getOasysData(params.pk, this.oasysDb)
+                Object.keys(this.oasysData).forEach((key) => {
+                    if (callData['oasysData'][key] != this.oasysData[key as keyof OasysData]) {
+                        log(`Expected value for ${key}: ${this.oasysData[key as keyof OasysData]}, found ${callData['oasysData'][key]}`)
+                        failed = true
+                    }
+                })
+            } else if (callData['oasysData'] != null) {
+                log(`SAN createAssessment pre-prop data not expected, found found ${callData['oasysData']}`)
+                failed = true
+            }
 
             const response = clogData[0][0].split('\n')
             if (response[2].substring(response[2].length - 3) != '201') {

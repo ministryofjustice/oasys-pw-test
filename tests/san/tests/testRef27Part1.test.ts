@@ -26,6 +26,7 @@ test('SAN integration - test ref 27 part 1', async ({ oasys, user, offender, ass
     await san.queries.getSanApiTimeAndCheckDbValues(pk1, 'Y', null)
     await oasys.clickButton('Close')
     await assessment.lockIncomplete()
+    await sns.testSnsMessageData(offender1.probationCrn, 'assessment', ['AssSumm'])
 
     log(`A Lock API has been sent to the SAN Service - parameters of OASYS_SET_PK, user ID and name - a 200 response has been received back
         Check that the OASYS_SET record has the field 'SAN_ASSESSMENT_VERSION_NO' and 'SSP_PLAN_VERSION_NO' populated by the return API response
@@ -89,6 +90,7 @@ test('SAN integration - test ref 27 part 1', async ({ oasys, user, offender, ass
     await san.queries.checkSanRollbackCall(pk1, user.admin)
     await oasys.clickButton('Close')
     await assessment.lockIncomplete()
+    await sns.testSnsMessageData(offender1.probationCrn, 'assessment', ['AssSumm'])
     await san.queries.checkSanLockIncompleteCall(pk1, user.admin)
 
     // Delete assessment in preparation for the next part

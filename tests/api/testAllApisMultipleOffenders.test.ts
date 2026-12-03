@@ -14,6 +14,7 @@ const dateConditions = [
     { date: `2023-${randomMonth()}-${randomDay()}`, count: offenderCount },
     { date: `2024-${randomMonth()}-${randomDay()}`, count: offenderCount },
     { date: `2025-${randomMonth()}-${randomDay()}`, count: offenderCount },
+    { date: `2026-09-01`, count: offenderCount },
     { date: 'today', count: offenderCount },
 ]
 
@@ -34,6 +35,8 @@ const testDataIssues = [
     `'X778253'`,  // SAN issue
     `'R698334'`,  // OASYS 1 assessment
     `'E530075'`,  // control character issues
+    `'E453292'`,  // 1.29 date format
+    `'S711921'`,  // 1.29 date format
 ]
 
 for (let i = 0; i < dateConditions.length; i++) {

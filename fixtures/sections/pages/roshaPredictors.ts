@@ -13,7 +13,7 @@ export class RoshaPredictors extends BaseAssessmentPage {
     offenceLOV = new Element.Link(this.page, "//Element[='P5_CT_OFFENCE_CODE_TEXT']/following::a/img")
     subcodeLOV = new Element.Link(this.page, "//Element[='P5_CT_OFFENCE_SUBCODE_TEXT']/following::a/img")
     dateFirstSanction = new Element.Textbox<OasysDate>(this.page, '#P5_QU_1_8_2', true)
-    ageFirstSanction = new Element.Textbox(this.page, '#P5_QU_1_8')
+    ageFirstSanction = new Element.Text(this.page, '#P5_QU_1_8')
     o1_24 = new Element.Textbox<number>(this.page, '#P5_QU_1_24')
     o1_32 = new Element.Textbox(this.page, '#P5_QU_1_32')
     o1_26 = new Element.Textbox<number>(this.page, '#P5_QU_1_26')
@@ -147,9 +147,8 @@ export class RoshaPredictors extends BaseAssessmentPage {
         await this.o1_40.setValue(0)
         await this.o1_29.setValue({ days: -7 })
         await this.o1_30.setValue('No')
-        if (params?.populate1_38) {
-            await this.o1_38.setValue(params.populate1_38)
-        }
+        
+        await this.o1_38.setValue(params.provider == 'pris' ? { days: 100 } : { days: -5 })
     }
 
     async populateFull(params?: PopulateAssessmentParams, withDateFirstSanction = true) {
@@ -170,9 +169,7 @@ export class RoshaPredictors extends BaseAssessmentPage {
         await this.o1_45.setValue('0')
         await this.o1_46.setValue('0')
         await this.o1_37.setValue('2')
-        if (params?.populate1_38) {
-            await this.o1_38.setValue({ months: -6 })
-        }
+        await this.o1_38.setValue(params?.provider == 'pris' ? { days: 100 } : { months: -6 })
         await this.o1_39.setValue('Yes')
         await this.o2_2Weapon.setValue('Yes')
         await this.o2_2SpecifyWeapon.setValue('A knife')

@@ -51,6 +51,7 @@ export function testRef9(offender1: OffenderDef, pks: number[]) {
         await san.employment.page3.employmentHistory.setValue('continuous')
         await san.employment.page3.additionalCommitments.setValue(['volunteering'])
         await san.employment.page3.anyQual.setValue('yes')
+        await san.employment.page3.qualDetails.setValue('some qualifications')
         await san.employment.saveAndContinue()
         await san.employment.openPractitionerAnalysis()
         await san.employment.markAsComplete()

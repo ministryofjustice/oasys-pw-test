@@ -27,7 +27,7 @@ export class Relationships extends BaseSanSection {
     readonly page9 = new Page9(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
-    async populateMinimal() {
+    async populateMinimal(skipPa = false) {
 
         await this.goto()
         await this.page1.populateMinimal()
@@ -40,9 +40,11 @@ export class Relationships extends BaseSanSection {
         await this.saveAndContinue()
         await this.page9.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
-        await this.openPractitionerAnalysis()
-        await this.practitionerAnalysis.populateMinimal()
-        await this.markAsComplete()
+        if (!skipPa) {
+            await this.openPractitionerAnalysis()
+            await this.practitionerAnalysis.populateMinimal()
+            await this.markAsComplete()
+        }
     }
 
     async populateForLst() {

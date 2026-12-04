@@ -27,7 +27,7 @@ export class Alcohol extends BaseSanSection {
         await this.markAsComplete()
     }
 
-    async populateForSara() {
+    async populateForSara(skipPa = false) {
 
         await this.goto()
 
@@ -40,9 +40,10 @@ export class Alcohol extends BaseSanSection {
         await this.saveAndContinue()
         await this.page4.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
-        await this.openPractitionerAnalysis()
-        await this.practitionerAnalysis.populateMinimal()
-        await this.markAsComplete()
-
+        if (!skipPa) {
+            await this.openPractitionerAnalysis()
+            await this.practitionerAnalysis.populateMinimal()
+            await this.markAsComplete()
+        }
     }
 }

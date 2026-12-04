@@ -17,7 +17,7 @@ export class Thinking extends BaseSanSection {
     readonly page4 = new Page4(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
-    async populateMinimal(params?: SanPopulationParams) {
+    async populateMinimal(params?: SanPopulationParams, skipPa = false) {
 
         await this.goto()
         await this.page1.populateMinimal()
@@ -29,9 +29,11 @@ export class Thinking extends BaseSanSection {
             await this.page2.populateMinimal()
         }
         await this.saveAndContinue()
-        await this.openPractitionerAnalysis()
-        await this.practitionerAnalysis.populateMinimal()
-        await this.markAsComplete()
+        if (!skipPa) {
+            await this.openPractitionerAnalysis()
+            await this.practitionerAnalysis.populateMinimal()
+            await this.markAsComplete()
+        }
     }
 
     async populateForLst(params: SanPopulationParams) {

@@ -31,6 +31,13 @@ export class BaseSanSection {
         await this.page.locator('#tab_practitioner-analysis').first().click()
     }
 
+    async completePractitionerAnalysisFullText() {
+
+        await this.openPractitionerAnalysis()
+        await this.practitionerAnalysis.populateFull()
+        await this.markAsComplete()
+    }
+
     async change(i = 1) {
 
         await this.page.locator('.govuk-link:visible').filter({ hasText: 'Change' }).nth(i - 1).click()

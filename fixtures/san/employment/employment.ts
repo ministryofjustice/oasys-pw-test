@@ -19,7 +19,7 @@ export class Employment extends BaseSanSection {
     readonly page5 = new Page5(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
-    async populateMinimal() {
+    async populateMinimal(skipPa = false) {
 
         await this.goto()
         await this.page1.populateMinimal()
@@ -28,9 +28,11 @@ export class Employment extends BaseSanSection {
         await this.saveAndContinue()
         await this.page5.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
-        await this.openPractitionerAnalysis()
-        await this.practitionerAnalysis.populateMinimal()
-        await this.markAsComplete()
+        if (!skipPa) {
+            await this.openPractitionerAnalysis()
+            await this.practitionerAnalysis.populateMinimal()
+            await this.markAsComplete()
+        }
     }
 
     async populateForLst() {

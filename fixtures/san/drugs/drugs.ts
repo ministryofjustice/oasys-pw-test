@@ -34,7 +34,7 @@ export class Drugs extends BaseSanSection {
         await this.markAsComplete()
     }
 
-    async populateWithSomeDrugs() {
+    async populateWithSomeDrugs(skipPa = false) {
 
         await this.goto()
         await this.page1.everUsed.setValue('yes')
@@ -62,9 +62,11 @@ export class Drugs extends BaseSanSection {
         await this.saveAndContinue()
         await this.page7.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
-        await this.openPractitionerAnalysis()
-        await this.practitionerAnalysis.populateMinimal()
-        await this.markAsComplete()
+        if (!skipPa) {
+            await this.openPractitionerAnalysis()
+            await this.practitionerAnalysis.populateMinimal()
+            await this.markAsComplete()
+        }
     }
 
     async populateForSara() {

@@ -15,7 +15,7 @@ export class Health extends BaseSanSection {
     readonly page3 = new Page3(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
-    async populateMinimal() {
+    async populateMinimal(skipPa = false) {
 
         await this.goto()
         await this.page1.populateMinimal()
@@ -24,9 +24,11 @@ export class Health extends BaseSanSection {
         await this.saveAndContinue()
         await this.page3.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
-        await this.openPractitionerAnalysis()
-        await this.practitionerAnalysis.populateMinimal()
-        await this.markAsComplete()
+        if (!skipPa) {
+            await this.openPractitionerAnalysis()
+            await this.practitionerAnalysis.populateMinimal()
+            await this.markAsComplete()
+        }
     }
 
     async populateForLst() {

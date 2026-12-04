@@ -21,15 +21,17 @@ export class Finance extends BaseSanSection {
     readonly page6 = new Page6(this.page)
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
-    async populateMinimal() {
+    async populateMinimal(skipPa = false) {
 
         await this.goto()
         await this.page1.populateMinimal()
         await this.saveAndContinue()
         await this.page3.populateMinimal()
         await this.saveAndContinue()
-        await this.openPractitionerAnalysis()
-        await this.markAsComplete()
+        if (!skipPa) {
+            await this.openPractitionerAnalysis()
+            await this.markAsComplete()
+        }
     }
 
     async populateForLst() {

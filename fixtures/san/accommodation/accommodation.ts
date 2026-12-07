@@ -28,7 +28,7 @@ export class Accommodation extends BaseSanSection {
 
     // page 6 - optional reasons if accommodation not suitable
     // page 7 - if no accommodation
-    readonly whyNoAccommodation = new Element.Radiogroup<'alcohol' | 'drugs' | 'financial' | 'leftRiskToOthers' | 'leftForSafety' | 'noAccommodationOnRelease' | 'other'>(this.page, '#community_no_accommodation_reason|custody_no_accommodation_concerns', ['alcohol', 'drugs', 'financial', 'leftRiskToOthers', 'leftForSafety', 'noAccommodationOnRelease', 'other'])
+    readonly whyNoAccommodation = new Element.Radiogroup<'alcohol' | 'drugs' | 'financial' | 'leftRiskToOthers' | 'leftForSafety' | 'noAccommodationOnRelease' | 'other'>(this.page, '#[sanMode]_no_accommodation_concerns', ['alcohol', 'drugs', 'financial', 'leftRiskToOthers', 'leftForSafety', 'noAccommodationOnRelease', 'other'])
     // page 8
     readonly wantChanges = new Element.Radiogroup<SanWantChanges>(this.page, '#accommodation_changes', sanWantChangesOptions)
 

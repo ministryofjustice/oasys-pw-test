@@ -30,7 +30,7 @@ declare type SanSignificantSomeNoUnknown = 'significant' | 'some' | 'no' | 'unkn
 declare type SanExperience = 'positive' | 'mostlyPositive' | 'positiveNegative' | 'mostlyNegative' | 'negative' | 'unknown'
 declare type SanPositiveMixedNegative = 'positive' | 'mixed' | 'negative'
 declare type SanPositiveMixedNegativeUnknown = 'positive' | 'mixed' | 'negative' | 'unknown'
-declare type SanGoodToBad = 'good' | 'fairlyGood'  | 'fairlyBad' | 'bad'
+declare type SanGoodToBad = 'good' | 'fairlyGood' | 'fairlyBad' | 'bad'
 declare type SanWantChanges = 'madeChanges' | 'makingChanges' | 'wantToChange' | 'needHelp' | 'thinking' | 'notWanted' | 'notAnswering' | 'notPresent' | 'notApplicable'
 
 // Accommodation
@@ -56,7 +56,7 @@ declare type SanDifficulties = 'reading' | 'writing' | 'numeracy' | 'none'
 
 // Finance
 declare type IncomeSource = 'carersAllowance' | 'disabilityBenefits' | 'employment' | 'family' | 'offending' | 'pension' | 'studentLoan' | 'undeclared' | 'workBenefits' | 'other' | 'unknown' | 'noMoney'
-declare type IncomeSourceInCustody = 'employment' | 'family' |  'pension' | 'unemploymentPay' | 'other' | 'unknown' | 'noMoney'
+declare type IncomeSourceInCustody = 'employment' | 'family' | 'pension' | 'unemploymentPay' | 'other' | 'unknown' | 'noMoney'
 
 // Health
 declare type MentalHealthCondition = 'diagnosedEvidenceOfImpact' | 'diagnosedNoEvidence' | 'past' | 'undiagnosed'
@@ -89,15 +89,15 @@ declare type VictimRace =
     'Mixed - White and Black Caribbean' |
     'Mixed - White and Black African' |
     'Mixed - White and Asian' |
-    'Mixed - Any other mixed or multiple ethnic background' |
+    'Mixed - Any other Mixed or multiple ethnic background' |
     'Asian or Asian British - Indian' |
     'Asian or Asian British - Pakistani' |
     'Asian or Asian British - Bangladeshi' |
     'Asian or Asian British - Chinese' |
     'Asian or Asian British - Any other Asian background' |
-    'Black or Black British - Caribbean' |
-    'Black or Black British - African' |
-    'Black or Black British - Any other Black background' |
+    'Black, Black British, Caribbean or African - Caribbean' |
+    'Black, Black British, Caribbean or African - African' |
+    'Black, Black British, Caribbean or African - Any other Black, Black British, or Caribbean background' |
     'Arab' |
     'Any other ethnic group' |
     'Unknown'

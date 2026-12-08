@@ -47,19 +47,19 @@ for (const mode of ['community', 'custody']) {
             { ref: 7, offenceElements: ['arson', 'domesticAbuse', 'excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted', 'violence'], victim1: { relationship: 'child', age: '21to25', sex: 'female', race: 'Mixed - White and Black Caribbean' }, victim2: null, victim3: null },
             { ref: 8, offenceElements: ['arson', 'domesticAbuse', 'excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'otherFamily', age: '26to49', sex: 'intersex', race: 'Mixed - White and Black African' }, victim2: null, victim3: null },
             { ref: 9, offenceElements: ['domesticAbuse', 'excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'friend', age: '50to64', sex: 'unknown', race: 'Mixed - White and Asian' }, victim2: null, victim3: null },
-            { ref: 10, offenceElements: ['excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'other', age: '65plus', sex: 'male', race: 'Mixed - Any other mixed or multiple ethnic background' }, victim2: null, victim3: null },
+            { ref: 10, offenceElements: ['excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'other', age: '65plus', sex: 'male', race: 'Mixed - Any other Mixed or multiple ethnic background' }, victim2: null, victim3: null },
             { ref: 11, offenceElements: ['sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'stranger', age: '5to11', sex: 'female', race: 'Asian or Asian British - Indian' }, victim2: null, victim3: null },
             { ref: 12, offenceElements: ['stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'staff', age: '12to15', sex: 'intersex', race: 'Asian or Asian British - Pakistani' }, victim2: null, victim3: null },
             { ref: 13, offenceElements: ['victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'parent', age: '16to17', sex: 'unknown', race: 'Asian or Asian British - Bangladeshi' }, victim2: null, victim3: null },
             { ref: 14, offenceElements: ['violence', 'weapon'], victim1: { relationship: 'partner', age: '18to20', sex: 'male', race: 'Asian or Asian British - Chinese' }, victim2: null, victim3: null },
             { ref: 15, offenceElements: ['weapon'], victim1: { relationship: 'exPartner', age: '21to25', sex: 'female', race: 'Asian or Asian British - Any other Asian background' }, victim2: null, victim3: null },
-            { ref: 16, offenceElements: ['arson'], victim1: { relationship: 'child', age: '26to49', sex: 'intersex', race: 'Black or Black British - Caribbean' }, victim2: null, victim3: null },
-            { ref: 17, offenceElements: ['domesticAbuse'], victim1: { relationship: 'otherFamily', age: '50to64', sex: 'unknown', race: 'Black or Black British - African' }, victim2: null, victim3: null },
-            { ref: 18, offenceElements: ['excessiveViolence'], victim1: { relationship: 'friend', age: '65plus', sex: 'male', race: 'Black or Black British - Any other Black background' }, victim2: null, victim3: null },
+            { ref: 16, offenceElements: ['arson'], victim1: { relationship: 'child', age: '26to49', sex: 'intersex', race: 'Black, Black British, Caribbean or African - Caribbean' }, victim2: null, victim3: null },
+            { ref: 17, offenceElements: ['domesticAbuse'], victim1: { relationship: 'otherFamily', age: '50to64', sex: 'unknown', race: 'Black, Black British, Caribbean or African - African' }, victim2: null, victim3: null },
+            { ref: 18, offenceElements: ['excessiveViolence'], victim1: { relationship: 'friend', age: '65plus', sex: 'male', race: 'Black, Black British, Caribbean or African - Any other Black, Black British, or Caribbean background' }, victim2: null, victim3: null },
             { ref: 19, offenceElements: ['sexualElement'], victim1: { relationship: 'other', age: 'unknown', sex: 'female', race: 'Arab' }, victim2: null, victim3: null },
             { ref: 20, offenceElements: ['stalking'], victim1: { relationship: 'stranger', age: '0to4', sex: 'intersex', race: 'Any other ethnic group' }, victim2: null, victim3: null },
-            { ref: 21, offenceElements: ['victimTargeted'], victim1: { relationship: 'staff', age: '12to15', sex: 'unknown', race: 'Asian or Asian British - Bangladeshi' }, victim2: { relationship: 'otherFamily', age: '65plus', sex: 'female', race: 'Black or Black British - African' }, victim3: null },
-            { ref: 22, offenceElements: ['violence'], victim1: { relationship: 'parent', age: '16to17', sex: 'male', race: 'Unknown' }, victim2: { relationship: 'friend', age: '5to11', sex: 'intersex', race: 'Black or Black British - Any other Black background' }, victim3: null },
+            { ref: 21, offenceElements: ['victimTargeted'], victim1: { relationship: 'staff', age: '12to15', sex: 'unknown', race: 'Asian or Asian British - Bangladeshi' }, victim2: { relationship: 'otherFamily', age: '65plus', sex: 'female', race: 'Black, Black British, Caribbean or African - African' }, victim3: null },
+            { ref: 22, offenceElements: ['violence'], victim1: { relationship: 'parent', age: '16to17', sex: 'male', race: 'Unknown' }, victim2: { relationship: 'friend', age: '5to11', sex: 'intersex', race: 'Black, Black British, Caribbean or African - Any other Black, Black British, or Caribbean background' }, victim3: null },
             { ref: 23, offenceElements: ['weapon'], victim1: { relationship: 'partner', age: '18to20', sex: 'female', race: 'White - English, Welsh, Scottish, Northern Irish or British' }, victim2: { relationship: 'other', age: '12to15', sex: 'unknown', race: 'Arab' }, victim3: { relationship: 'stranger', age: '0to4', sex: 'male', race: 'White - Roma' } },
             { ref: 24, offenceElements: ['none'], victim1: { relationship: 'exPartner', age: '21to25', sex: 'intersex', race: 'White - Irish' }, victim2: { relationship: 'stranger', age: '16to17', sex: 'male', race: 'Any other ethnic group' }, victim3: { relationship: 'staff', age: '12to15', sex: 'female', race: 'Unknown' } },
         ]
@@ -257,7 +257,7 @@ function mappingVictimRace(race: VictimRace): string {
             return 'M2'
         case 'Mixed - White and Asian':
             return 'M3'
-        case 'Mixed - Any other mixed or multiple ethnic background':
+        case 'Mixed - Any other Mixed or multiple ethnic background':
             return 'M9'
         case 'Asian or Asian British - Indian':
             return 'A1'
@@ -269,11 +269,11 @@ function mappingVictimRace(race: VictimRace): string {
             return 'A4'
         case 'Asian or Asian British - Any other Asian background':
             return 'A9'
-        case 'Black or Black British - Caribbean':
+        case 'Black, Black British, Caribbean or African - Caribbean':
             return 'B1'
-        case 'Black or Black British - African':
+        case 'Black, Black British, Caribbean or African - African':
             return 'B2'
-        case 'Black or Black British - Any other Black background':
+        case 'Black, Black British, Caribbean or African - Any other Black, Black British, or Caribbean background':
             return 'B9'
         case 'Arab':
             return 'O2'

@@ -39,6 +39,7 @@ export class Sections {
      * - M Steroids
      * - P Spice
      * - Q Ketamine
+     * - R Mephedrone
      * - N Other
      */
     readonly predictorQuestions = new pages.PredictorQuestions(this.page)
@@ -59,6 +60,7 @@ export class Sections {
      * - M Steroids
      * - P Spice
      * - Q Ketamine
+     * - R Mephedrone
      * - N Other
      */
     readonly roshaPredictors = new pages.RoshaPredictors(this.page)

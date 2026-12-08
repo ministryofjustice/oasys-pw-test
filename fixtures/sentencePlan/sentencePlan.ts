@@ -14,7 +14,6 @@ export class SentencePlan {
     readonly landingPage = new pages.LandingPage(this.page)
     readonly sentencePlan = new pages.SentencePlan(this.page)
     readonly steps = new pages.Steps(this.page)
-    readonly agreePlan = new pages.AgreePlan(this.page)
     readonly updateGoalAndSteps = new pages.UpdateGoalAndSteps(this.page)
     readonly areaOfNeed = new pages.AreaOfNeed(this.page)
     readonly createGoal = new pages.CreateGoal(this.page)
@@ -62,16 +61,13 @@ export class SentencePlan {
         await this.steps.step.setValue('Do some stuff')
         await this.steps.status.setValue('IN_PROGRESS')
         await this.steps.saveAndContinue.click()
-
-        await this.sentencePlan.agreePlan.click()
-        await this.page.getByRole('radio', { name: 'Yes, I agree' }).check()
-        await this.page.getByRole('button', { name: 'Save' }).click()
-
+        
+        await this.agreePlan()
         await this.returnToOasys()
     }
 
     async populateTwoGoals(from: 'offender' | 'assessment' = 'assessment') {
-        
+
         await this.gotoSpService(from)
         await this.sentencePlan.createGoal.click()
         await this.areaOfNeed.areaOfNeed.setValue('Accommodation')
@@ -103,10 +99,7 @@ export class SentencePlan {
         await this.steps.status.setValue('IN_PROGRESS')
         await this.steps.saveAndContinue.click()
 
-        await this.sentencePlan.agreePlan.click()
-        await this.page.getByRole('radio', { name: 'Yes, I agree' }).check()
-        await this.page.getByRole('button', { name: 'Save' }).click()
-
+        await this.agreePlan()
         await this.returnToOasys()
     }
 
@@ -199,5 +192,11 @@ export class SentencePlan {
         await this.returnToOasys()
     }
 
+    async agreePlan() {
+
+        await this.sentencePlan.agreePlan.click()
+        await this.page.getByRole('radio', { name: 'Yes, I agree' }).check()
+        await this.page.getByRole('button', { name: 'Save' }).click()
+    }
 
 }

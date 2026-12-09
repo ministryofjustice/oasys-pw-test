@@ -31,8 +31,6 @@ export class Queries {
 
     constructor(private readonly oasysDb: OasysDb) { }
 
-    readonly oasysData = new OasysData()
-
     async getOasysSetSanData(pk: number): Promise<OasysSetSanData> {
 
         const query = `select san_assessment_linked_ind, arns_sp_only_linked_ind,
@@ -151,11 +149,15 @@ export class Queries {
         let failed = false
         const type = params.spOnly ? 'SP' : 'SAN_SP'
 
-        if (clogData.length != 2) {
-            log(`Expected 2 rows in CLog, found ${clogData.length}`)
+        if (clogData.length < 2 || clogData.length > 3) {
+            log(`Expected 2 or 3 rows in CLog, found ${clogData.length}`)
             failed = true
         } else {
-            const call = clogData[1][0].split('\n')
+            let combinedClogRows = clogData[clogData.length - 1][0]
+            if (clogData.length == 3) { // Overflow for pre-pop data into the next row
+                combinedClogRows += clogData[1][0]
+            }
+            let call = combinedClogRows.split('\n')
             if (call[1].substring(call[1].length - 12) != 'oasys/create') {
                 log(`Expected call url to include 'oasys/create', found ${call[1]}`)
                 failed = true
@@ -199,10 +201,11 @@ export class Queries {
                 failed = true
             }
             if (params.expectPrepop) {
-                await this.oasysData.getOasysData(params.pk, this.oasysDb)
-                Object.keys(this.oasysData).forEach((key) => {
-                    if (callData['oasysData'][key] != this.oasysData[key as keyof OasysData]) {
-                        log(`Expected value for ${key}: ${this.oasysData[key as keyof OasysData]}, found ${callData['oasysData'][key]}`)
+                const oasysData = new OasysData()
+                await oasysData.getOasysData(params.previousSpPk, this.oasysDb)
+                Object.keys(oasysData).forEach((key) => {
+                    if (callData['oasysData'][key] != oasysData[key as keyof OasysData]) {
+                        log(`Expected value for ${key}: ${oasysData[key as keyof OasysData]}, found ${callData['oasysData'][key]}`)
                         failed = true
                     }
                 })

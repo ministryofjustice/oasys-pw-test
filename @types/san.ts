@@ -74,7 +74,7 @@ declare type FamilyPartner = 'family' | 'partner'
 declare type OffenceElements = 'arson' | 'domesticAbuse' | 'excessiveViolence' | 'sexualElement' | 'stalking' | 'victimTargeted' | 'violence' | 'weapon' | 'none'
 declare type Motivations = 'addictions' | 'pressure' | 'emotional' | 'financial' | 'hatred' | 'power' | 'sexual' | 'thrill' | 'other'
 declare type VictimType = 'people' | 'other'
-declare type HowManyOthers = '0' | '1' | '2' | '3' | '4' | '5' | '6to10' | '11to15' | 'more'
+declare type HowManyOthers = '0' | '1' | '2' | '3' | '4' | '5' | '6-10' | '11-15' | '15+'
 
 // Victims
 declare type VictimRelationship = 'stranger' | 'staff' | 'parent' | 'partner' | 'exPartner' | 'child' | 'otherFamily' | 'friend' | 'other'

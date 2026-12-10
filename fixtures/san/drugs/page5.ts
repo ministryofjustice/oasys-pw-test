@@ -18,23 +18,7 @@ export class Page5 extends BaseSanEditPage {
     opiatesWhenInjected = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#drugs_injected_in_the_last_six_months_other_opiates', drugsWhenUsedOptions)
     steroidsWhenInjected = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#drugs_injected_in_the_last_six_months_steroids', drugsWhenUsedOptions)
     otherWhenInjected = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#drugs_injected_in_the_last_six_months_other_drug', drugsWhenUsedOptions)
-    
-    injectedBeforeCustody = new Element.ConditionalCheckboxGroup<InjectableDrugType | 'none'>(this.page, checkboxValuesLookup)
-
-    amphetaminesWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_amphetamines', drugsWhenUsedOptions)
-    benzodiazepinesWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_benzodiazepines', drugsWhenUsedOptions)
-    cocaineWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_cocaine', drugsWhenUsedOptions)
-    crackWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_crack', drugsWhenUsedOptions)
-    heroinWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_heroin', drugsWhenUsedOptions)
-    ketamineWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_ketamine', drugsWhenUsedOptions)
-    mephedroneWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_mephedrone', drugsWhenUsedOptions)
-    methadoneWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_methadone_not_prescribed', drugsWhenUsedOptions)
-    prescribedWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_misused_prescribed_drugs', drugsWhenUsedOptions)
-    opiatesWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_other_opiates', drugsWhenUsedOptions)
-    steroidsWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_steroids', drugsWhenUsedOptions)
-    otherWhenInjectedBeforeCustody = new Element.CheckboxGroup<DrugsWhenUsed>(this.page, '#custody_drug_injected_in_the_six_months_before_custody_other_drug', drugsWhenUsedOptions)
-
-}
+    }
 
 const checkboxValuesLookup: { [key in (InjectableDrugType | 'none')]: string } = {
     'amphetamines': 'AMPHETAMINES',

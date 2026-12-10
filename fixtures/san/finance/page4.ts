@@ -6,7 +6,7 @@ import { sanGoodToBadOptions } from '../sanSection'
 export class Page4 extends BaseSanEditPage {
 
     howGoodManaging = new Element.Radiogroup<SanGoodToBad>(this.page, '#finance_money_management', sanGoodToBadOptions)
-    debt = new Element.CheckboxGroup<'own' | 'someoneElse' | 'no' | 'unknown'>(this.page, '#finance_debt', ['own', 'someoneElse', '-', 'no', 'unknown'])
+    debt = new Element.CheckboxGroup<'own' | 'someoneElse' | 'no' | 'unknown'>(this.page, '#finance_debt', ['own', 'someoneElse', 'no', 'unknown'])
 
 
     async populateMinimal() {

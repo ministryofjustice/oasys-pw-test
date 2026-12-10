@@ -56,7 +56,6 @@ for (const mode of ['community', 'custody']) {
             { ref: 19, incomeSource: ['family', 'pension', 'studentLoan', 'offending'], overReliant: 'no', anyIssues: 'no', howGoodManaging: null },
         ]
 
-        // TODO no PA if no concerns
 
         for (const test of testCases) {
             // Get to the right starting screen
@@ -87,8 +86,14 @@ for (const mode of ['community', 'custody']) {
         if (sanMode == 'custody') {
             await san.finance.page3.incomeSourceInCustody.setValue(['employment'])
         }
-        await san.finance.page3.anyIssues.setValue('no')
+        await san.finance.page3.anyIssues.setValue('yes')
         await san.finance.saveAndContinue()
+        await san.finance.page4.howGoodManaging.setValue('good')
+        await san.finance.page4.debt.setValue(['no'])
+        await san.finance.saveAndContinue()
+        await san.finance.page6.wantChanges.setValue('madeChanges')
+        await san.finance.saveAndContinue()
+
         await san.returnToOASys()
 
         await paTest(assessmentPk, san.finance, oasys, assessment, san)

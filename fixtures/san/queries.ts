@@ -212,7 +212,7 @@ export class Queries {
      *  - expectedVersion: version number that should be returned by SAN
      *  - expectedSpVersion: version number for the sentence plan that should be returned by SAN
      */
-    async  checkSanSigningCall(pk: number, expectedUser: TestUser, signingType: 'SELF' | 'COUNTERSIGN') {
+    async checkSanSigningCall(pk: number, expectedUser: TestUser, signingType: 'SELF' | 'COUNTERSIGN') {
 
         await this.checkSanCall('Signing', 'SIGN', 'sign', pk, expectedUser, { signingType: signingType })
     }
@@ -354,9 +354,11 @@ export class Queries {
      *  - expectedUser: OASys User Id for the user merging the offenders
      *  - pkPairs: an array of \{ old: number, new: number \}, each pair contains expected values for the old and new assessment PKs.
      */
-    async checkSanMergeCall(expectedUser: TestUser, pkPairs: number) {  // TODO fix/finish this
+    async checkSanMergeCall(expectedUser: TestUser, pkPairs: SanMergePks, numPairs?: number) {
 
-        log(`Checking Merge call for ${JSON.stringify(pkPairs)}`)
+        const expectedPairs = pkPairs ? pkPairs.length : numPairs
+
+        log(`Checking Merge call for ${expectedPairs} assessments`)
         const query = `select log_text from eor.clog where log_source like '%${expectedUser.username}%SAN_MERGE_DEMERGE_URL%' order by time_stamp desc fetch first 2 rows only`
         const clogData = await this.oasysDb.getData(query)
         let failed = false
@@ -375,12 +377,22 @@ export class Queries {
             const jsonEnd = clogData[1][0].search('p_token') - 1
             const callData = JSON.parse(clogData[1][0].substring(jsonStart, jsonEnd))
 
-            const mergeData = callData['merge']
-            mergeData.sort(arraySort)
+            const mergeData = callData['merge'] as { oldOasysAssessmentPK: string, newOasysAssessmentPK: string }[]
 
-            if (mergeData.length != pkPairs) {
-                log(`Expected ${pkPairs} pairs, found ${mergeData.length}`)
+            if (mergeData.length != expectedPairs) {
+                log(`Expected ${expectedPairs} pairs, found ${mergeData.length}`)
                 failed = true
+            }
+
+            if (pkPairs) {  // Check the PKs if provided
+                pkPairs.sort((a, b) => a.oldPk - b.oldPk)
+                mergeData.sort((a, b) => Number.parseInt(a.oldOasysAssessmentPK) - Number.parseInt(b.oldOasysAssessmentPK))
+                for (let i = 0; i < pkPairs.length; i++) {
+                    if (pkPairs[i].oldPk != Number.parseInt(mergeData[i].oldOasysAssessmentPK) || pkPairs[i].newPk != Number.parseInt(mergeData[i].newOasysAssessmentPK)) {
+                        log(`Expected ${pkPairs[i]}, found ${mergeData[i]}`)
+                        failed = true
+                    }
+                }
             }
 
             if (callData['userDetails']['id'] != expectedUser.username) {
@@ -401,7 +413,6 @@ export class Queries {
 
         expect(failed).toBeFalsy()
     }
-
 
 
     /**
@@ -426,20 +437,6 @@ export class Queries {
             lastupd_from_san: sanDataTime
         })
     }
-
-    // /**
-    //  * 
-    //  */
-    // async checkSanLockIncompleteTimestamp(pk: number) {
-
-    //     oasys.San.getSanApiTime(pk, 'SAN_GET_ASSESSMENT', 'getSanDataTime')
-    //     oasys.San.getSanApiTime(pk, 'SAN_LOCK_INCOMPLETE', 'lockIncompleteTime')
-    //     cy.get<Temporal.PlainDateTime>('@getSanDataTime').then((getSanDataTime) => {
-    //         cy.get<Temporal.PlainDateTime>('@lockIncompleteTime').then((lockIncompleteTime) => {
-    //             expect(oasysDateTime.timestampDiff(getSanDataTime, lockIncompleteTime)).gt(0)
-    //         })
-    //     })
-    // }
 
     async checkSanCall(name: string, sourceFilter: string, url: string, pk: number, expectedUser: TestUser,
         otherChecks?: { signingType?: 'SELF' | 'COUNTERSIGN', outcome?: string }) {
@@ -590,22 +587,4 @@ function findSpVersion(data: string): number {
     const vEnd = spVersionNumber.search('}')
     const number = parseInt(spVersionNumber.substring(0, vEnd))
     return number
-}
-
-function arraySort(a: { [key: string]: string }, b: { [key: string]: string }): number {
-
-    const aString = concatObject(a)
-    const bString = concatObject(b)
-
-    return aString > bString ? 1 : aString < bString ? -1 : 0
-}
-
-function concatObject(obj: { [key: string]: string }): string {
-
-    // Concatenate all properties in an object to create a sort order
-    let result = ''
-    Object.keys(obj).sort().forEach((key) => {
-        result += obj[key]
-    })
-    return result
 }

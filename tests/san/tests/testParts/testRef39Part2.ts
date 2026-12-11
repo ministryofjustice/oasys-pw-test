@@ -26,7 +26,13 @@ export function mergeAndCreateAssessment(mergeTestData: MergeTestData) {
         // Get new assessment PKs
         mergeTestData.crn1AfterMergePks = await assessment.queries.getAllSetPksByProbationCrn(mergeTestData.offender1.probationCrn)
         mergeTestData.crn2AfterMergePks = await assessment.queries.getAllSetPksByProbationCrn(mergeTestData.offender2.probationCrn)
-        await san.queries.checkSanMergeCall(user.prob.probSanHeadPdu, 3)  // TODO fix this
+
+        const sanMergePks: SanMergePks = [
+            { oldPk: mergeTestData.offender1Pks[0], newPk: mergeTestData.crn1AfterMergePks[0] },
+            { oldPk: mergeTestData.offender2Pks[0], newPk: mergeTestData.crn2AfterMergePks[0] },
+            { oldPk: mergeTestData.offender2Pks[1], newPk: mergeTestData.crn2AfterMergePks[2] },
+        ]
+        await san.queries.checkSanMergeCall(user.prob.probSanHeadPdu, sanMergePks)
         await user.logout()
     })
 

@@ -11,9 +11,9 @@ declare type SanSection = 'accommodation' | 'employment' | 'finance' | 'drugs' |
 declare type SanSectionTitle = 'Accommodation' | 'Employment and education' | 'Finances' | 'Drug use' | 'Alcohol use' | 'Health and wellbeing'
     | 'Personal relationships and community' | 'Thinking, behaviours and attitudes' | 'Offence analysis'
 
-declare type SanSection = 'Accommodation' | 'Employment and education' | 'Finances' | 'Drug use' | 'Alcohol use' | 'Health and wellbeing'
-    | 'Personal relationships and community' | 'Thinking, behaviours and attitudes' | 'Offence analysis' | 'Sentence plan'
+declare type SanMode = 'community' | 'custody'
 
+declare type SanMergePks = { oldPk: number, newPk: number }[]
 
 // Generic
 declare type SanYesNo = 'yes' | 'no'

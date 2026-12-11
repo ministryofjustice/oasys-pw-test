@@ -14,7 +14,12 @@ export function demergeAndCheckOffenders(mergeTestData: MergeTestData) {
         await oasys.clickButton('Close')
         await user.logout()
 
-        await san.queries.checkSanMergeCall(user.admin, 3)  // TODO fix this
+        const sanMergePks: SanMergePks = [
+            { oldPk: mergeTestData.crn1AfterMergePks[0], newPk: mergeTestData.offender1Pks[0] },
+            { oldPk: mergeTestData.crn2AfterMergePks[0], newPk: mergeTestData.offender2Pks[0] },
+            { oldPk: mergeTestData.crn2AfterMergePks[2], newPk: mergeTestData.offender2Pks[1] },
+        ]
+        await san.queries.checkSanMergeCall(user.admin, sanMergePks)
     })
 
     test('Merge tests part 6 - check assessment on offender 1, and create a new one', async ({ oasys, user, offender, assessment, san }) => {

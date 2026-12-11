@@ -223,7 +223,7 @@ class PniCalc {
             pniParams.vrpBand = dbAssessment.riskDetails.ovpRisk
         }
 
-        const pniCalcResult = pniCalc(pniParams)
+        const pniCalcResult = pniCalc(pniParams, 1)  // TODO switch to version 2 when it's deployed
 
         let missingFields: string[] = pniCalcResult.apiMissingFields ? [] : null
         if (pniCalcResult.apiMissingFields) {

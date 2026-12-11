@@ -7,10 +7,14 @@ export class Data {
 
     constructor(private readonly oasysDb: OasysDb) { }
 
-    async getPniTestParameters(probationCrn: string, pk: number): Promise<{ pniParams: PniParams, connectParams: ConnectParams, oasysSetValues: OasysSetValues }> {
+    async getPniTestParameters(probationCrn: string, pk: number, offenderPk?: number) // Use offender PK in pre-prod, selecting by CRN is too slow
+        : Promise<{ pniParams: PniParams, connectParams: ConnectParams, oasysSetValues: OasysSetValues }> {
 
         // Offender data
-        const offenderData = await this.oasysDb.getData(`select custody_ind, remand_ind from eor.offender where cms_prob_number = '${probationCrn}'`)
+        const query = offenderPk
+            ? `select custody_ind, remand_ind from eor.offender where offender_pk = ${offenderPk}`
+            : `select custody_ind, remand_ind from eor.offender where cms_prob_number = '${probationCrn}'`
+        const offenderData = await this.oasysDb.getData(query)
         const community = offenderData[0][0] != 'Y' && offenderData[0][1] != 'Y'
 
         // oasys_Set
@@ -31,7 +35,7 @@ export class Data {
 
         const pniParams = new PniParams()
         pniParams.populateForCalculatorTest(oasysSetValues, qaValues, sara, community)
-        
+
         return {
             pniParams: pniParams,
             connectParams: new ConnectParams(oasysSetValues, qaValues, community),
@@ -70,6 +74,8 @@ const oasysSetColumns: Columns = {
     ospIic: { name: 'osp_iic_risk_recon_elm', type: 'string' },
     ospC: { name: 'osp_c_risk_recon_elm', type: 'string' },
     ospI: { name: 'osp_i_risk_recon_elm', type: 'string' },
+    svrpStaticBand: { name: 'snsv_stat_band_risk_recon_elm', type: 'string' },
+    svrpDynamicBand: { name: 'snsv_dyn_band_risk_recon_elm', type: 'string' },
     arpPercentageScore: { name: 'ogp2_percentage_2yr', type: 'float' },
     rsrPercentageScore: { name: 'rsr_percentage_score', type: 'float' },
     dateOfBirth: { name: 'date_of_birth', type: 'date' },
@@ -93,6 +99,8 @@ export class OasysSetValues {
     ospIic: string
     ospC: string
     ospI: string
+    svrpStaticBand: string
+    svrpDynamicBand: string
 
     arpPercentageScore: number
     rsrPercentageScore: number

@@ -1,7 +1,7 @@
 import { PniCalcResult } from './data/pniCalcResult'
 import { PniParams } from './data/pniParams'
 
-export function pniCalc(pniParams: PniParams): PniCalcResult {
+export function pniCalc(pniParams: PniParams, version: 1 | 2): PniCalcResult {
 
     const result = new PniCalcResult()
     const missingFields: string[] = []
@@ -176,6 +176,10 @@ export function pniCalc(pniParams: PniParams): PniCalcResult {
         riskLevelProject = 'H'
         missingFields.push('ARP')
     }
+    if (version == 2 && pniParams.svrpBand == null) {
+        riskLevelProject = 'H'
+        missingFields.push('SVRP')
+    }
     if (pniParams.vrpBand == null) {
         riskLevelProject = 'H'
         missingFields.push('VRP')
@@ -188,7 +192,7 @@ export function pniCalc(pniParams: PniParams): PniCalcResult {
         riskLevelProject = 'H'
         missingFields.push('OSP-IIC')
     }
-    if (pniParams.ospDc == 'NA' && pniParams.ospIic == 'NA' && rsrRiskLevel == null) {
+    if (version == 1 && pniParams.ospDc == 'NA' && pniParams.ospIic == 'NA' && rsrRiskLevel == null) {
         riskLevelProject = 'H'
         missingFields.push('CSRP')
     }
@@ -205,12 +209,21 @@ export function pniCalc(pniParams: PniParams): PniCalcResult {
         missingFields.push('SARA risk to other')
     }
 
+    const versionSpecificHighRisk = version == 1
+        ? pniParams.ospDc == 'NA' && pniParams.ospIic == 'NA' && rsrRiskLevel == 'H'
+        : pniParams.svrpBand == 'H' || pniParams.svrpBand == 'V'
+
+    const versionSpecificMediumRisk = version == 1
+        ? pniParams.ospDc == 'NA' && pniParams.ospIic == 'NA' && rsrRiskLevel == 'M'
+        : pniParams.svrpBand == 'M'
+
     // Now calculate the risk domain
     if (['H', 'V'].includes(pniParams.arpBand) || ['H', 'V'].includes(pniParams.vrpBand) || ['H', 'V'].includes(pniParams.ospDc) || pniParams.ospIic == 'H' ||
-        (pniParams.ospDc == 'NA' && pniParams.ospIic == 'NA' && rsrRiskLevel == 'H') || pniParams.saraRiskPartner == 3 || pniParams.saraRiskOther == 3) {
+        versionSpecificHighRisk || pniParams.saraRiskPartner == 3 || pniParams.saraRiskOther == 3) {
         result.riskLevel = 'H'
         riskLevelProject = 'H'
-    } else if (pniParams.arpBand == 'M' || pniParams.vrpBand == 'M' || pniParams.ospDc == 'M' || pniParams.ospIic == 'M' || (pniParams.ospDc == 'NA' && pniParams.ospIic == 'NA' && rsrRiskLevel == 'M') || pniParams.saraRiskPartner == 2 || pniParams.saraRiskOther == 2) {
+    } else if (pniParams.arpBand == 'M' || pniParams.vrpBand == 'M' || pniParams.ospDc == 'M' || pniParams.ospIic == 'M' || versionSpecificMediumRisk ||
+        pniParams.saraRiskPartner == 2 || pniParams.saraRiskOther == 2) {
         result.riskLevel = 'M'
     } else {
         result.riskLevel = 'L'

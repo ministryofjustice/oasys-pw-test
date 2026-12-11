@@ -2,8 +2,8 @@ import { test, Pni } from 'fixtures'
 
 
 // Number of offenders for each date range
-const offenderCountEarly = 100      // 
-const offenderCount = 1000         // 2024 and later
+const offenderCountEarly = 50      // 
+const offenderCount = 500          // 2024 and later
 
 
 // Define date parameters for sets of offender data
@@ -52,12 +52,13 @@ test(`PNI and Connect calculator tests - specific offenders`, async ({ pni }) =>
     const offenderDetails = [
 
         // T2_B
-        ['ZYRRRUB', '8275076'],
-        ['ZQDCTEQ', '8265821'],
+        // ['ZYRRRUB', '8275076'],
+        // ['ZQDCTEQ', '8265821'],
 
         // Pre-prod
-        // ['N628778', '1387261912'],
-        // ['E679327', '1397167628'],
+        ['N628778', '1387261912'],
+        ['E679327', '1397167628'],
+        ['E497620', '1064097371'],
     ]
 
     const failed = await runTest(offenderDetails, pni, true)

@@ -93,7 +93,6 @@ test('SAN integration - test refs 23 and 33', async ({ oasys, user, offender, as
         and Risk Category OGRS, OGP and OVP just show dashes, both OSP rows show N/A,  the RSR row shows N/A and then two dashes`, 'Test step')
 
     await assessment.summarySheet.goto()
-    await oasys.clickButton('Save')  // TODO workaround for defect NOD-1165
     const expectedValues: ColumnValues[] = [
         {
             name: 'oasysSection',

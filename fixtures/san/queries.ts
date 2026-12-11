@@ -586,10 +586,8 @@ export class Queries {
 
     async getLatestQuestionUpdateTime(pk: number): Promise<string> {
 
-        // TODO added workaround for NOD-1xxx, ignore R2.2.2 as it might get created
         const query = `select max(to_char(q.lastupd_date, '${oasysDateTime.oracleTimestampFormat}')) from eor.oasys_set st, eor.oasys_section s, eor.oasys_question q
                 where st.oasys_set_pk = s.oasys_set_pk and s.oasys_section_pk = q.oasys_section_pk
-                and q.ref_question_code <> 'R2.2.2'
                 and st.oasys_set_pk = ${pk}`
         const data = await this.oasysDb.getData(query)
         return data[0][0]

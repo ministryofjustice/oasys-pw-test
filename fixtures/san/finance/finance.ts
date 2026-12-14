@@ -43,4 +43,22 @@ export class Finance extends BaseSanSection {
         await this.page2.overReliantDetails.setValue('Some details')
         await this.saveAndContinue()
     }
+
+    async populateWithMinimalIssues(skipPa = false) {
+
+        
+        await this.goto()
+        await this.page1.populateMinimal()
+        await this.saveAndContinue()
+        await this.page3.anyIssues.setValue('yes')
+        await this.saveAndContinue()
+        await this.page4.populateMinimal()
+        await this.saveAndContinue()
+        await this.page6.wantChanges.setValue('madeChanges')
+        await this.saveAndContinue()
+        if (!skipPa) {
+            await this.openPractitionerAnalysis()
+            await this.markAsComplete()
+        }
+    }
 }

@@ -13,7 +13,7 @@ export class Data {
         // Offender data
         const query = offenderPk
             ? `select custody_ind, remand_ind from eor.offender where offender_pk = ${offenderPk}`
-            : `select custody_ind, remand_ind from eor.offender where cms_prob_number = '${probationCrn}'`
+            : `select custody_ind, remand_ind from eor.offender where upper(cms_prob_number) = '${probationCrn}'`
         const offenderData = await this.oasysDb.getData(query)
         const community = offenderData[0][0] != 'Y' && offenderData[0][1] != 'Y'
 

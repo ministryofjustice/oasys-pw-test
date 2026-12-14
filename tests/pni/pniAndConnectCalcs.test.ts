@@ -35,7 +35,7 @@ for (let i = 0; i < dateConditions.length; i++) {
 
         const offenderQuery = `select * from 
                 (select cms_prob_number, offender_pk from eor.offender 
-                where cms_prob_number is not null
+                where upper(cms_prob_number) is not null
                 and deleted_date is null
                 and create_date <= ${dateFilter} 
                 order by create_date desc)

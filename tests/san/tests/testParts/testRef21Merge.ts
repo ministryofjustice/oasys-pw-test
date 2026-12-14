@@ -6,7 +6,7 @@ export function testRef21Merge(offender1: OffenderDef, offender2: OffenderDef, o
 
         log('Check original cloning details', 'Test step')
         const oasysSetQuery = `select os.cloned_from_prev_oasys_san_pk from eor.offender o, eor.oasys_assessment_group oag, eor.oasys_set os 
-                                    where o.cms_prob_number = '${offender2.probationCrn}'
+                                    where upper(o.cms_prob_number) = '${offender2.probationCrn}'
                                     and o.deleted_date is null
                                     and oag.offender_pk = o.offender_pk
                                     and os.oasys_assessment_group_pk = oag.oasys_assessment_group_pk

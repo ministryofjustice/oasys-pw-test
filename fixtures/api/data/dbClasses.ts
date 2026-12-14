@@ -40,7 +40,7 @@ export class DbOffenderWithAssessments {
 
     static query(crnSource: Provider, crn: string): string {
 
-        return buildQuery(offenderColumns, ['offender'], `deleted_date is null and ${crnSource == 'prob' ? 'cms_prob_number' : 'cms_pris_number'} = '${crn}'`, null)
+        return buildQuery(offenderColumns, ['offender'], `deleted_date is null and upper(${crnSource == 'prob' ? 'cms_prob_number' : 'cms_pris_number'}) = '${crn}'`, null)
     }
 
     constructor(offenderData: string[]) {

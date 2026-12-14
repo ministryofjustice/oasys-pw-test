@@ -25,7 +25,7 @@ test('OGRS rescoring (LIC) datafix test', async ({ ogrs, oasysDb }) => {
         const probationCrn = inputs[i][0]
         const assessmentPk = utils.stringToInt(inputs[i][1])
 
-        const offenderQuery = `select offender_pk from eor.offender where cms_prob_number = '${probationCrn}'`
+        const offenderQuery = `select offender_pk from eor.offender where upper(cms_prob_number) = '${probationCrn}'`
         const offenderPk = await oasysDb.getSingleNumericValue(offenderQuery)
         const testCase = await ogrs.rescoringLic.getRescoreOffender(offenderPk, probationCrn)
 

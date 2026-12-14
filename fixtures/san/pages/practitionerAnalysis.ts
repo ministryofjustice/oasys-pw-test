@@ -43,4 +43,14 @@ export class PractitionerAnalysis extends BaseSanEditPage {
         await this.riskOfHarmYesDetails.setValue(`Risk details for ${this.idPrefix}`)
         await this.riskOfReoffending.setValue('no')
     }
+
+    async populateFull() {
+
+        await this.strengths.setValue('yes')
+        await this.strengthsYesDetails.setValue(utils.oasysString(1425))
+        await this.riskOfHarm.setValue('yes')
+        await this.riskOfHarmYesDetails.setValue(utils.oasysString(1425))
+        await this.riskOfReoffending.setValue('yes')
+        await this.riskOfReoffendingYesDetails.setValue(utils.oasysString(1425))
+    }
 }

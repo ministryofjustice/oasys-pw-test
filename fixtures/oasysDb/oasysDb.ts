@@ -106,7 +106,7 @@ export class OasysDb {
                 crn += getRandomChar()
             }
 
-            count = await this.selectCount(`select count(*) from eor.offender where cms_prob_number = '${crn}'`)
+            count = await this.selectCount(`select count(*) from eor.offender where upper(cms_prob_number) = '${crn}'`)
 
         } while (count > 0)
 

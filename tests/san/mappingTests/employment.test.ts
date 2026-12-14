@@ -1,144 +1,142 @@
-import { test, Assessment, San, Oasys } from 'fixtures'
+import { test, Assessment, San } from 'fixtures'
 import { getMappingTestOffender } from './mappingTestOffender'
 import { paTest } from './practitionerAnalysis'
 
 type TestCase = {
     ref: number,
-    page1: {
-        employmentStatus: EmploymentStatus,
-        employmentType: EmploymentType,
-        unavailableEmployedBefore: SanYesNo,
-        lookingEmployedBefore: SanYesNo,
-        notLookingEmployedBefore: SanYesNo,
-    },
-    page2: {
-        employmentHistory: EmploymentHistory,
-        highestQual: HighestQual,
-        professionalQual: SanYesNoUnknown,
-        professionalQualDetails: string,
-        skills: SanYesNoSome,
-        difficulties: SanDifficulties[],
-        readingLevel: SanSignificantSome,
-        writingLevel: SanSignificantSome,
-        numeracyLevel: SanSignificantSome,
-        educationExperience: SanExperience,
-    }
+    employmentStatus: EmploymentStatus,
+    everHadAJob: SanYesNo,
+    employmentHistory: EmploymentHistory,
+    anyQual: SanYesNoUnknown,
+    skills: SanYesSomeNo,
+    difficulties: SanDifficulties[],
+    readingLevel: SanSignificantSome,
+    writingLevel: SanSignificantSome,
+    numeracyLevel: SanSignificantSome,
 }
 
-test.describe.configure({ retries: 1 })
-test('Mapping test AAP: employment and education', async ({ oasys, user, offender, assessment, san }) => {
+// test.describe.configure({ retries: 1 })
 
-    const mappingTestOffender = await getMappingTestOffender()
+for (const mode of ['community']) {//, 'custody']) {
+    test(`Mapping test V2 ${mode}: employment and education`, async ({ oasys, user, offender, assessment, san }) => {
 
-    // Delete previous assessments so no data gets cloned
-    await user.admin.login(providers.prob.san)
-    await offender.searchAndSelectByCrn(mappingTestOffender.probationCrn)
-    await assessment.deleteAll(mappingTestOffender.surname, mappingTestOffender.forename1)
-    await user.logout()
+        sanMode = mode as SanMode
+        const mappingTestOffender = await getMappingTestOffender()
 
-    // Create a new SAN assessment
-    await user.prob.probSanUnappr.login()
-    await offender.searchAndSelectByCrn(mappingTestOffender.probationCrn)
-    const assessmentPk = await assessment.createProb({ purposeOfAssessment: 'Start of Community Order', assessmentLayer: 'Full (Layer 3)' })
+        // Delete previous assessments so no data gets cloned
+        await user.admin.login(sanMode == 'community' ? providers.prob.san : providers.pris.san)
+        await offender.searchAndSelectByPnc(mappingTestOffender.pnc)
+        await assessment.deleteAll(mappingTestOffender.surname, mappingTestOffender.forename1)
+        await user.logout()
 
-    let failed = 0
-
-    const testCases: TestCase[] = [
-        { ref: 0, page1: { employmentStatus: null, employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: null },
-        { ref: 1, page1: { employmentStatus: 'employed', employmentType: 'partTime', unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: null },
-        { ref: 2, page1: { employmentStatus: 'selfEmployed', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: null, highestQual: null, professionalQual: null, professionalQualDetails: null, skills: null, difficulties: [], readingLevel: null, writingLevel: null, numeracyLevel: null, educationExperience: null } },
-        { ref: 3, page1: { employmentStatus: 'retired', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: null },
-        { ref: 4, page1: { employmentStatus: 'unavailable', employmentType: null, unavailableEmployedBefore: 'yes', lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: null },
-        { ref: 5, page1: { employmentStatus: 'unavailable', employmentType: null, unavailableEmployedBefore: 'no', lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: null },
-        { ref: 6, page1: { employmentStatus: 'unemployedLooking', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: 'yes', notLookingEmployedBefore: null }, page2: null },
-        { ref: 7, page1: { employmentStatus: 'unemployedLooking', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: 'no', notLookingEmployedBefore: null }, page2: null },
-        { ref: 8, page1: { employmentStatus: 'unemployedNotLooking', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: 'yes' }, page2: null },
-        { ref: 9, page1: { employmentStatus: 'unemployedNotLooking', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: 'no' }, page2: null },
-        { ref: 10, page1: { employmentStatus: 'employed', employmentType: 'partTime', unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: 'continuous', highestQual: 'entryLevel', professionalQual: 'yes', professionalQualDetails: 'some qualifications', skills: 'yes', difficulties: ['none'], readingLevel: null, writingLevel: null, numeracyLevel: null, educationExperience: 'positive' } },
-        { ref: 11, page1: { employmentStatus: 'selfEmployed', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: 'generallyEmployed', highestQual: 'level1', professionalQual: 'no', professionalQualDetails: null, skills: 'some', difficulties: ['none'], readingLevel: null, writingLevel: null, numeracyLevel: null, educationExperience: 'mostlyPositive' } },
-        { ref: 12, page1: { employmentStatus: 'employed', employmentType: 'fullTime', unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: 'unstable', highestQual: 'level2', professionalQual: 'unknown', professionalQualDetails: null, skills: 'no', difficulties: ['none'], readingLevel: null, writingLevel: null, numeracyLevel: null, educationExperience: 'positiveNegative' } },
-        { ref: 13, page1: { employmentStatus: 'selfEmployed', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: 'unstable', highestQual: 'level3', professionalQual: 'yes', professionalQualDetails: utils.oasysString(400), skills: 'no', difficulties: ['reading'], readingLevel: 'some', writingLevel: null, numeracyLevel: null, educationExperience: 'mostlyNegative' } },
-        { ref: 14, page1: { employmentStatus: 'employed', employmentType: 'temporary', unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: 'unstable', highestQual: 'level4', professionalQual: 'no', professionalQualDetails: null, skills: 'no', difficulties: ['writing'], readingLevel: null, writingLevel: 'some', numeracyLevel: null, educationExperience: 'negative' } },
-        { ref: 15, page1: { employmentStatus: 'selfEmployed', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: 'unstable', highestQual: 'level5', professionalQual: 'unknown', professionalQualDetails: null, skills: 'no', difficulties: ['numeracy'], readingLevel: null, writingLevel: null, numeracyLevel: 'some', educationExperience: 'unknown' } },
-        { ref: 16, page1: { employmentStatus: 'selfEmployed', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: 'unstable', highestQual: 'level6', professionalQual: 'yes', professionalQualDetails: 'Some text!!!', skills: 'no', difficulties: ['reading', 'writing', 'numeracy'], readingLevel: 'some', writingLevel: 'some', numeracyLevel: 'some', educationExperience: 'positive' } },
-        { ref: 17, page1: { employmentStatus: 'employed', employmentType: 'apprenticeship', unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: 'unstable', highestQual: 'level7', professionalQual: 'no', professionalQualDetails: null, skills: 'no', difficulties: ['reading', 'writing', 'numeracy'], readingLevel: 'significant', writingLevel: 'some', numeracyLevel: 'some', educationExperience: 'mostlyPositive' } },
-        { ref: 18, page1: { employmentStatus: 'unemployedLooking', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: 'yes', notLookingEmployedBefore: null }, page2: { employmentHistory: 'unstable', highestQual: 'level8', professionalQual: 'unknown', professionalQualDetails: null, skills: 'no', difficulties: ['reading', 'writing', 'numeracy'], readingLevel: 'some', writingLevel: 'significant', numeracyLevel: 'some', educationExperience: 'positiveNegative' } },
-        { ref: 19, page1: { employmentStatus: 'selfEmployed', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: 'unstable', highestQual: 'none', professionalQual: 'yes', professionalQualDetails: utils.oasysString(400), skills: 'no', difficulties: ['reading', 'writing', 'numeracy'], readingLevel: 'some', writingLevel: 'some', numeracyLevel: 'significant', educationExperience: 'mostlyNegative' } },
-        { ref: 20, page1: { employmentStatus: 'selfEmployed', employmentType: null, unavailableEmployedBefore: null, lookingEmployedBefore: null, notLookingEmployedBefore: null }, page2: { employmentHistory: 'unstable', highestQual: 'unknown', professionalQual: 'yes', professionalQualDetails: utils.oasysString(400), skills: 'no', difficulties: ['none'], readingLevel: null, writingLevel: null, numeracyLevel: null, educationExperience: 'negative' } },
-    ]
-
-
-    for (const test of testCases) {
-        // Get to the right starting screen
-        await san.gotoSan('Employment and education', true)
-        await san.employment.backToStart()
-        // Set values on SAN, return to OASys and check the results
-        await scenario(test, san)
-        await san.returnToOASys()
-        await oasys.clickButton('Previous', true)
-        await oasys.clickButton('Next', true)
-
-        log(JSON.stringify(test))
-        const scenarioFailed = await checkAnswers(assessmentPk, test, assessment)
-        if (scenarioFailed) {
-            failed++
+        // Create a new SAN assessment
+        if (sanMode == 'community') {
+            await user.prob.probSanUnappr.login()
+        } else {
+            await user.pris.prisSanPom.login()
         }
-        console.log(`Ref ${test.ref} ${scenarioFailed ? 'FAILED' : 'Passed'}`)
+        await offender.searchAndSelectByPnc(mappingTestOffender.pnc)
+        let assessmentPk: number
+        if (sanMode == 'community') {
+            assessmentPk = await assessment.createProb({ purposeOfAssessment: 'Start of Community Order', assessmentLayer: 'Full (Layer 3)' })
+        } else {
+            assessmentPk = await assessment.createPris({ purposeOfAssessment: 'Start custody', assessmentLayer: 'Full (Layer 3)' })
+        }
 
-    }
+        let failed = 0
 
-    expect(failed).toBe(0)
+        const testCases: TestCase[] = [
+            { ref: 1, employmentStatus: null, everHadAJob: null, employmentHistory: null, anyQual: null, skills: null, difficulties: null, readingLevel: null, writingLevel: null, numeracyLevel: null },
+            { ref: 2, employmentStatus: 'employed', everHadAJob: null, employmentHistory: null, anyQual: null, skills: null, difficulties: null, readingLevel: null, writingLevel: null, numeracyLevel: null },
+            { ref: 3, employmentStatus: 'retired', everHadAJob: null, employmentHistory: null, anyQual: null, skills: null, difficulties: null, readingLevel: null, writingLevel: null, numeracyLevel: null },
+            { ref: 4, employmentStatus: 'unavailable', everHadAJob: 'yes', employmentHistory: null, anyQual: null, skills: null, difficulties: null, readingLevel: null, writingLevel: null, numeracyLevel: null },
+            { ref: 5, employmentStatus: 'unavailable', everHadAJob: 'no', employmentHistory: null, anyQual: null, skills: null, difficulties: null, readingLevel: null, writingLevel: null, numeracyLevel: null },
+            { ref: 6, employmentStatus: 'unemployed', everHadAJob: 'yes', employmentHistory: null, anyQual: null, skills: null, difficulties: null, readingLevel: null, writingLevel: null, numeracyLevel: null },
+            { ref: 7, employmentStatus: 'unemployed', everHadAJob: 'no', employmentHistory: null, anyQual: 'no', skills: 'no', difficulties: ['reading', 'writing', 'numeracy'], readingLevel: null, writingLevel: null, numeracyLevel: null },
+            { ref: 8, employmentStatus: 'employed', everHadAJob: null, employmentHistory: 'continuous', anyQual: 'no', skills: 'yes', difficulties: ['none'], readingLevel: null, writingLevel: null, numeracyLevel: null },
+            { ref: 9, employmentStatus: 'retired', everHadAJob: null, employmentHistory: 'generallyEmployed', anyQual: 'no', skills: null, difficulties: ['reading'], readingLevel: 'some', writingLevel: null, numeracyLevel: null },
+            { ref: 10, employmentStatus: 'unavailable', everHadAJob: 'yes', employmentHistory: 'unstable', anyQual: 'no', skills: 'some', difficulties: ['writing'], readingLevel: null, writingLevel: 'some', numeracyLevel: null },
+            { ref: 11, employmentStatus: 'unavailable', everHadAJob: 'no', employmentHistory: null, anyQual: 'yes', skills: 'yes', difficulties: ['numeracy'], readingLevel: null, writingLevel: null, numeracyLevel: 'some' },
+            { ref: 12, employmentStatus: 'unemployed', everHadAJob: 'yes', employmentHistory: 'unknown', anyQual: 'yes', skills: 'no', difficulties: ['reading', 'writing'], readingLevel: 'significant', writingLevel: 'some', numeracyLevel: null },
+            { ref: 13, employmentStatus: 'unemployed', everHadAJob: 'no', employmentHistory: null, anyQual: 'yes', skills: 'some', difficulties: ['reading', 'numeracy'], readingLevel: 'some', writingLevel: null, numeracyLevel: 'significant' },
+            { ref: 14, employmentStatus: 'employed', everHadAJob: null, employmentHistory: 'unstable', anyQual: 'yes', skills: 'yes', difficulties: ['writing', 'numeracy'], readingLevel: null, writingLevel: 'significant', numeracyLevel: 'some' },
+            { ref: 15, employmentStatus: 'retired', everHadAJob: null, employmentHistory: 'unknown', anyQual: 'unknown', skills: null, difficulties: ['reading', 'writing', 'numeracy'], readingLevel: 'significant', writingLevel: 'significant', numeracyLevel: 'significant' },
+            { ref: 16, employmentStatus: 'unavailable', everHadAJob: 'yes', employmentHistory: 'continuous', anyQual: 'unknown', skills: 'some', difficulties: ['reading', 'writing'], readingLevel: 'some', writingLevel: 'significant', numeracyLevel: null },
+            { ref: 17, employmentStatus: 'unavailable', everHadAJob: 'no', employmentHistory: null, anyQual: 'unknown', skills: 'yes', difficulties: ['reading', 'numeracy'], readingLevel: 'significant', writingLevel: null, numeracyLevel: 'some' },
+            { ref: 18, employmentStatus: 'unemployed', everHadAJob: 'yes', employmentHistory: 'generallyEmployed', anyQual: 'unknown', skills: 'no', difficulties: ['writing', 'numeracy'], readingLevel: null, writingLevel: 'some', numeracyLevel: 'significant' },
+            { ref: 19, employmentStatus: 'unemployed', everHadAJob: 'no', employmentHistory: null, anyQual: 'unknown', skills: 'some', difficulties: ['reading', 'writing', 'numeracy'], readingLevel: 'some', writingLevel: 'some', numeracyLevel: 'some' },
+        ]
 
-    await paTest(assessmentPk, san.employment, oasys, assessment, san)
-    await user.logout()
-})
+
+        for (const test of testCases) {
+            // Get to the right starting screen
+            await san.gotoSan('employment', true)
+            await san.employment.backToStart()
+            // Set values on SAN, return to OASys and check the results
+            await scenario(test, san)
+            await san.returnToOASys()
+            await oasys.clickButton('Previous', true)
+            await oasys.clickButton('Next', true)
+
+            log(JSON.stringify(test))
+            const scenarioFailed = await checkAnswers(assessmentPk, test, assessment)
+            if (scenarioFailed) {
+                failed++
+            }
+            console.log(`Ref ${test.ref} ${scenarioFailed ? 'FAILED' : 'Passed'}`)
+
+        }
+
+        expect(failed).toBe(0)
+
+        // Complete everything needed for PA
+        await san.gotoSan('employment', true)
+        await san.employment.backToStart()
+        await san.employment.page1.populateMinimal()
+        await san.employment.saveAndContinue()
+        await san.employment.page3.populateMinimal()
+        await san.employment.page5.wantChanges.setValue('madeChanges')
+        await san.employment.saveAndContinue()
+        await san.returnToOASys()
+
+        await paTest(assessmentPk, san.employment, oasys, assessment, san)
+        await user.logout()
+    })
+}
 
 
 async function scenario(test: TestCase, san: San) {
 
-    await san.employment.page1.employmentStatus.setValue(test.page1.employmentStatus)
-    switch (test.page1.employmentStatus) {
-        case 'employed':
-            await san.employment.page1.employmentType.setValue(test.page1.employmentType)
-            break
-        case 'unavailable':
-            await san.employment.page1.unavailableEmployedBefore.setValue(test.page1.unavailableEmployedBefore)
-            break
-        case 'unemployedLooking':
-            await san.employment.page1.lookingEmployedBefore.setValue(test.page1.lookingEmployedBefore)
-            break
-        case 'unemployedNotLooking':
-            await san.employment.page1.notLookingEmployedBefore.setValue(test.page1.notLookingEmployedBefore)
-            break
-    }
+    await san.employment.page1.employmentStatus.setValue(test.employmentStatus)
     await san.employment.saveAndContinue()
-    if (test.page2) {
-        if (test.page1.notLookingEmployedBefore != 'no' && test.page1.unavailableEmployedBefore != 'no') {
-            await san.employment.page2.employmentHistory.setValue(test.page2.employmentHistory)
-        }
-        await san.employment.page2.additionalCommitments.setValue(['none'])
-        await san.employment.page2.highestQual.setValue(test.page2.highestQual)
-        await san.employment.page2.professionalQual.setValue(test.page2.professionalQual)
-        if (test.page2.professionalQual == 'yes') {
-            await san.employment.page2.professionalQualDetails.setValue(test.page2.professionalQualDetails)
-        }
-        await san.employment.page2.skills.setValue(test.page2.skills)
-        await san.employment.page2.difficulties.setValue(test.page2.difficulties)
-        if (test.page2.difficulties.includes('reading')) {
-            await san.employment.page2.readingLevel.setValue(test.page2.readingLevel)
-        }
-        if (test.page2.difficulties.includes('writing')) {
-            await san.employment.page2.writingLevel.setValue(test.page2.writingLevel)
-        }
-        if (test.page2.difficulties.includes('numeracy')) {
-            await san.employment.page2.numeracyLevel.setValue(test.page2.numeracyLevel)
-        }
-        if (test.page1.notLookingEmployedBefore != 'no' && test.page1.unavailableEmployedBefore != 'no') {
-            await san.employment.page2.employmentExperience.setValue('unknown')
-        }
-        await san.employment.page2.educationExperience.setValue(test.page2.educationExperience)
-        await san.employment.page2.wantChanges.setValue('madeChanges')
+    if (test.employmentStatus == 'unavailable') {
+        await san.employment.page2.unavailableEverHadAJob.setValue(test.everHadAJob)
         await san.employment.saveAndContinue()
+    } else if (test.employmentStatus == 'unemployed') {
+        await san.employment.page2.unemployedEverHadAJob.setValue(test.everHadAJob)
+        await san.employment.saveAndContinue()
+    }
+
+    if (test.employmentHistory) {
+        await san.employment.page3.employmentHistory.setValue(test.employmentHistory)
+        await san.employment.page3.additionalCommitments.setValue(['none'])
+        await san.employment.page3.anyQual.setValue(test.anyQual)
+        if (test.anyQual == 'yes') {
+            await san.employment.page3.qualDetails.setValue('details')
+        }
+        await san.employment.page3.skills.setValue(test.skills)
+        await san.employment.page3.difficulties.setValue(test.difficulties)
+        await san.employment.saveAndContinue()
+        if (test.difficulties && (test.readingLevel || test.writingLevel || test.numeracyLevel))
+            if (test.difficulties.includes('reading')) {
+                await san.employment.page4.readingLevel.setValue(test.readingLevel)
+            }
+        if (test.difficulties.includes('writing')) {
+            await san.employment.page4.writingLevel.setValue(test.writingLevel)
+        }
+        if (test.difficulties.includes('numeracy')) {
+            await san.employment.page4.numeracyLevel.setValue(test.numeracyLevel)
+        }
     }
 }
 
@@ -151,8 +149,9 @@ async function checkAnswers(assessmentPk: number, test: TestCase, assessment: As
         { q: '4.5', a: null },
         { q: '4.7', a: mapping4_7(test) },
         { q: '4.7.1', a: mapping4_7_1(test) },
+        { q: '4.8', a: null },
         { q: '4.9', a: mapping4_9(test) },
-        { q: '4.10', a: mapping4_10(test) },
+        { q: '4.10', a: null },
         { q: '4.90', a: null },
         { q: '4.91', a: null },
         { q: '4.92', a: null },
@@ -165,9 +164,9 @@ async function checkAnswers(assessmentPk: number, test: TestCase, assessment: As
         { q: 'SC0', a: null },
         { q: 'SC1', a: null },
         { q: 'SC1.t', a: null },
-        { q: 'SC2', a: mappingSC2(test) },
-        { q: 'SC2.t', a: mappingSC2_t(test) },
-        { q: 'SC3', a: mappingSC3(test) },
+        { q: 'SC2', a: null },
+        { q: 'SC2.t', a: null },
+        { q: 'SC3', a: null },
         { q: 'SC3.t', a: null },
         { q: 'SC4', a: mappingSC4(test) },
         { q: 'SC4.t', a: null },
@@ -193,15 +192,13 @@ async function checkAnswers(assessmentPk: number, test: TestCase, assessment: As
 
 function mapping4_2(test: TestCase): string {
 
-    switch (test.page1.employmentStatus) {
+    switch (test.employmentStatus) {
         case 'employed':
-        case 'selfEmployed':
             return 'NO'
         case 'retired':
         case 'unavailable':
             return 'NA'
-        case 'unemployedLooking':
-        case 'unemployedNotLooking':
+        case 'unemployed':
             return 'YES'
         default:
             return null
@@ -210,25 +207,27 @@ function mapping4_2(test: TestCase): string {
 
 function mapping4_3(test: TestCase): string {
 
-    if ((test.page1.employmentStatus == 'unemployedLooking' && test.page1.lookingEmployedBefore == 'no')
-        || (test.page1.employmentStatus == 'unemployedNotLooking' && test.page1.notLookingEmployedBefore == 'no')) {
+    if ((test.employmentStatus == 'unemployed' && test.everHadAJob == 'no')) {
         return '2'
     }
 
-    switch (test.page2?.employmentHistory) {
+    switch (test.employmentHistory) {
         case 'continuous':
             return '0'
         case 'generallyEmployed':
             return '1'
         case 'unstable':
             return '2'
+        case 'unknown':
+            return 'M'
+        default:
+            return null
     }
-    return null
 }
 
 function mapping4_4(test: TestCase): string {
 
-    switch (test.page2?.skills) {
+    switch (test.skills) {
         case 'yes':
             return '0'
         case 'some':
@@ -242,13 +241,13 @@ function mapping4_4(test: TestCase): string {
 
 function mapping4_7(test: TestCase): string {
 
-    if (test.page2?.difficulties == null || test.page2?.difficulties.length == 0) {
+    if (test.difficulties == null || test.difficulties.length == 0) {
         return null
     }
-    if (test.page2?.readingLevel == 'significant' || test.page2?.writingLevel == 'significant' || test.page2?.numeracyLevel == 'significant') {
+    if (test.readingLevel == 'significant' || test.writingLevel == 'significant' || test.numeracyLevel == 'significant') {
         return '2'
     }
-    if (test.page2?.readingLevel == 'some' || test.page2?.writingLevel == 'some' || test.page2?.numeracyLevel == 'some') {
+    if (test.readingLevel == 'some' || test.writingLevel == 'some' || test.numeracyLevel == 'some') {
         return '1'
     }
     return '0'
@@ -258,13 +257,13 @@ function mapping4_7_1(test: TestCase): string {
 
     let result = ''
 
-    if (test.page2?.difficulties.includes('numeracy')) {
+    if (test.difficulties.includes('numeracy')) {
         result += 'NUMERACY,'
     }
-    if (test.page2?.difficulties.includes('reading')) {
+    if (test.difficulties.includes('reading')) {
         result += 'READING,'
     }
-    if (test.page2?.difficulties.includes('writing')) {
+    if (test.difficulties.includes('writing')) {
         result += 'WRITING,'
     }
 
@@ -273,72 +272,13 @@ function mapping4_7_1(test: TestCase): string {
 
 function mapping4_9(test: TestCase): string {
 
-    if (test.page2?.highestQual == null) {
-        return null
-    }
-    if (['level2', 'level3', 'level4', 'level5', 'level6', 'level7', 'level8'].includes(test.page2?.highestQual)) {
-        return '0'
-    }
-    switch (test.page2?.professionalQual) {
+    switch (test.anyQual) {
         case 'no':
             return '2'
         case 'yes':
             return '0'
-        default:
-            return null
-    }
-}
-
-function mapping4_10(test: TestCase): string {
-
-    switch (test.page2?.educationExperience) {
-
-        case 'positive':
-        case 'mostlyPositive':
-            return '0'
-        case 'positiveNegative':
-            return '1'
-        case 'mostlyNegative':
-        case 'negative':
-            return '2'
-        default:
-            return null
-    }
-}
-
-function mappingSC2(test: TestCase): string {
-
-    switch (test.page2?.professionalQual) {
-        case 'yes':
-            return 'YES'
-        case 'no':
-            return 'NO'
-        default:
-            return null
-    }
-}
-
-function mappingSC2_t(test: TestCase): string {
-
-    return test.page2?.professionalQualDetails == '' ? null : test.page2?.professionalQualDetails
-}
-
-function mappingSC3(test: TestCase): string {
-
-    switch (test.page2?.highestQual) {
-        case 'none':
-            return 'NOQUAL'
-        case 'entryLevel':
-            return 'ANYOTHER'
-        case 'level1':
-        case 'level2':
-        case 'level3':
-        case 'level4':
-        case 'level5':
-        case 'level6':
-        case 'level7':
-        case 'level8':
-            return 'MATHSENGLISH'
+        case 'unknown':
+            return 'M'
         default:
             return null
     }
@@ -346,16 +286,15 @@ function mappingSC3(test: TestCase): string {
 
 function mappingSC4(test: TestCase): string {
 
-    if (test.page1.employmentStatus == 'employed') {
-        return test.page1.employmentType == 'fullTime' ? 'FULLTIME' : 'PARTTIME'
-    }
-    if (test.page1.employmentStatus == 'retired') {
+    if (test.employmentStatus == 'retired') {
         return 'FULLTIME'
     }
-    if ((test.page1.employmentStatus == 'unemployedLooking' && test.page1.lookingEmployedBefore == 'no')
-        || (test.page1.employmentStatus == 'unemployedNotLooking' && test.page1.notLookingEmployedBefore == 'no')
-        || (test.page1.employmentStatus == 'unavailable' && test.page1.unavailableEmployedBefore == 'no')) {
-        return 'UNEMPLOYED'
+    if (test.employmentStatus == 'unemployed' || test.employmentStatus == 'unavailable') {
+        if (test.everHadAJob == 'no') {
+            return 'UNEMPLOYED'
+        } else if (test.everHadAJob == 'yes') {
+            return 'PARTTIME'
+        }
     }
     return null
 
@@ -363,12 +302,10 @@ function mappingSC4(test: TestCase): string {
 
 function mappingSC5(test: TestCase): string {
 
-    switch (test.page1.employmentStatus) {
+    switch (test.employmentStatus) {
         case 'employed':
-        case 'selfEmployed':
             return 'YES'
-        case 'unemployedLooking':
-        case 'unemployedNotLooking':
+        case 'unemployed':
             return 'NO'
         default:
             return null

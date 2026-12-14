@@ -1,27 +1,29 @@
 import { Element } from 'classes'
 import { BaseSanEditPage } from '../pages/baseSanEditPage'
-import { sanPositiveMixedNegativeOptions, sanWantChangesOptions, sanYesNoOptions, sanYesSometimesNoUnknownOptions } from '../sanSection'
+import { sanPositiveMixedNegativeUnknownOptions, sanYesNoOptions, sanYesSometimesNoUnknownOptions } from '../sanSection'
+
 
 export class Page3 extends BaseSanEditPage {
 
+    manageParenting = new Element.Radiogroup<SanYesSometimesNoUnknown>(this.page, '#[sanMode]_personal_relationships_community_manage_parental_responsibilities', sanYesSometimesNoUnknownOptions)
+
+    currentFamilyRelationship = new Element.Radiogroup<CurrentFamilyRelationship>(this.page, '#personal_relationships_community_family_relationship', ['stable', 'mixed', 'unstable', 'unknown'])
+    childhoodExperience = new Element.Radiogroup<SanPositiveMixedNegativeUnknown>(this.page, '#personal_relationships_community_childhood', sanPositiveMixedNegativeUnknownOptions)
+    behaviouralProblems = new Element.Radiogroup<SanYesNo>(this.page, '#personal_relationships_community_childhood_behaviour', sanYesNoOptions)
+    partOfGroups = new Element.Radiogroup<SanYesNo>(this.page, '#personal_relationships_community_sense_of_belonging', sanYesNoOptions)
+    inARelationship = new Element.Radiogroup<InARelationship>(this.page, '#personal_relationships_community_relationship_status', ['livingTogether', 'notLivingTogether', 'no'])
     happyWithStatus = new Element.Radiogroup<HappyWithStatus>(this.page, '#personal_relationships_community_current_relationship', ['happy', 'someConcerns', 'unhappy'])
     history = new Element.Radiogroup<RelationshipHistory>(this.page, '#personal_relationships_community_intimate_relationship', ['stable', 'mixed', 'unstable'])
-    resolveChallenges = new Element.Textbox(this.page, '#personal_relationships_community_challenges_intimate_relationship')
-    manageParenting = new Element.Radiogroup<SanYesSometimesNoUnknown>(this.page, '#personal_relationships_community_parental_responsibilities', sanYesSometimesNoUnknownOptions)
-    currentFamilyRelationship = new Element.Radiogroup<CurrentFamilyRelationship>(this.page, '#personal_relationships_community_family_relationship', ['stable', 'mixed', 'unstable', 'unknown'])
-    childhoodExperience = new Element.Radiogroup<SanPositiveMixedNegative>(this.page, '#personal_relationships_community_childhood', sanPositiveMixedNegativeOptions)
-    behaviouralProblems = new Element.Radiogroup<SanYesNo>(this.page, '#personal_relationships_community_childhood_behaviour', sanYesNoOptions)
-    wantChanges = new Element.Radiogroup<SanWantChanges>(this.page, '#personal_relationships_community_changes', sanWantChangesOptions)
 
 
     async populateMinimal() {
 
-        await this.happyWithStatus.setValue('happy')
-        await this.history.setValue('mixed')
-        await this.resolveChallenges.setValue('Challenges text')
         await this.currentFamilyRelationship.setValue('stable')
         await this.childhoodExperience.setValue('positive')
         await this.behaviouralProblems.setValue('no')
-        await this.wantChanges.setValue('wantToChange')
+        await this.partOfGroups.setValue('yes')
+        await this.inARelationship.setValue('no')
+        await this.happyWithStatus.setValue('happy')
+        await this.history.setValue('mixed')
     }
 }

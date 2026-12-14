@@ -16,6 +16,7 @@ import { Health } from './health/health'
 import { Relationships } from './relationships/relationships'
 import { Thinking } from './thinking/thinking'
 import { OffenceAnalysis } from './offenceAnalysis/offenceAnalysis'
+import { localSanUrl } from 'localSettings'
 
 
 export class San {
@@ -159,7 +160,7 @@ export class San {
         await this.landingPage.confirm.click()
 
         if (section) {
-            await this.goto(section, supressLog)
+            await this[section].goto()
         }
     }
 
@@ -171,7 +172,21 @@ export class San {
             await this.landingPage.confirm.click()
         }
     }
-    
+
+    async launchLocalSan(section: SanSection = null) {
+
+        await this.page.goto(localSanUrl)
+        await this.page.getByRole('button', { name: 'Start session' }).first().click()
+        await this.page.getByRole('combobox', { name: 'Service to open' }).selectOption({ index: 1 })
+        await this.page.getByRole('button', { name: 'Generate link' }).first().click()
+        await this.landingPage.confirmCheck.setValue(true)
+        await this.landingPage.confirm.click()
+
+        if (section) {
+            await this[section].goto()
+        }
+    }
+
     /**
      * Navigates to the SAN assessment in readonly mode (no landingPage), assuming you are somewhere in the OASys assessment.
      * 
@@ -183,20 +198,8 @@ export class San {
         await this.oasysSanSections.openSan.click()
 
         if (section) {
-            await this.goto(section)
+            await this[section].goto()
         }
-    }
-
-    /**
-     * Select a SAN section on the menu using the text label on the menu
-     */
-    async goto(section: SanSection, supressLog: boolean = false) {
-
-        if (!supressLog) {
-            log(`Go to SAN section: ${section}`)
-        }
-        await this.page.locator('.moj-side-navigation__item a').filter({ hasText: section }).first().click()
-        await expect(this.page.locator('.moj-side-navigation__item--active a').filter({ hasText: section })).toBeVisible()
     }
 
     /**
@@ -204,7 +207,7 @@ export class San {
      */
     async returnToOASys() {
 
-        await this.page.getByRole('button', {name: 'Return to OASys'}).first().click()
+        await this.page.getByRole('button', { name: 'Return to OASys' }).first().click()
         await waitForPageUpdate(this.page)
     }
 
@@ -223,24 +226,24 @@ export class San {
 
     /**
      * Checks the floating menu to see if sections 2 to 13 and the self-assessment form are there or not, and checks for the SAN and SP sections.
-     * Parameter is true for SAN mode, false for normal OASys mode (layer 3.1), the test fails if the menu is not as expected.
+     * Parameter is true for a SAN assessment, false for an OASys assessment (layer 3.1), the test fails if the menu is not as expected.
      */
-    async checkLayer3Menu(sanMode: boolean, sections: Sections) {
+    async checkLayer3Menu(sanAssessment: boolean, sections: Sections) {
 
-        await sections.section2.checkMenuVisibility(!sanMode)
-        await sections.section3.checkMenuVisibility(!sanMode)
-        await sections.section4.checkMenuVisibility(!sanMode)
-        await sections.section5.checkMenuVisibility(!sanMode)
-        await sections.section6.checkMenuVisibility(!sanMode)
-        await sections.section7.checkMenuVisibility(!sanMode)
-        await sections.section8.checkMenuVisibility(!sanMode)
-        await sections.section9.checkMenuVisibility(!sanMode)
-        await sections.section10.checkMenuVisibility(!sanMode)
-        await sections.section11.checkMenuVisibility(!sanMode)
-        await sections.section12.checkMenuVisibility(!sanMode)
-        await sections.section13.checkMenuVisibility(!sanMode)
-        await sections.selfAssessmentForm.checkMenuVisibility(!sanMode)
-        await this.oasysSanSections.checkMenuVisibility(sanMode)
+        await sections.section2.checkMenuVisibility(!sanAssessment)
+        await sections.section3.checkMenuVisibility(!sanAssessment)
+        await sections.section4.checkMenuVisibility(!sanAssessment)
+        await sections.section5.checkMenuVisibility(!sanAssessment)
+        await sections.section6.checkMenuVisibility(!sanAssessment)
+        await sections.section7.checkMenuVisibility(!sanAssessment)
+        await sections.section8.checkMenuVisibility(!sanAssessment)
+        await sections.section9.checkMenuVisibility(!sanAssessment)
+        await sections.section10.checkMenuVisibility(!sanAssessment)
+        await sections.section11.checkMenuVisibility(!sanAssessment)
+        await sections.section12.checkMenuVisibility(!sanAssessment)
+        await sections.section13.checkMenuVisibility(!sanAssessment)
+        await sections.selfAssessmentForm.checkMenuVisibility(!sanAssessment)
+        await this.oasysSanSections.checkMenuVisibility(sanAssessment)
     }
 
     /**

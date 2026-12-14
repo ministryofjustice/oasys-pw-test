@@ -46,6 +46,16 @@ export class BaseAssessmentPage extends OasysPage {
         await this.checkCompletionStatus(true)
     }
 
+    async markCompleteExpectError(error: string) {
+
+        await this.goto()
+        await this.markAsComplete.click()
+        await this.checkCompletionStatus(false)
+        await expect(this.page.getByText('Error(s) have occurred')).toBeVisible()
+        const errors = await this.page.locator('.a-Notification-list').getByRole('listitem').allTextContents()
+        expect(errors).toContain(error)
+    }
+
     /**
      * Checks that a section has the expected completion status on the floating menu.  Parameter is true if expected to be complete.
      */

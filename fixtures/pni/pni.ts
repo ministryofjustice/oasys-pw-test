@@ -16,7 +16,7 @@ export class Pni {
         const testParams = await this.data.getPniTestParameters(probationCrn, pk)
 
         // Building choices
-        const pniResult = pniCalc(testParams.pniParams)
+        const pniResult = pniCalc(testParams.pniParams, 1)  // TODO switch to version 2 when new calc deployed
 
         log(JSON.stringify(testParams.pniParams))
         log(JSON.stringify(pniResult))
@@ -63,11 +63,11 @@ export class Pni {
             count++
             const assessmentPk = Number.parseInt(assessments[i][0])
 
-            const testParams = await this.data.getPniTestParameters(probationCrn, assessmentPk)
+            const testParams = await this.data.getPniTestParameters(probationCrn, assessmentPk, offenderPk)
 
-            // Building choices
-            const pniResult = pniCalc(testParams.pniParams)
-            const pniFunctionCall = testParams.pniParams.oracleFunctionCall()
+            // Building choices version 1
+            const pniResult = pniCalc(testParams.pniParams, 1)
+            const pniFunctionCall = testParams.pniParams.oracleFunctionCall(1)
             const oraclePniResponse = await this.oasysDb.callFunction(pniFunctionCall)
             const oraclePniResult = new PniCalcResult()
             oraclePniResult.loadOracleOutputValues(oraclePniResponse.split('|'))
@@ -96,6 +96,39 @@ export class Pni {
                     log('**** FAILED ****')
                 }
             }
+
+            // Building choices version 2
+            // const pniResult = pniCalc(testParams.pniParams, 2)
+            // const pniFunctionCall = testParams.pniParams.oracleFunctionCall(2)
+            // const oraclePniResponse = await this.oasysDb.callFunction(pniFunctionCall)
+            // const oraclePniResult = new PniCalcResult()
+            // oraclePniResult.loadOracleOutputValues(oraclePniResponse.split('|'))
+
+            // const pniFailed = comparePniResults(pniResult, oraclePniResult)
+
+            // if (pniFailed) {
+            //     failed++
+            //     log(`Params:  ${JSON.stringify(testParams.pniParams)}.  Expected ${JSON.stringify(pniResult)}, got ${JSON.stringify(oraclePniResult)}`,
+            //         `CRN: ${probationCrn}, Offender PK: ${offenderPk}, Assessment PK: ${assessmentPk} PNI **** FAILED ****`)
+            // } else if (reportPasses) {
+            //     log(`Params:  ${JSON.stringify(testParams.pniParams)}.  Expected ${pniResult.pniCalculation} ${pniResult.missingFields}, got ${JSON.stringify(oraclePniResult)}`,
+            //         `CRN: ${probationCrn}, PK: ${assessmentPk} PNI PASSED`)
+            // }
+
+            // if (testParams.oasysSetValues.pniFuncProc && testParams.oasysSetValues.assessmentStatus == 'COMPLETE' && oasysDateTime.checkIfAfter('7.7', testParams.oasysSetValues.initiationDate)) {
+            //     // Check against the assessment values if there is a calculation and the assessment is recent (avoid data/formatting issues)
+            //     const pnioOasysSetCheckFailed = await this.assessment.queries.checkDbValues('oasys_set', `oasys_set_pk = ${assessmentPk}`, {
+            //         pni_func_proc: 'Y',
+            //         pni_calculation: pniResult.pniCalculation,
+            //         pni_missing_fields_txt: pniResult.missingFields ? pniResult.missingFields : null,
+            //     }, true)
+
+            //     if (pnioOasysSetCheckFailed) {
+            //         failed++
+            //         log('**** FAILED ****')
+            //     }
+            // }
+
 
             // Connect  // TODO add this when NOD-1393 is implemented
             // const connectResult = connectCalc(testParams.connectParams)

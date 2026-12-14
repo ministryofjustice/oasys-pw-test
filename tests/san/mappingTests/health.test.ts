@@ -5,79 +5,112 @@ import { paTest } from './practitionerAnalysis'
 type TestCase = {
     ref: number,
     page1: {
-        mentalHealthProblems: MentalHealthProblems,
+        mentalHealthProblems: SanYesNoUnknown,
     },
     page2: {
-        psychTreatment: PsychTreatment,
-        headInjury: SanYesNoUnknown,
-        learningDifficulties: SanYesNoSome,
-        coping: SanYesNoSome,
+        describeMentalHealthCondition: MentalHealthCondition,
+        psychTreatment: SanYesNoUnknown,
+        learningDifficulties: SanSignificantSomeNoUnknown,
+        coping: SanYesSomeNo,
         attitude: SanPositiveMixedNegative,
         selfHarmed: SanYesNo,
         suicide: SanYesNo,
     }
 }
 
-test.describe.configure({ retries: 1 })
-test('Mapping test AAP: health and wellbeing', async ({ oasys, user, offender, assessment, san }) => {
+// test.describe.configure({ retries: 1 })
 
-    const mappingTestOffender = await getMappingTestOffender()
+for (const mode of ['community']) {//, 'custody']) {
+    test(`Mapping test V2 ${mode}: health and wellbeing`, async ({ oasys, user, offender, assessment, san }) => {
 
-    // Delete previous assessments so no data gets cloned
-    await user.admin.login(providers.prob.san)
-    await offender.searchAndSelectByCrn(mappingTestOffender.probationCrn)
-    await assessment.deleteAll(mappingTestOffender.surname, mappingTestOffender.forename1)
-    await user.logout()
+        sanMode = mode as SanMode
+        const mappingTestOffender = await getMappingTestOffender()
 
-    // Create a new SAN assessment
-    await user.prob.probSanUnappr.login()
-    await offender.searchAndSelectByCrn(mappingTestOffender.probationCrn)
-    const assessmentPk = await assessment.createProb({ purposeOfAssessment: 'Start of Community Order', assessmentLayer: 'Full (Layer 3)' })
+        // Delete previous assessments so no data gets cloned
+        await user.admin.login(sanMode == 'community' ? providers.prob.san : providers.pris.san)
+        await offender.searchAndSelectByPnc(mappingTestOffender.pnc)
+        await assessment.deleteAll(mappingTestOffender.surname, mappingTestOffender.forename1)
+        await user.logout()
 
-    let failed = 0
-
-    const testCases: TestCase[] = [
-        { ref: 0, page1: { mentalHealthProblems: null }, page2: null },
-        { ref: 1, page1: { mentalHealthProblems: 'yesOngoingSevere' }, page2: null },
-        { ref: 2, page1: { mentalHealthProblems: 'yesOngoing' }, page2: null },
-        { ref: 3, page1: { mentalHealthProblems: 'yesPast' }, page2: null },
-        { ref: 4, page1: { mentalHealthProblems: 'no' }, page2: null },
-        { ref: 5, page1: { mentalHealthProblems: 'unknown' }, page2: null },
-        { ref: 6, page1: { mentalHealthProblems: 'yesOngoingSevere' }, page2: { psychTreatment: 'yes', headInjury: 'yes', learningDifficulties: 'some', coping: 'no', attitude: 'positive', selfHarmed: 'yes', suicide: 'yes' } },
-        { ref: 7, page1: { mentalHealthProblems: 'yesOngoing' }, page2: { psychTreatment: 'pending', headInjury: 'no', learningDifficulties: 'no', coping: 'yes', attitude: 'mixed', selfHarmed: 'yes', suicide: 'no' } },
-        { ref: 8, page1: { mentalHealthProblems: 'yesPast' }, page2: { psychTreatment: 'no', headInjury: 'unknown', learningDifficulties: 'yes', coping: 'some', attitude: 'negative', selfHarmed: 'no', suicide: 'yes' } },
-        { ref: 9, page1: { mentalHealthProblems: 'yesOngoingSevere' }, page2: { psychTreatment: 'unknown', headInjury: 'yes', learningDifficulties: 'some', coping: 'no', attitude: 'mixed', selfHarmed: 'no', suicide: 'no' } },
-        { ref: 10, page1: { mentalHealthProblems: 'yesOngoing' }, page2: { psychTreatment: 'unknown', headInjury: 'no', learningDifficulties: 'no', coping: 'yes', attitude: 'negative', selfHarmed: 'yes', suicide: 'yes' } },
-        { ref: 11, page1: { mentalHealthProblems: 'yesPast' }, page2: { psychTreatment: 'no', headInjury: 'unknown', learningDifficulties: 'yes', coping: 'some', attitude: 'positive', selfHarmed: 'yes', suicide: 'no' } },
-        { ref: 12, page1: { mentalHealthProblems: 'yesOngoing' }, page2: { psychTreatment: 'pending', headInjury: 'yes', learningDifficulties: 'yes', coping: 'yes', attitude: 'negative', selfHarmed: 'no', suicide: 'yes' } },
-        { ref: 13, page1: { mentalHealthProblems: 'yesPast' }, page2: { psychTreatment: 'yes', headInjury: 'no', learningDifficulties: 'some', coping: 'some', attitude: 'positive', selfHarmed: 'no', suicide: 'no' } },
-    ]
-
-
-    for (const test of testCases) {
-        // Get to the right starting screen
-        await san.gotoSan('Health and wellbeing', true)
-        await san.health.backToStart()
-        // Set values on SAN, return to OASys and check the results
-        await scenario(test, san)
-        await san.returnToOASys()
-        await oasys.clickButton('Previous', true)
-        await oasys.clickButton('Next', true)
-
-        log(JSON.stringify(test))
-        const scenarioFailed = await checkAnswers(assessmentPk, test, assessment)
-        if (scenarioFailed) {
-            failed++
+        // Create a new SAN assessment
+        if (sanMode == 'community') {
+            await user.prob.probSanUnappr.login()
+        } else {
+            await user.pris.prisSanPom.login()
         }
-        console.log(`Ref ${test.ref} ${scenarioFailed ? 'FAILED' : 'Passed'}`)
+        await offender.searchAndSelectByPnc(mappingTestOffender.pnc)
+        let assessmentPk: number
+        if (sanMode == 'community') {
+            assessmentPk = await assessment.createProb({ purposeOfAssessment: 'Start of Community Order', assessmentLayer: 'Full (Layer 3)' })
+        } else {
+            assessmentPk = await assessment.createPris({ purposeOfAssessment: 'Start custody', assessmentLayer: 'Full (Layer 3)' })
+        }
 
-    }
+        let failed = 0
 
-    expect(failed).toBe(0)
+        const testCases: TestCase[] = [
+            { ref: 1, page1: { mentalHealthProblems: 'yes' }, page2: null },
+            { ref: 2, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedEvidenceOfImpact', psychTreatment: 'yes', learningDifficulties: 'significant', coping: 'yes', attitude: 'positive', selfHarmed: 'yes', suicide: 'yes' } },
+            { ref: 3, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedEvidenceOfImpact', psychTreatment: 'no', learningDifficulties: 'some', coping: 'yes', attitude: 'positive', selfHarmed: 'yes', suicide: 'no' } },
+            { ref: 4, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedEvidenceOfImpact', psychTreatment: 'unknown', learningDifficulties: 'no', coping: 'yes', attitude: 'positive', selfHarmed: 'no', suicide: 'yes' } },
+            { ref: 5, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedNoEvidence', psychTreatment: 'yes', learningDifficulties: 'unknown', coping: 'yes', attitude: 'positive', selfHarmed: 'no', suicide: 'no' } },
+            { ref: 6, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedNoEvidence', psychTreatment: 'no', learningDifficulties: 'significant', coping: 'yes', attitude: 'positive', selfHarmed: 'yes', suicide: 'yes' } },
+            { ref: 7, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedNoEvidence', psychTreatment: 'unknown', learningDifficulties: 'some', coping: 'some', attitude: 'positive', selfHarmed: 'yes', suicide: 'no' } },
+            { ref: 8, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'past', psychTreatment: 'yes', learningDifficulties: 'no', coping: 'some', attitude: 'positive', selfHarmed: 'no', suicide: 'yes' } },
+            { ref: 9, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'past', psychTreatment: 'no', learningDifficulties: 'unknown', coping: 'some', attitude: 'positive', selfHarmed: 'no', suicide: 'no' } },
+            { ref: 10, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'past', psychTreatment: 'unknown', learningDifficulties: 'significant', coping: 'some', attitude: 'negative', selfHarmed: 'yes', suicide: 'no' } },
+            { ref: 11, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'undiagnosed', psychTreatment: 'yes', learningDifficulties: 'some', coping: 'some', attitude: 'negative', selfHarmed: 'no', suicide: 'yes' } },
+            { ref: 12, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'undiagnosed', psychTreatment: 'no', learningDifficulties: 'no', coping: 'no', attitude: 'negative', selfHarmed: 'no', suicide: 'no' } },
+            { ref: 13, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'undiagnosed', psychTreatment: 'unknown', learningDifficulties: 'unknown', coping: 'no', attitude: 'negative', selfHarmed: 'yes', suicide: 'yes' } },
+            { ref: 14, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedEvidenceOfImpact', psychTreatment: 'yes', learningDifficulties: 'significant', coping: 'no', attitude: 'negative', selfHarmed: 'yes', suicide: 'no' } },
+            { ref: 15, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedEvidenceOfImpact', psychTreatment: 'no', learningDifficulties: 'some', coping: 'no', attitude: 'negative', selfHarmed: 'no', suicide: 'yes' } },
+            { ref: 16, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedEvidenceOfImpact', psychTreatment: 'unknown', learningDifficulties: 'no', coping: 'no', attitude: 'negative', selfHarmed: 'no', suicide: 'no' } },
+            { ref: 17, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedNoEvidence', psychTreatment: 'yes', learningDifficulties: 'unknown', coping: 'yes', attitude: 'negative', selfHarmed: 'no', suicide: 'yes' } },
+            { ref: 18, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedNoEvidence', psychTreatment: 'no', learningDifficulties: 'significant', coping: 'yes', attitude: 'negative', selfHarmed: 'no', suicide: 'no' } },
+            { ref: 19, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'diagnosedNoEvidence', psychTreatment: 'unknown', learningDifficulties: 'some', coping: 'some', attitude: 'mixed', selfHarmed: 'yes', suicide: 'yes' } },
+            { ref: 20, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'past', psychTreatment: 'yes', learningDifficulties: 'no', coping: 'some', attitude: 'mixed', selfHarmed: 'yes', suicide: 'no' } },
+            { ref: 21, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'past', psychTreatment: 'no', learningDifficulties: 'unknown', coping: 'some', attitude: 'mixed', selfHarmed: 'no', suicide: 'yes' } },
+            { ref: 22, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'past', psychTreatment: 'unknown', learningDifficulties: 'significant', coping: 'no', attitude: 'mixed', selfHarmed: 'no', suicide: 'no' } },
+            { ref: 23, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'undiagnosed', psychTreatment: 'yes', learningDifficulties: 'some', coping: 'no', attitude: 'mixed', selfHarmed: 'yes', suicide: 'yes' } },
+            { ref: 24, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'undiagnosed', psychTreatment: 'no', learningDifficulties: 'no', coping: 'yes', attitude: 'mixed', selfHarmed: 'no', suicide: 'yes' } },
+            { ref: 25, page1: { mentalHealthProblems: 'yes' }, page2: { describeMentalHealthCondition: 'undiagnosed', psychTreatment: 'unknown', learningDifficulties: 'unknown', coping: 'some', attitude: 'mixed', selfHarmed: 'no', suicide: 'no' } },
+        ]
 
-    await paTest(assessmentPk, san.health, oasys, assessment, san)
-    await user.logout()
-})
+
+        for (const test of testCases) {
+            // Get to the right starting screen
+            await san.gotoSan('health', true)
+            // Back to the start, depending where the previous scenario ended
+            await san.health.backToStart()
+            // Set values on SAN, return to OASys and check the results
+            await scenario(test, san)
+            await san.returnToOASys()
+            await oasys.clickButton('Previous', true)
+            await oasys.clickButton('Next', true)
+
+            log(JSON.stringify(test))
+            const scenarioFailed = await checkAnswers(assessmentPk, test, assessment)
+            if (scenarioFailed) {
+                failed++
+            }
+            console.log(`Ref ${test.ref} ${scenarioFailed ? 'FAILED' : 'Passed'}`)
+
+        }
+
+        expect(failed).toBe(0)
+
+        // Complete everything needed for PA
+        await san.gotoSan('health', true)
+        await san.health.saveAndContinue()
+        await san.health.saveAndContinue()
+        await san.health.page3.wantChanges.setValue('madeChanges')
+        await san.health.saveAndContinue()
+        await san.returnToOASys()
+
+        await paTest(assessmentPk, san.health, oasys, assessment, san)
+        await user.logout()
+    })
+}
 
 
 async function scenario(test: TestCase, san: San) {
@@ -87,9 +120,8 @@ async function scenario(test: TestCase, san: San) {
     await san.health.saveAndContinue()
 
     if (test.page2) {
+        await san.health.page2.describeMentalHealthCondition.setValue(test.page2.describeMentalHealthCondition)
         await san.health.page2.psychTreatment.setValue(test.page2.psychTreatment)
-        await san.health.page2.headInjury.setValue(test.page2.headInjury)
-        await san.health.page2.neurodiverse.setValue('no')
         await san.health.page2.learningDifficulties.setValue(test.page2.learningDifficulties)
         await san.health.page2.coping.setValue(test.page2.coping)
         await san.health.page2.attitude.setValue(test.page2.attitude)
@@ -101,9 +133,7 @@ async function scenario(test: TestCase, san: San) {
         if (test.page2.suicide == 'yes') {
             await san.health.page2.suicideDetails.setValue('some text')
         }
-        await san.health.page2.optimistic.setValue('optimistic')
-        await san.health.page2.wantChanges.setValue('madeChanges')
-    
+
         await san.health.saveAndContinue()
     }
 }
@@ -120,7 +150,7 @@ async function checkAnswers(assessmentPk: number, test: TestCase, assessment: As
         { q: '10.4', a: mapping10_4(test) },
         { q: '10.5', a: mapping10_5(test) },
         { q: '10.6', a: mapping10_6(test) },
-        { q: '10.7_V2_HISTHEADINJ', a: mapping10_7HistHeadInj(test) },
+        { q: '10.7_V2_HISTHEADINJ', a: null },
         { q: '10.7_V2_HISTPSYCH', a: mapping10_7HistPsych(test) },
         { q: '10.7_V2_MEDICATION', a: null },
         { q: '10.7_V2_FAILEDTOCOOP', a: null },
@@ -144,12 +174,14 @@ async function checkAnswers(assessmentPk: number, test: TestCase, assessment: As
 function mapping4_8(test: TestCase) {
 
     switch (test.page2?.learningDifficulties) {
-        case 'yes':
+        case 'significant':
             return '2'
         case 'some':
             return '1'
         case 'no':
             return '0'
+        case 'unknown':
+            return 'M'
         default:
             return null
     }
@@ -171,17 +203,24 @@ function mapping10_1(test: TestCase): string {
 
 function mapping10_2(test: TestCase): string {
 
-    switch (test.page1.mentalHealthProblems) {
-        case 'yesOngoingSevere':
-            return '2'
-        case 'yesOngoing':
-        case 'yesPast':
-            return '1'
-        case 'no':
-            return '0'
-        default:
-            return null
+    if (test.page1.mentalHealthProblems == 'no') {
+        return '0'
     }
+    if (test.page1.mentalHealthProblems == 'yes') {
+
+
+        switch (test.page2.describeMentalHealthCondition) {
+            case 'diagnosedEvidenceOfImpact':
+                return '2'
+            case 'diagnosedNoEvidence':
+            case 'past':
+                return '1'
+            case 'undiagnosed':
+                return '0'
+        }
+    }
+
+    return null
 }
 
 function mapping10_4(test: TestCase): string {
@@ -211,59 +250,61 @@ function mapping10_5(test: TestCase): string {
 
 function mapping10_6(test: TestCase): string {
 
-    switch (test.page1.mentalHealthProblems) {
-        case 'yesOngoingSevere':
-            return '2'
-        case 'yesOngoing':
-        case 'yesPast':
-            return '1'
-        case 'no':
-            return '0'
-        default:
-            return null
+    if (test.page1.mentalHealthProblems == 'no') {
+        return '0'
     }
-}
+    if (test.page1.mentalHealthProblems == 'yes') {
 
-function mapping10_7HistHeadInj(test: TestCase): string {
-
-    switch (test.page2?.headInjury) {
-        case 'yes':
-            return 'YES'
-        case 'no':
-            return 'NO'
-        default: null
+        switch (test.page2.describeMentalHealthCondition) {
+            case 'diagnosedEvidenceOfImpact':
+                return '2'
+            case 'diagnosedNoEvidence':
+            case 'past':
+                return '1'
+            case 'undiagnosed':
+                return '0'
+        }
     }
+
+    return null
 }
 
 function mapping10_7HistPsych(test: TestCase): string {
 
-    switch (test.page1.mentalHealthProblems) {
-        case 'yesOngoingSevere':
-        case 'yesOngoing':
-        case 'yesPast':
-            return 'YES'
-        case 'no':
-        case 'unknown':
-            return 'NO'
-        default:
-            return null
+    if (test.page1.mentalHealthProblems == 'no') {
+        return 'NO'
+    }
+    if (test.page1.mentalHealthProblems == 'yes') {
+
+        switch (test.page2.describeMentalHealthCondition) {
+            case 'diagnosedEvidenceOfImpact':
+            case 'diagnosedNoEvidence':
+            case 'past':
+                return 'YES'
+            case 'undiagnosed':
+                return 'NO'
+        }
     }
 
+    return null
 }
 
 function mapping10_7Psych(test: TestCase): string {
 
-    if (test.page1.mentalHealthProblems == 'no' || test.page1.mentalHealthProblems == 'unknown') {
+    if (test.page1.mentalHealthProblems == 'no') {
         return 'NO'
     }
-    switch (test.page2?.psychTreatment) {
-        case 'yes':
-        case 'pending':
-            return 'YES'
-        case 'no':
-        case 'unknown':
-            return 'NO'
-        default:
-            return null
+    if (test.page1.mentalHealthProblems == 'yes') {
+        switch (test.page2?.psychTreatment) {
+            case 'yes':
+                return 'YES'
+            case 'no':
+            case 'unknown':
+                return 'NO'
+            default:
+                return null
+        }
     }
+
+    return null
 } 

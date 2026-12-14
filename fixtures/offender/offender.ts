@@ -32,6 +32,7 @@ export class Offender {
      * - M Steroids
      * - P Spice
      * - Q Ketamine
+     * - R Mephedrone
      * - N Other
      */
     readonly standaloneCsrp = new pages.StandaloneCsrp(this.page)

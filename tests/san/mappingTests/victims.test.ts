@@ -1,124 +1,132 @@
 import { test, Assessment, San } from 'fixtures'
 import { getMappingTestOffender } from './mappingTestOffender'
 
-type TestCaseVictim = { victimRelationship: VictimRelationship, victimAge: VictimAge, victimSex: VictimSex, victimRace: VictimRace }
-type TestCase = { ref: number, offenceElements: OffenceElements[], victim1: TestCaseVictim, victim2: TestCaseVictim, victim3: TestCaseVictim }
+type TestCase = { ref: number, offenceElements: OffenceElements[], victim1: VictimDetails, victim2: VictimDetails, victim3: VictimDetails }
+let victim2Added: boolean
+let victim3Added: boolean
 
-test.describe.configure({ retries: 1 })
-test('Mapping test AAP: victims', async ({ oasys, user, offender, assessment, san }) => {
+// test.describe.configure({ retries: 1 })
 
-    const mappingTestOffender = await getMappingTestOffender()
+for (const mode of ['community']) {//, 'custody']) {
+    test(`Mapping test V2 ${mode}: victims`, async ({ oasys, user, offender, assessment, san }) => {
 
-    // Delete previous assessments so no data gets cloned
-    await user.admin.login(providers.prob.san)
-    await offender.searchAndSelectByCrn(mappingTestOffender.probationCrn)
-    await assessment.deleteAll(mappingTestOffender.surname, mappingTestOffender.forename1)
-    await user.logout()
+        sanMode = mode as SanMode
+        const mappingTestOffender = await getMappingTestOffender()
 
-    // Create a new SAN assessment
-    await user.prob.probSanUnappr.login()
-    await offender.searchAndSelectByCrn(mappingTestOffender.probationCrn)
-    const assessmentPk = await assessment.createProb({ purposeOfAssessment: 'Start of Community Order', assessmentLayer: 'Full (Layer 3)' })
+        // Delete previous assessments so no data gets cloned
+        await user.admin.login(sanMode == 'community' ? providers.prob.san : providers.pris.san)
+        await offender.searchAndSelectByPnc(mappingTestOffender.pnc)
+        await assessment.deleteAll(mappingTestOffender.surname, mappingTestOffender.forename1)
+        await user.logout()
 
-    let failed = 0
-
-    const testCases: TestCase[] = [
-        { ref: 1, offenceElements: ['none'], victim1: { victimRelationship: 'stranger', victimAge: '0to4', victimSex: 'male', victimRace: 'White - English, Welsh, Scottish, Northern Irish or British' }, victim2: null, victim3: null },
-        { ref: 2, offenceElements: ['hatred'], victim1: { victimRelationship: 'staff', victimAge: '5to11', victimSex: 'female', victimRace: 'White - Irish' }, victim2: null, victim3: null },
-        { ref: 3, offenceElements: ['victimTargeted'], victim1: { victimRelationship: 'child', victimAge: '12to15', victimSex: 'intersex', victimRace: 'White - Gypsy or Irish Traveller' }, victim2: null, victim3: null },
-        { ref: 4, offenceElements: ['hatred', 'victimTargeted'], victim1: { victimRelationship: 'partner', victimAge: '16to17', victimSex: 'unknown', victimRace: 'White - Any other white background' }, victim2: null, victim3: null },
-        { ref: 5, offenceElements: ['none'], victim1: { victimRelationship: 'exPartner', victimAge: '18to20', victimSex: 'male', victimRace: 'Mixed - White and Black Caribbean' }, victim2: null, victim3: null },
-        { ref: 6, offenceElements: ['hatred'], victim1: { victimRelationship: 'parent', victimAge: '21to25', victimSex: 'female', victimRace: 'Mixed - White and Black African' }, victim2: null, victim3: null },
-        { ref: 7, offenceElements: ['victimTargeted'], victim1: { victimRelationship: 'otherFamily', victimAge: '26to49', victimSex: 'intersex', victimRace: 'Mixed - White and Asian' }, victim2: null, victim3: null },
-        { ref: 8, offenceElements: ['hatred', 'victimTargeted'], victim1: { victimRelationship: 'other', victimAge: '50to64', victimSex: 'unknown', victimRace: 'Mixed - Any other mixed or multiple ethnic background' }, victim2: null, victim3: null },
-        { ref: 9, offenceElements: ['hatred'], victim1: { victimRelationship: 'stranger', victimAge: '65plus', victimSex: 'male', victimRace: 'Asian or Asian British - Indian' }, victim2: null, victim3: null },
-        { ref: 10, offenceElements: ['hatred'], victim1: { victimRelationship: 'staff', victimAge: '0to4', victimSex: 'female', victimRace: 'Asian or Asian British - Pakistani' }, victim2: null, victim3: null },
-        { ref: 11, offenceElements: ['victimTargeted'], victim1: { victimRelationship: 'child', victimAge: '5to11', victimSex: 'intersex', victimRace: 'Asian or Asian British - Bangladeshi' }, victim2: null, victim3: null },
-        { ref: 12, offenceElements: ['hatred', 'victimTargeted'], victim1: { victimRelationship: 'partner', victimAge: '12to15', victimSex: 'unknown', victimRace: 'Asian or Asian British - Chinese' }, victim2: null, victim3: null },
-        { ref: 13, offenceElements: ['none'], victim1: { victimRelationship: 'exPartner', victimAge: '16to17', victimSex: 'male', victimRace: 'Asian or Asian British - Any other Asian background' }, victim2: null, victim3: null },
-        { ref: 14, offenceElements: ['hatred'], victim1: { victimRelationship: 'parent', victimAge: '18to20', victimSex: 'female', victimRace: 'Black or Black British - Caribbean' }, victim2: null, victim3: null },
-        { ref: 15, offenceElements: ['victimTargeted'], victim1: { victimRelationship: 'otherFamily', victimAge: '21to25', victimSex: 'intersex', victimRace: 'Black or Black British - African' }, victim2: null, victim3: null },
-        { ref: 16, offenceElements: ['hatred', 'victimTargeted'], victim1: { victimRelationship: 'other', victimAge: '26to49', victimSex: 'unknown', victimRace: 'Black or Black British - Any other Black background' }, victim2: { victimRelationship: 'stranger', victimAge: '0to4', victimSex: 'male', victimRace: 'White - English, Welsh, Scottish, Northern Irish or British' }, victim3: null },
-        { ref: 17, offenceElements: ['none'], victim1: { victimRelationship: 'stranger', victimAge: '0to4', victimSex: 'male', victimRace: 'Arab' }, victim2: { victimRelationship: 'staff', victimAge: '5to11', victimSex: 'female', victimRace: 'White - Irish' }, victim3: null },
-        { ref: 18, offenceElements: ['hatred'], victim1: { victimRelationship: 'staff', victimAge: '5to11', victimSex: 'female', victimRace: 'Any other ethnic group' }, victim2: { victimRelationship: 'child', victimAge: '12to15', victimSex: 'intersex', victimRace: 'White - Gypsy or Irish Traveller' }, victim3: { victimRelationship: 'exPartner', victimAge: '18to20', victimSex: 'male', victimRace: 'Mixed - White and Black Caribbean' } },
-        { ref: 19, offenceElements: ['victimTargeted'], victim1: { victimRelationship: 'child', victimAge: '12to15', victimSex: 'intersex', victimRace: 'White - Roma' }, victim2: { victimRelationship: 'partner', victimAge: '16to17', victimSex: 'unknown', victimRace: 'White - Any other white background' }, victim3: { victimRelationship: 'stranger', victimAge: '21to25', victimSex: 'female', victimRace: 'Mixed - White and Black African' } },
-        { ref: 20, offenceElements: ['hatred', 'victimTargeted'], victim1: { victimRelationship: 'child', victimAge: '16to17', victimSex: 'unknown', victimRace: 'Unknown' }, victim2: { victimRelationship: 'partner', victimAge: '18to20', victimSex: 'female', victimRace: 'White - Roma' }, victim3: { victimRelationship: 'stranger', victimAge: '65plus', victimSex: 'male', victimRace: 'Mixed - White and Black African' } },
-    ]
-
-
-    for (const test of testCases) {
-        // Get to the right starting screen
-        await san.gotoSan('Offence analysis', true)
-        await san.offenceAnalysis.backToStart()
-        if (test.ref == 1) {
-            await san.offenceAnalysis.page1.offenceDescription.setValue('Description')
-            await san.offenceAnalysis.page1.offenceElements.setValue(test.offenceElements)
-            if (test.offenceElements.includes('victimTargeted')) {
-                await san.offenceAnalysis.page1.victimTargetedDetails.setValue('Victim targeted details')
-            }
-            await san.offenceAnalysis.page1.reason.setValue('Reason')
-            await san.offenceAnalysis.page1.motivations.setValue(['addictions'])
-            await san.offenceAnalysis.page1.victimType.setValue(['people'])
-            await san.offenceAnalysis.saveAndContinue()
+        // Create a new SAN assessment
+        if (sanMode == 'community') {
+            await user.prob.probSanUnappr.login()
         } else {
+            await user.pris.prisSanPom.login()
+        }
+        await offender.searchAndSelectByPnc(mappingTestOffender.pnc)
+        let assessmentPk: number
+        if (sanMode == 'community') {
+            assessmentPk = await assessment.createProb({ purposeOfAssessment: 'Start of Community Order', assessmentLayer: 'Full (Layer 3)' })
+        } else {
+            assessmentPk = await assessment.createPris({ purposeOfAssessment: 'Start custody', assessmentLayer: 'Full (Layer 3)' })
+        }
+
+        let failed = 0
+        victim2Added = false
+        victim3Added = false
+
+        const testCases: TestCase[] = [
+            { ref: 1, offenceElements: ['arson'], victim1: null, victim2: null, victim3: null },
+            { ref: 2, offenceElements: ['arson', 'domesticAbuse'], victim1: { relationship: 'stranger', age: '0to4', sex: 'male', race: 'White - English, Welsh, Scottish, Northern Irish or British' }, victim2: null, victim3: null },
+            { ref: 3, offenceElements: ['arson', 'domesticAbuse', 'excessiveViolence'], victim1: { relationship: 'staff', age: '5to11', sex: 'female', race: 'White - Irish' }, victim2: null, victim3: null },
+            { ref: 4, offenceElements: ['arson', 'domesticAbuse', 'excessiveViolence', 'sexualElement'], victim1: { relationship: 'parent', age: '12to15', sex: 'intersex', race: 'White - Gypsy or Irish Traveller' }, victim2: null, victim3: null },
+            { ref: 5, offenceElements: ['arson', 'domesticAbuse', 'excessiveViolence', 'sexualElement', 'stalking'], victim1: { relationship: 'partner', age: '16to17', sex: 'unknown', race: 'White - Roma' }, victim2: null, victim3: null },
+            { ref: 6, offenceElements: ['arson', 'domesticAbuse', 'excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted'], victim1: { relationship: 'exPartner', age: '18to20', sex: 'male', race: 'White - Any other White background' }, victim2: null, victim3: null },
+            { ref: 7, offenceElements: ['arson', 'domesticAbuse', 'excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted', 'violence'], victim1: { relationship: 'child', age: '21to25', sex: 'female', race: 'Mixed - White and Black Caribbean' }, victim2: null, victim3: null },
+            { ref: 8, offenceElements: ['arson', 'domesticAbuse', 'excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'otherFamily', age: '26to49', sex: 'intersex', race: 'Mixed - White and Black African' }, victim2: null, victim3: null },
+            { ref: 9, offenceElements: ['domesticAbuse', 'excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'friend', age: '50to64', sex: 'unknown', race: 'Mixed - White and Asian' }, victim2: null, victim3: null },
+            { ref: 10, offenceElements: ['excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'other', age: '65plus', sex: 'male', race: 'Mixed - Any other Mixed or multiple ethnic background' }, victim2: null, victim3: null },
+            { ref: 11, offenceElements: ['sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'stranger', age: '5to11', sex: 'female', race: 'Asian or Asian British - Indian' }, victim2: null, victim3: null },
+            { ref: 12, offenceElements: ['stalking', 'victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'staff', age: '12to15', sex: 'intersex', race: 'Asian or Asian British - Pakistani' }, victim2: null, victim3: null },
+            { ref: 13, offenceElements: ['victimTargeted', 'violence', 'weapon'], victim1: { relationship: 'parent', age: '16to17', sex: 'unknown', race: 'Asian or Asian British - Bangladeshi' }, victim2: null, victim3: null },
+            { ref: 14, offenceElements: ['violence', 'weapon'], victim1: { relationship: 'partner', age: '18to20', sex: 'male', race: 'Asian or Asian British - Chinese' }, victim2: null, victim3: null },
+            { ref: 15, offenceElements: ['weapon'], victim1: { relationship: 'exPartner', age: '21to25', sex: 'female', race: 'Asian or Asian British - Any other Asian background' }, victim2: null, victim3: null },
+            { ref: 16, offenceElements: ['arson'], victim1: { relationship: 'child', age: '26to49', sex: 'intersex', race: 'Black, Black British, Caribbean or African - Caribbean' }, victim2: null, victim3: null },
+            { ref: 17, offenceElements: ['domesticAbuse'], victim1: { relationship: 'otherFamily', age: '50to64', sex: 'unknown', race: 'Black, Black British, Caribbean or African - African' }, victim2: null, victim3: null },
+            { ref: 18, offenceElements: ['excessiveViolence'], victim1: { relationship: 'friend', age: '65plus', sex: 'male', race: 'Black, Black British, Caribbean or African - Any other Black, Black British, or Caribbean background' }, victim2: null, victim3: null },
+            { ref: 19, offenceElements: ['sexualElement'], victim1: { relationship: 'other', age: 'unknown', sex: 'female', race: 'Arab' }, victim2: null, victim3: null },
+            { ref: 20, offenceElements: ['stalking'], victim1: { relationship: 'stranger', age: '0to4', sex: 'intersex', race: 'Any other ethnic group' }, victim2: null, victim3: null },
+            { ref: 21, offenceElements: ['victimTargeted'], victim1: { relationship: 'staff', age: '12to15', sex: 'unknown', race: 'Asian or Asian British - Bangladeshi' }, victim2: { relationship: 'otherFamily', age: '65plus', sex: 'female', race: 'Black, Black British, Caribbean or African - African' }, victim3: null },
+            { ref: 22, offenceElements: ['violence'], victim1: { relationship: 'parent', age: '16to17', sex: 'male', race: 'Unknown' }, victim2: { relationship: 'friend', age: '5to11', sex: 'intersex', race: 'Black, Black British, Caribbean or African - Any other Black, Black British, or Caribbean background' }, victim3: null },
+            { ref: 23, offenceElements: ['weapon'], victim1: { relationship: 'partner', age: '18to20', sex: 'female', race: 'White - English, Welsh, Scottish, Northern Irish or British' }, victim2: { relationship: 'other', age: '12to15', sex: 'unknown', race: 'Arab' }, victim3: { relationship: 'stranger', age: '0to4', sex: 'male', race: 'White - Roma' } },
+            { ref: 24, offenceElements: ['none'], victim1: { relationship: 'exPartner', age: '21to25', sex: 'intersex', race: 'White - Irish' }, victim2: { relationship: 'stranger', age: '16to17', sex: 'male', race: 'Any other ethnic group' }, victim3: { relationship: 'staff', age: '12to15', sex: 'female', race: 'Unknown' } },
+        ]
+
+
+        for (const test of testCases) {
+            // Get to the right starting screen
+            await san.gotoSan('offenceAnalysis', true)
+            await san.offenceAnalysis.backToStart()
+
+            if (test.ref == 1) {
+                await san.offenceAnalysis.page1.offenceDescription.setValue('Description')
+                await san.offenceAnalysis.page1.reason.setValue('Reason')
+                await san.offenceAnalysis.page1.motivations.setValue(['addictions'])
+                await san.offenceAnalysis.page1.victimType.setValue(['people'])
+            }
             await san.offenceAnalysis.page1.offenceElements.setValue(test.offenceElements)
             if (test.offenceElements.includes('victimTargeted')) {
                 await san.offenceAnalysis.page1.victimTargetedDetails.setValue('Victim targeted details')
             }
             await san.offenceAnalysis.saveAndContinue()
-            await san.offenceAnalysis.change()
+            if (test.ref > 2) {
+                await san.offenceAnalysis.change()
+            }
+
+            // Set values on SAN, return to OASys and check the results
+            await scenario(test, san)
+            await san.returnToOASys()
+            await oasys.clickButton('Previous', true)
+            await oasys.clickButton('Next', true)
+
+            log(JSON.stringify(test))
+            const scenarioFailed = await checkAnswers(assessmentPk, test, assessment)
+            if (scenarioFailed) {
+                failed++
+            }
+            console.log(`Ref ${test.ref} ${scenarioFailed ? 'FAILED' : 'Passed'}`)
+
         }
-        // Set values on SAN, return to OASys and check the results
-        await scenario(test, san)
-        await san.returnToOASys()
-        await oasys.clickButton('Previous', true)
-        await oasys.clickButton('Next', true)
+        await user.logout()
 
-        log(JSON.stringify(test))
-        const scenarioFailed = await checkAnswers(assessmentPk, test, assessment)
-        if (scenarioFailed) {
-            failed++
-        }
-        console.log(`Ref ${test.ref} ${scenarioFailed ? 'FAILED' : 'Passed'}`)
-
-    }
-    await user.logout()
-
-    expect(failed).toBe(0)
-})
+        expect(failed).toBe(0)
+    })
+}
 
 
 async function scenario(test: TestCase, san: San) {
 
-    await setVictimDetails(test.victim1, san)
+    await san.offenceAnalysis.setVictimDetails(test.victim1)
     if (test.victim2) {
-        if (test.ref == 16) {
+        if (!victim2Added) {
             await san.offenceAnalysis.victims.addAnotherVictim.click()
+            victim2Added = true
         } else {
             await san.offenceAnalysis.change(2)
         }
-        await setVictimDetails(test.victim2, san)
+        await san.offenceAnalysis.setVictimDetails(test.victim2)
         if (test.victim3) {
-            if (test.ref == 18) {
+            if (!victim3Added) {
                 await san.offenceAnalysis.victims.addAnotherVictim.click()
+                victim3Added = true
             } else {
                 await san.offenceAnalysis.change(3)
             }
-            await setVictimDetails(test.victim3, san)
+            await san.offenceAnalysis.setVictimDetails(test.victim3)
         }
     }
-    await san.offenceAnalysis.saveAndContinue()
-}
-
-async function setVictimDetails(victim: TestCaseVictim, san: San) {
-
-    await san.offenceAnalysis.victims.victimRelationship.setValue(victim.victimRelationship)
-    if (victim.victimRelationship == 'other') {
-        await san.offenceAnalysis.victims.victimRelationshipOtherDetails.setValue('Other details')
-    }
-    await san.offenceAnalysis.victims.victimAge.setValue(victim.victimAge)
-    await san.offenceAnalysis.victims.victimSex.setValue(victim.victimSex)
-    await san.offenceAnalysis.victims.victimRace.setValue(victim.victimRace)
     await san.offenceAnalysis.saveAndContinue()
 }
 
@@ -147,22 +155,22 @@ function mapping2_3(test: TestCase): string {
         result = 'DIRECTCONT,'
     }
 
-    if (test.offenceElements.includes('hatred')) {
-        result = `${result}HATE,`
+    if (test.offenceElements.includes('stalking')) {
+        result = `${result}STALKING,`
     }
-    if (test.victim1.victimRelationship == 'stranger' || test.victim2?.victimRelationship == 'stranger' || test.victim3?.victimRelationship == 'stranger') {
+    if (test.victim1.relationship == 'stranger' || test.victim2?.relationship == 'stranger' || test.victim3?.relationship == 'stranger') {
         result = `${result}STRANGERS,`
     }
     return result == '' ? null : result
 }
 
-function mappingVictim(victim: TestCaseVictim): Victim {
+function mappingVictim(victim: VictimDetails): Victim {
 
     return {
-        age: mappingVictimAge(victim?.victimAge),
-        gender: mappingVictimSex(victim?.victimSex),
-        ethnicCat: mappingVictimRace(victim?.victimRace),
-        relationship: mappingVictimRelationship(victim?.victimRelationship)
+        age: mappingVictimAge(victim?.age),
+        gender: mappingVictimSex(victim?.sex),
+        ethnicCat: mappingVictimRace(victim?.race),
+        relationship: mappingVictimRelationship(victim?.relationship)
     }
 }
 
@@ -241,7 +249,7 @@ function mappingVictimRace(race: VictimRace): string {
             return 'W4'
         case 'White - Roma':
             return 'W5'
-        case 'White - Any other white background':
+        case 'White - Any other White background':
             return 'W9'
         case 'Mixed - White and Black Caribbean':
             return 'M1'
@@ -249,7 +257,7 @@ function mappingVictimRace(race: VictimRace): string {
             return 'M2'
         case 'Mixed - White and Asian':
             return 'M3'
-        case 'Mixed - Any other mixed or multiple ethnic background':
+        case 'Mixed - Any other Mixed or multiple ethnic background':
             return 'M9'
         case 'Asian or Asian British - Indian':
             return 'A1'
@@ -261,11 +269,11 @@ function mappingVictimRace(race: VictimRace): string {
             return 'A4'
         case 'Asian or Asian British - Any other Asian background':
             return 'A9'
-        case 'Black or Black British - Caribbean':
+        case 'Black, Black British, Caribbean or African - Caribbean':
             return 'B1'
-        case 'Black or Black British - African':
+        case 'Black, Black British, Caribbean or African - African':
             return 'B2'
-        case 'Black or Black British - Any other Black background':
+        case 'Black, Black British, Caribbean or African - Any other Black, Black British, or Caribbean background':
             return 'B9'
         case 'Arab':
             return 'O2'

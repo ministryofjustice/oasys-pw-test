@@ -132,7 +132,9 @@ export function testRef8(offender1: OffenderDef, pks: number[]) {
         None of the navigation menu options have ticks against them`, 'Test step')
 
         await san.queries.getSanApiTimeAndCheckDbValues(pk2, 'Y', null)
-        await san.queries.checkSanCreateAssessmentCall(pk2, null, pk1, user.prob.probSanUnappr, providers.prob.sanCode, 'INITIAL')
+        await san.queries.checkSanCreateAssessmentCall({
+            pk: pk2, previousSanPk: null, previousSpPk: pk1, expectedUser: user.prob.probSanUnappr, expectedProvider: providers.prob.sanCode, expectedPlanType: 'INITIAL', expectPrepop: true
+        })
 
         await san.queries.checkNoQuestionsCreated(pk2)
         await san.queries.checkNoIspQuestions1Or2(pk2)
@@ -234,7 +236,6 @@ export function testRef8(offender1: OffenderDef, pks: number[]) {
                 values: [null, null, 'N/A', null, null, 'N/A', null, null, null]
             }
         ]
-        await assessment.summarySheet.save()  // Workaround for defect NOD-1165
         await assessment.summarySheet.sanCrimTable.checkData(expectedValues1)
 
         // Test ref 8 part 3
@@ -246,10 +247,7 @@ export function testRef8(offender1: OffenderDef, pks: number[]) {
         The navigation menu is now showing a green tick against the 'Strengths and Needs Sections' option
         A full analysis has NOT been invoked`, 'Test step')
 
-        // await san.gotoSan()
-        // await san.populateSanSections('TestRef8 complete SAN', testData.sanPopulation, true)
         await san.populateMinimal({ o1_30Yes: true })
-        // await san.returnToOASys()
         await oasys.clickButton('Next')
         await san.oasysSanSections.checkCompletionStatus(true)
         await risk.rmp.checkMenuVisibility(false)
@@ -286,7 +284,6 @@ export function testRef8(offender1: OffenderDef, pks: number[]) {
                 values: ['0', '0', 'N/A', '0', '0', 'N/A', '1', '0', '0']
             }
         ]
-        await assessment.summarySheet.save()  // Workaround for defect NOD-1165
         await assessment.summarySheet.sanCrimTable.checkData(expectedValues2)
 
         await ogrs.checkOgrsInOasysSet(pk2)

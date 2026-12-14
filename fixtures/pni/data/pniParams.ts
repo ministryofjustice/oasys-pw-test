@@ -26,6 +26,7 @@ export class PniParams {
     community: boolean
     saraRiskPartner: number
     saraRiskOther: number
+    svrpBand: string
 
     populateForCalculatorTest(oasysSetValues: OasysSetValues, qaValues: { [key: string]: string }, sara: SaraParams, community: boolean) {
 
@@ -60,6 +61,7 @@ export class PniParams {
         this.saraRiskPartner = sara.saraRiskLevelToPartner
         this.saraRiskOther = sara.saraRiskLevelToOther
         this.community = community
+        this.svrpBand = oasysSetValues.svrpDynamicBand ?? oasysSetValues.svrpStaticBand
     }
 
     populateForApiTest(dbAssessment: DbAssessment, community: boolean, saraRiskLevelToPartner: number, saraRiskLevelToOther: number) {
@@ -89,13 +91,14 @@ export class PniParams {
         this.community = community
         this.saraRiskPartner = saraRiskLevelToPartner
         this.saraRiskOther = saraRiskLevelToOther
+        this.svrpBand = dbAssessment.riskDetails.snsvDynamicRisk ?? dbAssessment.riskDetails.snsvStaticRisk
     }
 
-    oracleFunctionCall(): string {
+    oracleFunctionCall(version: 1 | 2): string {
 
         let result: string[] = []
 
-        result.push(`eor.pni_pkg.PNI_CALCULATOR(${this.community ? `'YES'` : `'NO'`}`)
+        result.push(`eor.pni_pkg.PNI_CALCULATOR${version == 2 ? '_V2' : ''}(${this.community ? `'YES'` : `'NO'`}`)
         result.push(utils.stringParameterToString(this.s1_30).toUpperCase())
         result.push(utils.stringParameterToString(this.s6_11).toUpperCase())
         result.push(utils.numericParameterToString(this.s11_11))
@@ -115,7 +118,11 @@ export class PniParams {
         result.push(utils.stringParameterToString(this.vrpBand))
         result.push(utils.stringParameterToString(this.ospDc))
         result.push(utils.stringParameterToString(this.ospIic))
-        result.push(utils.numericParameterToString(this.rsrPercentageScore))
+        if (version == 1) {
+            result.push(utils.numericParameterToString(this.rsrPercentageScore))
+        } else {
+            result.push(utils.stringParameterToString(this.svrpBand))
+        }
         result.push(utils.numericParameterToString(this.saraRiskPartner))
         result.push(utils.numericParameterToString(this.saraRiskOther))
         result.push(`${utils.stringParameterToString('Y')})`)    // TODO handle pre-7.7.0.0 OGRS4 release

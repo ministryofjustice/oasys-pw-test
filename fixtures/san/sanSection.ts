@@ -2,13 +2,13 @@ import { Page } from '@playwright/test'
 import { PractitionerAnalysis } from './pages'
 
 
-
 export class BaseSanSection {
 
     constructor(readonly page: Page) { }
 
-    readonly sectionName: SanSection = null
+    readonly sectionName: SanSectionTitle = null
     readonly paPrefix: string = null
+
     readonly practitionerAnalysis: PractitionerAnalysis = null
 
     async goto() {
@@ -29,6 +29,13 @@ export class BaseSanSection {
     async openPractitionerAnalysis() {
 
         await this.page.locator('#tab_practitioner-analysis').first().click()
+    }
+
+    async completePractitionerAnalysisFullText() {
+
+        await this.openPractitionerAnalysis()
+        await this.practitionerAnalysis.populateFull()
+        await this.markAsComplete()
     }
 
     async change(i = 1) {
@@ -80,17 +87,20 @@ export class BaseSanSection {
 // Generic radio/checkbox options
 export const sanYesNoOptions: SanYesNo[] = ['yes', 'no']
 export const sanYesNoNaOptions: SanYesNoNa[] = ['yes', 'no', 'na']
-export const sanYesNoConcernsOptions: SanYesNoConcerns[] = ['yes', 'yesWithConcerns', 'no']
+export const sanYesConcernsNoOptions: SanYesConcernsNo[] = ['yes', 'concerns', 'no']
+export const sanYesConcernsNoUnknownOptions: SanYesConcernsNoUnknown[] = ['yes', 'concerns', 'no', 'unknown']
 export const sanYesNoUnknownOptions: SanYesNoUnknown[] = ['yes', 'no', 'unknown']
 export const sanYesSometimesNoOptions: SanYesSometimesNo[] = ['yes', 'sometimes', 'no']
 export const sanNoSometimesYesOptions: SanYesSometimesNo[] = ['no', 'sometimes', 'yes']
 export const sanYesPartlyNoOptions: SanYesPartlyNo[] = ['yes', 'partly', 'no']
 export const sanYesHasBeenNoOptions: SanYesHasBeenNo[] = ['yes', 'hasBeen', 'no']
 export const sanYesUnsureNoOptions: SanYesUnsureNo[] = ['yes', 'unsure', 'no']
-export const sanYesLimitedNoOptions: SanYesLimitedNo[] = ['yes', 'limited', 'no']
 export const sanYesSometimesNoUnknownOptions: SanYesSometimesNoUnknown[] = ['yes', 'sometimes', 'no', 'unknown']
-export const sanYesNoSomeOptions: SanYesNoSome[] = ['yes', 'some', 'no']
+export const sanSignificantSomeNoUnknownOptions: SanSignificantSomeNoUnknown[] = ['significant', 'some', 'no', 'unknown']
+export const sanYesSomeNoOptions: SanYesSomeNo[] = ['yes', 'some', 'no']
+export const sanNoSomeYesOptions: SanYesSomeNo[] = ['no', 'some', 'yes']
 export const sanSignificantSomeOptions: SanSignificantSome[] = ['significant', 'some']
-export const sanExperienceOptions: SanExperience[] = ['positive', 'mostlyPositive', 'positiveNegative', 'mostlyNegative', 'negative', 'unknown']
 export const sanPositiveMixedNegativeOptions: SanPositiveMixedNegative[] = ['positive', 'mixed', 'negative']
+export const sanPositiveMixedNegativeUnknownOptions: SanPositiveMixedNegativeUnknown[] = ['positive', 'mixed', 'negative', 'unknown']
 export const sanWantChangesOptions: (SanWantChanges | '-')[] = ['madeChanges', 'makingChanges', 'wantToChange', 'needHelp', 'thinking', 'notWanted', 'notAnswering', '-', 'notPresent', 'notApplicable']
+export const sanGoodToBadOptions: SanGoodToBad[] = ['good', 'fairlyGood', 'fairlyBad', 'bad']

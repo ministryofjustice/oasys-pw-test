@@ -165,8 +165,8 @@ export class OgrsRsr {
     hallucinogens_curr_use: string
     heroin_curr_use: string
     ketamine_curr_use: string
-    methadone_curr_use: string
     mephedrone_curr_use: string
+    methadone_curr_use: string
     misused_prescribed_curr_use: string
     other_curr_use: string
     other_opiate_curr_use: string

@@ -6,7 +6,7 @@ export function testRef21Merge(offender1: OffenderDef, offender2: OffenderDef, o
 
         log('Check original cloning details', 'Test step')
         const oasysSetQuery = `select os.cloned_from_prev_oasys_san_pk from eor.offender o, eor.oasys_assessment_group oag, eor.oasys_set os 
-                                    where o.cms_prob_number = '${offender2.probationCrn}'
+                                    where upper(o.cms_prob_number) = '${offender2.probationCrn}'
                                     and o.deleted_date is null
                                     and oag.offender_pk = o.offender_pk
                                     and os.oasys_assessment_group_pk = oag.oasys_assessment_group_pk
@@ -85,13 +85,12 @@ export function testRef21Merge(offender1: OffenderDef, offender2: OffenderDef, o
         // Create and complete assessment 8 (layer 3 v2)
         const pk = await assessment.createProb({ purposeOfAssessment: 'Review', assessmentLayer: 'Full (Layer 3)', includeSanSections: 'Yes' })
         offender2Pks.push(pk)
-        await san.gotoSan()
-        await san.accommodation.change()
-        await san.accommodation.page1.settledAccommodationType.setValue('socialRent')
-        await san.accommodation.saveAndContinue()
-        await san.accommodation.saveAndContinue()
-        await san.accommodation.openPractitionerAnalysis()
-        await san.accommodation.markAsComplete()
+        await san.gotoSan('finance')
+        await san.finance.change()
+        await san.finance.page1.incomeSource.setValue(['pension'])
+        await san.finance.saveAndContinue()
+        await san.finance.openPractitionerAnalysis()
+        await san.finance.markAsComplete()
         await san.returnToOASys()
         await signing.signAndLock({ page: 'spService' })
 

@@ -10,6 +10,7 @@ Also incorporates check of Male OPD calculation AND Learning Screening Tool (dat
 test.describe.configure({ retries: 1 })
 test('SAN integration - test ref 16', async ({ oasys, user, offender, assessment, sections, tasks, san, risk }) => {
 
+    // sanMode = 'custody'
     await user.pris.prisSanUnappr.login()
     const offender1 = await offender.createPrisFromStandardOffender({ forename1: 'TestRefSixteen' })
 
@@ -42,7 +43,7 @@ test('SAN integration - test ref 16', async ({ oasys, user, offender, assessment
     await user.pris.prisSanPom.login()
     await offender.searchAndSelect(offender1)
     await assessment.openLatest()
-    await san.gotoSan('Accommodation')
+    await san.gotoSan('accommodation')
     await san.checkSanEditMode(true)
     await san.returnToOASys()
 

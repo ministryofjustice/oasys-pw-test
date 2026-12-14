@@ -27,17 +27,14 @@ test('SAN integration - test refs 23 and 33', async ({ oasys, user, offender, as
     await san.finance.populateMinimal()
     await san.drugs.populateMinimal()
     await san.alcohol.goto()
-    await san.alcohol.page1.everDrank.setValue('yesIncLast3')
+    await san.alcohol.page1.evidenceCurrentIssues.setValue('someProblems')
     await san.alcohol.saveAndContinue()
-    await san.alcohol.page2.howOftenLast3.setValue(`1PerMonth`)
-    await san.alcohol.page2.typicalUnits.setValue(`1To2`)
-    await san.alcohol.page2.had8OrMore.setValue(`no`)
     await san.alcohol.page2.bingeDrinking.setValue('noEvidence')
     await san.alcohol.page2.pastIssues.setValue('no')
-    await san.alcohol.page2.whyDrink.setValue(['enjoyment'])
-    await san.alcohol.page2.impactAlcohol.setValue(['noImpact'])
-    await san.alcohol.page2.anythingHelpedAlcohol.setValue('no')
-    await san.alcohol.page2.wantChanges.setValue('madeChanges')
+    await san.alcohol.saveAndContinue()
+    await san.alcohol.page3.anythingHelped.setValue('no')
+    await san.alcohol.saveAndContinue()
+    await san.alcohol.page4.wantChanges.setValue('madeChanges')
     await san.alcohol.saveAndContinue()
     await san.alcohol.openPractitionerAnalysis()
     await san.alcohol.practitionerAnalysis.populateMinimal()
@@ -96,7 +93,6 @@ test('SAN integration - test refs 23 and 33', async ({ oasys, user, offender, as
         and Risk Category OGRS, OGP and OVP just show dashes, both OSP rows show N/A,  the RSR row shows N/A and then two dashes`, 'Test step')
 
     await assessment.summarySheet.goto()
-    await oasys.clickButton('Save')  // TODO workaround for defect NOD-1165
     const expectedValues: ColumnValues[] = [
         {
             name: 'oasysSection',
@@ -165,9 +161,8 @@ test('SAN integration - test refs 23 and 33', async ({ oasys, user, offender, as
     await san.thinking.markAsComplete()
     await san.alcohol.goto()
     await san.alcohol.change()
-    await san.alcohol.page1.everDrank.setValue('no')
+    await san.alcohol.page1.evidenceCurrentIssues.setValue('noCurrentProblems')
     await san.alcohol.saveAndContinue()
-    await san.alcohol.openPractitionerAnalysis()
     await san.alcohol.markAsComplete()
     await san.returnToOASys()
 

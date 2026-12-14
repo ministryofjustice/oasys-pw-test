@@ -1,45 +1,94 @@
-import { BaseSanSection } from '../sanSection'
-import { Page1 } from './page1'
-import { Page2 } from './page2'
+import { BaseSanSection, sanWantChangesOptions, sanYesConcernsNoUnknownOptions, sanYesNoOptions, sanYesNoUnknownOptions } from '../sanSection'
+import { Element } from 'classes'
 import { PractitionerAnalysis } from '../pages'
-
 
 export class Accommodation extends BaseSanSection {
 
-    override readonly sectionName: SanSection = 'Accommodation'
+    override readonly sectionName: SanSectionTitle = 'Accommodation'
     override readonly paPrefix = 'accommodation'
 
-    readonly page1 = new Page1(this.page)
-    readonly page2 = new Page2(this.page)
+    // page 1
+    readonly somewhereToLive = new Element.Radiogroup<SanYesNo>(this.page, '#community_current_accommodation|#custody_past_accommodation', sanYesNoOptions)
+    // page 2
+    readonly accommodationSettled = new Element.Radiogroup<SanYesNo>(this.page, '#community_current_accommodation_settled|custody_type_of_past_accommodation', sanYesNoOptions)
+    // page 2a
+    readonly plansForRelease = new Element.Radiogroup<SanYesNoUnknown>(this.page, '#custody_plans_for_accommodation', sanYesNoUnknownOptions)
+    // page 2b
+    readonly livingWith = new Element.CheckboxGroup<LivingWith>(this.page, '#custody_living_with', ['family', 'friends', 'partner', 'child', 'other', 'unknown', 'alone'])
+
+    // page 3
+    readonly locationSuitable = new Element.Radiogroup<SanYesNoUnknown>(this.page, '#[sanMode]_suitable_housing_location', sanYesNoUnknownOptions)
+    // NOTE - unknown for custody only
+
+    // page 4 - optional reasons if location is not suitable
+
+    // page 5
+    readonly accommodationSuitable = new Element.Radiogroup<SanYesConcernsNoUnknown>(this.page, '#[sanMode]_suitable_housing', sanYesConcernsNoUnknownOptions)
+    // NOTE - unknown for custody only
+
+    // page 6 - optional reasons if accommodation not suitable
+    // page 7 - if no accommodation
+    readonly whyNoAccommodation = new Element.Radiogroup<'alcohol' | 'drugs' | 'financial' | 'leftRiskToOthers' | 'leftForSafety' | 'noAccommodationOnRelease' | 'other'>(this.page, '#[sanMode]_no_accommodation_concerns', ['alcohol', 'drugs', 'financial', 'leftRiskToOthers', 'leftForSafety', 'noAccommodationOnRelease', 'other'])
+    // page 8
+    readonly wantChanges = new Element.Radiogroup<SanWantChanges>(this.page, '#accommodation_changes|#custody_accommodation_changes', sanWantChangesOptions)
+
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 
-    async populateMinimal() {
+    async populateMinimal(skipPa = false) {
 
         await this.goto()
-        await this.page1.populateMinimal()
+        await this.somewhereToLive.setValue('yes')
         await this.saveAndContinue()
-        await this.page2.populateMinimal()
+        await this.accommodationSettled.setValue('yes')
         await this.saveAndContinue()
-        await this.openPractitionerAnalysis()
-        await this.practitionerAnalysis.populateMinimal()
-        await this.markAsComplete()
+        if (sanMode == 'custody') {
+            await this.plansForRelease.setValue('yes')
+            await this.saveAndContinue()
+            await this.livingWith.setValue(['family'])
+            await this.saveAndContinue()
+        }
+        await this.locationSuitable.setValue('yes')
+        await this.saveAndContinue()
+        await this.accommodationSuitable.setValue('yes')
+        await this.saveAndContinue()
+        await this.wantChanges.setValue('madeChanges')
+        await this.saveAndContinue()
+        if (!skipPa) {
+            await this.openPractitionerAnalysis()
+            await this.practitionerAnalysis.populateMinimal()
+            await this.markAsComplete()
+        }
     }
 
     async populateNoAccommodation() {
 
         await this.goto()
-        await this.page1.currentAccommodation.setValue('noAccommodation')
+        await this.somewhereToLive.setValue('no')
+        await this.saveAndContinue()
+        await this.whyNoAccommodation.setValue('alcohol')
+        await this.saveAndContinue()
+        if (sanMode == 'custody') {
+            await this.plansForRelease.setValue('no')
+            await this.saveAndContinue()
+        }
     }
 
     async populateForOpd() {
 
-        await this.page1.currentAccommodation.setValue('settled')
-        await this.page1.settledAccommodationType.setValue('friends')
+        await this.somewhereToLive.setValue('yes')
         await this.saveAndContinue()
-        await this.page2.livingWith.setValue(['family', 'partner'])
-        await this.page2.locationSuitable.setValue('yes')
-        await this.page2.accommodationSuitable.setValue('yes')
-        await this.page2.wantChanges.setValue('madeChanges')
+        await this.accommodationSettled.setValue('yes')
+        await this.saveAndContinue()
+        if (sanMode == 'custody') {
+            await this.plansForRelease.setValue('yes')
+            await this.saveAndContinue()
+            await this.livingWith.setValue(['family'])
+            await this.saveAndContinue()
+        }
+        await this.locationSuitable.setValue('yes')
+        await this.saveAndContinue()
+        await this.accommodationSuitable.setValue('yes')
+        await this.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateWithRiskOfHarm()

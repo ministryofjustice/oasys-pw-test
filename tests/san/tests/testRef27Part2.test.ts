@@ -7,6 +7,7 @@ test('SAN integration - test ref 27 part 2', async ({ oasys, user, cms, offender
         Create PRISON offender in a SAN PILOT Prison area whose latest assessment is a WIP OASys-SAN assessment (not signed and locked) and does NOT have a SARA.
         ALL the SAN data has been validated and the sentence plan has been agreed`, 'Test step')
 
+    // sanMode = 'custody'
     await user.pris.prisSanUnappr.login()
     const offender1 = await offender.createPrisFromStandardOffender({ forename1: 'TestRefTwentySeven-Two' })
     await user.logout()
@@ -38,7 +39,7 @@ test('SAN integration - test ref 27 part 2', async ({ oasys, user, cms, offender
     await san.gotoSanFromOffender()
     await san.alcohol.goto()
     await san.alcohol.change()
-    await san.alcohol.page1.everDrank.setValue('yesNotLast3')
+    await san.alcohol.page1.evidenceCurrentIssues.setValue('someProblems')
     await san.alcohol.saveAndContinue()
     await san.alcohol.page2.bingeDrinking.setValue('evidence')
     await san.returnToOASys()
@@ -106,9 +107,8 @@ test('SAN integration - test ref 27 part 2', async ({ oasys, user, cms, offender
             Close the assessment - back to the offender record`, 'Test step')
 
     await assessment.openLatest()
-    await san.gotoSanReadOnly()
+    await san.gotoSanReadOnly('alcohol')
     await san.checkSanEditMode(false)
-    await san.goto('Alcohol use')
     await san.checkReadonlyText(
         `Has ${offender1.forename1} shown evidence of binge drinking or excessive alcohol use in the last 6 months?`,
         'Evidence of binge drinking or excessive alcohol use')

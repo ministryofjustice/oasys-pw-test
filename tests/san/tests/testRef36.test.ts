@@ -22,7 +22,9 @@ test('SAN integration - test ref 36', async ({ oasys, user, offender, assessment
     await san.queries.getSanApiTimeAndCheckDbValues(pk1, 'Y', null)
 
     // Check Create call
-    await san.queries.checkSanCreateAssessmentCall(pk1, null, null, user.prob.probSanUnappr, providers.prob.sanCode, 'INITIAL')
+    await san.queries.checkSanCreateAssessmentCall({
+        pk: pk1, previousSanPk: null, previousSpPk: null, expectedUser: user.prob.probSanUnappr, expectedProvider: providers.prob.sanCode, expectedPlanType: 'INITIAL', expectPrepop: false
+    })
     await san.queries.checkSanGetAssessmentCall(pk1)
 
     // Complete section 1
@@ -97,7 +99,9 @@ test('SAN integration - test ref 36', async ({ oasys, user, offender, assessment
     // Check OASYS_SET and API calls
     await san.queries.getSanApiTimeAndCheckDbValues(pk2, 'Y', pk1)
 
-    await san.queries.checkSanCreateAssessmentCall(pk2, pk1, pk1, user.prob.probSanUnappr, providers.prob.sanCode, 'REVIEW')
+    await san.queries.checkSanCreateAssessmentCall({
+        pk: pk2, previousSanPk: pk1, previousSpPk: pk1, expectedUser: user.prob.probSanUnappr, expectedProvider: providers.prob.sanCode, expectedPlanType: 'REVIEW', expectPrepop: false
+    })
     await san.queries.checkSanGetAssessmentCall(pk2)
     await assessment.queries.checkCloning(pk2, pk1, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13',
         'SAQ', 'ROSH', 'ROSHFULL', 'RMP', 'SKILLSCHECKER', 'SAN',])
@@ -122,19 +126,18 @@ test('SAN integration - test ref 36', async ({ oasys, user, offender, assessment
     )
     await san.accommodation.goto()
     await san.accommodation.change()
-    await san.accommodation.page1.currentAccommodation.setValue('noAccommodation')
-    await san.accommodation.page1.noAccommodationType.setValue('campsite')
+    await san.accommodation.somewhereToLive.setValue('no')
     await san.accommodation.saveAndContinue()
     await san.employment.goto()
     await san.employment.change()
     await san.employment.page1.employmentStatus.setValue('retired')
     await san.employment.saveAndContinue()
-    await san.employment.page2.employmentHistory.setValue('unstable')
+    await san.employment.page3.employmentHistory.setValue('unstable')
     await san.employment.saveAndContinue()
     await san.finance.goto()
     await san.finance.change()
     await san.finance.page1.incomeSource.setValue(['family'])
-    await san.finance.page1.overReliant.setValue('yes')
+    await san.finance.page2.overReliant.setValue('yes')
     await san.finance.saveAndContinue()
     await san.drugs.goto()
     await san.drugs.change()
@@ -142,18 +145,13 @@ test('SAN integration - test ref 36', async ({ oasys, user, offender, assessment
     await san.drugs.saveAndContinue()
     await san.alcohol.goto()
     await san.alcohol.change()
-    await san.alcohol.page1.everDrank.setValue('yesIncLast3')
+    await san.alcohol.page1.evidenceCurrentIssues.setValue('someProblems')
     await san.alcohol.saveAndContinue()
     await san.health.goto()
     await san.health.change()
     await san.health.page1.physicalHealthConditions.setValue('yes')
     await san.health.page1.mentalHealthProblems.setValue('no')
     await san.health.saveAndContinue()
-    await san.relationships.goto()
-    await san.relationships.change()
-    await san.relationships.saveAndContinue()
-    await san.relationships.page2.importantPeople.setValue(['friends'])
-    await san.relationships.saveAndContinue()
     await san.thinking.goto()
     await san.thinking.change()
     await san.thinking.page1.awareConsequences.setValue('sometimes')
@@ -191,7 +189,9 @@ test('SAN integration - test ref 36', async ({ oasys, user, offender, assessment
 
     await san.queries.getSanApiTimeAndCheckDbValues(pk3, 'Y', pk1)
 
-    await san.queries.checkSanCreateAssessmentCall(pk3, pk1, pk1, user.prob.probSanUnappr, providers.prob.sanCode, 'REVIEW')
+    await san.queries.checkSanCreateAssessmentCall({
+        pk: pk3, previousSanPk: pk1, previousSpPk: pk1, expectedUser: user.prob.probSanUnappr, expectedProvider: providers.prob.sanCode, expectedPlanType: 'REVIEW', expectPrepop: false
+    })
     await san.queries.checkSanGetAssessmentCall(pk3)
 
     // Check cloning from first assessment to second (non-deleted)

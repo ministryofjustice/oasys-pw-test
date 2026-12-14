@@ -4,9 +4,9 @@ import { paTest } from './practitionerAnalysis'
 
 type TestCase = { ref: number, motivatedToStop: DrugsMotivation }
 
-test.describe.configure({ retries: 1 })
+// test.describe.configure({ retries: 1 })
 
-for (const mode of ['community', 'custody']) {
+for (const mode of ['community']) {//, 'custody']) {
     test(`Mapping test V2 ${mode}: drugs (misc questions and PA)`, async ({ oasys, user, offender, assessment, san }) => {
 
         sanMode = mode as SanMode

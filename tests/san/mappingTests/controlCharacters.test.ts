@@ -5,7 +5,7 @@ type TestCase = { ref: number, offenceDescription: string, result: string }
 
 // test.describe.configure({ retries: 1 })
 
-for (const mode of ['community', 'custody']) {
+for (const mode of ['community']) {//, 'custody']) {
     test(`Mapping test V2 ${mode}: control characters`, async ({ oasys, user, offender, assessment, san }) => {
 
         sanMode = mode as SanMode

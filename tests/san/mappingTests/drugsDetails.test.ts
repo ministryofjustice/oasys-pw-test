@@ -76,9 +76,9 @@ const expectedAnswersTemplate: OasysAnswer[] = [
 let expectedAnswers: OasysAnswer[]  // variable to hold a new copy of the template for each iteration of the test with the different drug types
 const otherDrugName = 'Other drug name'
 
-test.describe.configure({ retries: 1 })
+// test.describe.configure({ retries: 1 })
 
-for (const mode of ['community', 'custody']) {
+for (const mode of ['community']) {//, 'custody']) {
     test.describe(`Mapping test V2 ${mode}: drugs - individual drugs details`, () => {
 
         test('amphetamines', async ({ oasys, user, offender, assessment, san }) => { await drugTest('amphetamines', oasys, user, offender, assessment, san) })

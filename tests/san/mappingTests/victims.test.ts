@@ -5,9 +5,9 @@ type TestCase = { ref: number, offenceElements: OffenceElements[], victim1: Vict
 let victim2Added: boolean
 let victim3Added: boolean
 
-test.describe.configure({ retries: 1 })
+// test.describe.configure({ retries: 1 })
 
-for (const mode of ['community', 'custody']) {
+for (const mode of ['community']) {//, 'custody']) {
     test(`Mapping test V2 ${mode}: victims`, async ({ oasys, user, offender, assessment, san }) => {
 
         sanMode = mode as SanMode

@@ -30,7 +30,7 @@ export class Accommodation extends BaseSanSection {
     // page 7 - if no accommodation
     readonly whyNoAccommodation = new Element.Radiogroup<'alcohol' | 'drugs' | 'financial' | 'leftRiskToOthers' | 'leftForSafety' | 'noAccommodationOnRelease' | 'other'>(this.page, '#[sanMode]_no_accommodation_concerns', ['alcohol', 'drugs', 'financial', 'leftRiskToOthers', 'leftForSafety', 'noAccommodationOnRelease', 'other'])
     // page 8
-    readonly wantChanges = new Element.Radiogroup<SanWantChanges>(this.page, '#accommodation_changes', sanWantChangesOptions)
+    readonly wantChanges = new Element.Radiogroup<SanWantChanges>(this.page, '#accommodation_changes|#custody_accommodation_changes', sanWantChangesOptions)
 
     override readonly practitionerAnalysis = new PractitionerAnalysis(this.page, this.paPrefix)
 

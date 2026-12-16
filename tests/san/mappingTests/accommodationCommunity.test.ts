@@ -10,21 +10,19 @@ type TestCase = {
     accommodationSuitable: SanYesConcernsNo,
 }
 
-test.describe.configure({ retries: 1 })
+// test.describe.configure({ retries: 1 })
 
 test(`Mapping test V2: accommodation (community)`, async ({ oasys, user, offender, assessment, san }) => {
 
     sanMode = 'community'
     const mappingTestOffender = await getMappingTestOffender()
+    await user.admin.login( providers.prob.san)
 
     // Delete previous assessments so no data gets cloned
-    await user.admin.login(providers.prob.san)
     await offender.searchAndSelectByPnc(mappingTestOffender.pnc)
     await assessment.deleteAll(mappingTestOffender.surname, mappingTestOffender.forename1)
-    await user.logout()
 
     // Create a new SAN assessment
-    await user.prob.probSanUnappr.login()
     await offender.searchAndSelectByPnc(mappingTestOffender.pnc)
     let assessmentPk: number
     assessmentPk = await assessment.createProb({ purposeOfAssessment: 'Start of Community Order', assessmentLayer: 'Full (Layer 3)' })
@@ -83,7 +81,7 @@ test(`Mapping test V2: accommodation (community)`, async ({ oasys, user, offende
     await san.accommodation.saveAndContinue()
     await san.returnToOASys()
 
-    await paTest(assessmentPk, san.accommodation, oasys, assessment, san)
+    await paTest(assessmentPk, 'accommodation', oasys, assessment, san)
     await user.logout()
 })
 

@@ -96,7 +96,7 @@ for (const mode of ['community']) {//, 'custody']) {
 
         await san.returnToOASys()
 
-        await paTest(assessmentPk, san.finance, oasys, assessment, san)
+        await paTest(assessmentPk, 'finance', oasys, assessment, san)
         await user.logout()
     })
 }

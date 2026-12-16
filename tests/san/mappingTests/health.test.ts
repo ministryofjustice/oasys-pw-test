@@ -107,7 +107,7 @@ for (const mode of ['community']) {//, 'custody']) {
         await san.health.saveAndContinue()
         await san.returnToOASys()
 
-        await paTest(assessmentPk, san.health, oasys, assessment, san)
+        await paTest(assessmentPk, 'health', oasys, assessment, san)
         await user.logout()
     })
 }
@@ -209,7 +209,7 @@ function mapping10_2(test: TestCase): string {
     if (test.page1.mentalHealthProblems == 'yes') {
 
 
-        switch (test.page2.describeMentalHealthCondition) {
+        switch (test.page2?.describeMentalHealthCondition) {
             case 'diagnosedEvidenceOfImpact':
                 return '2'
             case 'diagnosedNoEvidence':
@@ -255,7 +255,7 @@ function mapping10_6(test: TestCase): string {
     }
     if (test.page1.mentalHealthProblems == 'yes') {
 
-        switch (test.page2.describeMentalHealthCondition) {
+        switch (test.page2?.describeMentalHealthCondition) {
             case 'diagnosedEvidenceOfImpact':
                 return '2'
             case 'diagnosedNoEvidence':
@@ -276,7 +276,7 @@ function mapping10_7HistPsych(test: TestCase): string {
     }
     if (test.page1.mentalHealthProblems == 'yes') {
 
-        switch (test.page2.describeMentalHealthCondition) {
+        switch (test.page2?.describeMentalHealthCondition) {
             case 'diagnosedEvidenceOfImpact':
             case 'diagnosedNoEvidence':
             case 'past':

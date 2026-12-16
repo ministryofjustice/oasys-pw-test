@@ -88,7 +88,7 @@ for (const mode of ['community']) {//, 'custody']) {
         await san.alcohol.saveAndContinue()
         await san.returnToOASys()
 
-        await paTest(assessmentPk, san.alcohol, oasys, assessment, san)
+        await paTest(assessmentPk, 'alcohol', oasys, assessment, san)
         await user.logout()
     })
 }

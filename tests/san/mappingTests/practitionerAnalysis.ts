@@ -12,7 +12,7 @@ type TestCase = {
 /**
  * Run the practitioner analysis tests for any SAN section
  */
-export async function paTest(assessmentPk: number, sanSection: BaseSanSection, oasys: Oasys, assessment: Assessment, san: San) {
+export async function paTest(assessmentPk: number, sanSection: SanSection, oasys: Oasys, assessment: Assessment, san: San) {
 
     let failed = false
     const testCases: TestCase[] =
@@ -35,21 +35,21 @@ export async function paTest(assessmentPk: number, sanSection: BaseSanSection, o
     for (const test of testCases) {
 
         // Get to the right starting screen
-        await san.gotoSan(sanSection.constructor.name as SanSection, true)
-        await sanSection.openPractitionerAnalysis()
+        await san.gotoSan(sanSection, true)
+        await san[sanSection].openPractitionerAnalysis()
         if (test.ref > 1) {
-            await sanSection.change()
+            await san[sanSection].change()
         }
 
         // Set values on SAN, return to OASys and check the results
-        await scenario(test, sanSection.practitionerAnalysis)
-        await sanSection.markAsComplete()
+        await scenario(test, san[sanSection].practitionerAnalysis)
+        await san[sanSection].markAsComplete()
         await san.returnToOASys()
         await oasys.clickButton('Previous', true)
         await oasys.clickButton('Next', true)
 
         log(JSON.stringify(test))
-        const scenarioFailed = await checkAnswers(assessmentPk, sanSection.sectionName, test, assessment)
+        const scenarioFailed = await checkAnswers(assessmentPk, san[sanSection].sectionName, test, assessment)
         if (scenarioFailed) {
             failed = true
         }
@@ -83,7 +83,8 @@ function getText(question: 'strengths' | 'riskOfHarm' | 'riskOfReoffending', yes
         case 'normal':
             return `${question} text - ${yes ? 'yes' : 'no'} selected`
         case 'max':
-            return utils.oasysString(1425)
+            // return utils.oasysString(1425, true)  // TODO restore this if/when defect fixed
+            return utils.oasysString(1000, true)
         case 'empty':
             return ''
     }

@@ -16,7 +16,7 @@ test('SAN assessment with excess text in PA sections', async ({ oasys, user, off
     await san.accommodation.completePractitionerAnalysisFullText()
     await san.employment.populateMinimal(true)
     await san.employment.completePractitionerAnalysisFullText()
-    await san.finance.populateMinimal(true)
+    await san.finance.populateWithMinimalIssues(true)
     await san.finance.completePractitionerAnalysisFullText()
     await san.drugs.populateWithSomeDrugs(true)
     await san.drugs.completePractitionerAnalysisFullText()

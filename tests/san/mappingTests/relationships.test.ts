@@ -130,7 +130,7 @@ for (const mode of ['community']) {//, 'custody']) {
 
         await san.returnToOASys()
 
-        await paTest(assessmentPk, san.relationships, oasys, assessment, san)
+        await paTest(assessmentPk, 'relationships', oasys, assessment, san)
         await user.logout()
     })
 }
@@ -352,9 +352,9 @@ function mapping6_7_2_1da(test: TestCase): string {  // Perp - partner
 
     switch (test.page4?.domesticAbusePerpetrator) {
         case 'yes':
-            if (test.page5?.domesticAbusePerpetratorType.includes('partner')) {
+            if (test.page5?.domesticAbusePerpetratorType?.includes('partner')) {
                 return 'YES'
-            } else if (test.page5?.domesticAbusePerpetratorType.includes('family')) {
+            } else if (test.page5?.domesticAbusePerpetratorType?.includes('family')) {
                 return 'NO'
             } else {
                 return null
@@ -370,9 +370,9 @@ function mapping6_7_2_2da(test: TestCase): string { // Perp = family
 
     switch (test.page4?.domesticAbusePerpetrator) {
         case 'yes':
-            if (test.page5?.domesticAbusePerpetratorType.includes('family')) {
+            if (test.page5?.domesticAbusePerpetratorType?.includes('family')) {
                 return 'YES'
-            } else if (test.page5?.domesticAbusePerpetratorType.includes('partner')) {
+            } else if (test.page5?.domesticAbusePerpetratorType?.includes('partner')) {
                 return 'NO'
             } else {
                 return null

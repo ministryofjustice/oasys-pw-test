@@ -96,7 +96,7 @@ test(`Mapping test V2: accommodation (custody)`, async ({ oasys, user, offender,
     await san.accommodation.saveAndContinue()
     await san.returnToOASys()
 
-    await paTest(assessmentPk, san.accommodation, oasys, assessment, san)
+    await paTest(assessmentPk, 'accommodation', oasys, assessment, san)
     await user.logout()
 })
 

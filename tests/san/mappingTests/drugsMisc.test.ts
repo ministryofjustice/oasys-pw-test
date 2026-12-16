@@ -67,6 +67,7 @@ for (const mode of ['community']) {//, 'custody']) {
             // Get to the right starting screen
             await san.gotoSan('drugs', true)
             if (test.ref == 1) {
+                await san.drugs.change()
                 await san.drugs.page1.everUsed.setValue('yes')
                 await san.drugs.saveAndContinue()
                 await san.drugs.page2.drugType.setValue(['cannabis'])
@@ -107,7 +108,7 @@ for (const mode of ['community']) {//, 'custody']) {
         await san.drugs.saveAndContinue()
         await san.returnToOASys()
 
-        await paTest(assessmentPk, san.drugs, oasys, assessment, san)
+        await paTest(assessmentPk, 'drugs', oasys, assessment, san)
         await user.logout()
     })
 }

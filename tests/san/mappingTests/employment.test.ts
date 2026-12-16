@@ -99,7 +99,7 @@ for (const mode of ['community']) {//, 'custody']) {
         await san.employment.saveAndContinue()
         await san.returnToOASys()
 
-        await paTest(assessmentPk, san.employment, oasys, assessment, san)
+        await paTest(assessmentPk, 'employment', oasys, assessment, san)
         await user.logout()
     })
 }
@@ -257,13 +257,13 @@ function mapping4_7_1(test: TestCase): string {
 
     let result = ''
 
-    if (test.difficulties.includes('numeracy')) {
+    if (test.difficulties?.includes('numeracy')) {
         result += 'NUMERACY,'
     }
-    if (test.difficulties.includes('reading')) {
+    if (test.difficulties?.includes('reading')) {
         result += 'READING,'
     }
-    if (test.difficulties.includes('writing')) {
+    if (test.difficulties?.includes('writing')) {
         result += 'WRITING,'
     }
 

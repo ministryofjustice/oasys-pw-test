@@ -19,10 +19,10 @@ type TestCase = {
         acceptSupervision: SanYesUnsureNo,
         supportCriminalBehaviour: SanYesSometimesNo,
     },
-    page2: {
+    page3: {
         riskOfSexualHarm: SanYesNo,
     },
-    page3: {
+    page4: {
         sexualPreoccupation: SanYesSometimesNoUnknown,
         sexualInterests: SanYesSometimesNoUnknown,
         emotionalIntimacy: SanYesSometimesNoUnknown,
@@ -60,32 +60,32 @@ for (const mode of ['community']) {//, 'custody']) {
         let failed = 0
 
         const testCases: TestCase[] = [
-            { ref: 1, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: null }, page3: null },
-            { ref: 2, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 3, page1: { awareConsequences: 'sometimes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'yes', sexualInterests: 'yes', emotionalIntimacy: 'yes' } },
-            { ref: 4, page1: { awareConsequences: 'yes', stableBehaviour: 'sometimes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'sometimes', sexualInterests: 'yes', emotionalIntimacy: 'yes' } },
-            { ref: 5, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'sometimes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'yes', sexualInterests: 'sometimes', emotionalIntimacy: 'yes' } },
-            { ref: 6, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'sometimes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'yes', sexualInterests: 'yes', emotionalIntimacy: 'sometimes' } },
-            { ref: 7, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'some', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'no', sexualInterests: 'yes', emotionalIntimacy: 'yes' } },
-            { ref: 8, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'some', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'yes', sexualInterests: 'no', emotionalIntimacy: 'yes' } },
-            { ref: 9, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'some', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'yes', sexualInterests: 'yes', emotionalIntimacy: 'no' } },
-            { ref: 10, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'sometimes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'unknown', sexualInterests: 'yes', emotionalIntimacy: 'yes' } },
-            { ref: 11, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'sometimes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'yes', sexualInterests: 'unknown', emotionalIntimacy: 'yes' } },
-            { ref: 12, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'sometimes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'yes', sexualInterests: 'yes', emotionalIntimacy: 'unknown' } },
-            { ref: 13, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'sometimes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'no', sexualInterests: 'no', emotionalIntimacy: 'no' } },
-            { ref: 14, page1: { awareConsequences: 'no', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'unsure', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'yes' }, page3: { sexualPreoccupation: 'sometimes', sexualInterests: 'sometimes', emotionalIntimacy: 'sometimes' } },
-            { ref: 15, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'sometimes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 16, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 17, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 18, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 19, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 20, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 21, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 22, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'no', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 23, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'no', impulse: 'no', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 24, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'no', impulse: 'no', hostileOrientation: 'no', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 25, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'no', impulse: 'no', hostileOrientation: 'no', acceptSupervision: 'no', supportCriminalBehaviour: 'yes' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
-            { ref: 26, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'no', impulse: 'no', hostileOrientation: 'no', acceptSupervision: 'no', supportCriminalBehaviour: 'no' }, page2: { riskOfSexualHarm: 'no' }, page3: null },
+            { ref: 1, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: null }, page4: null },
+            { ref: 2, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 3, page1: { awareConsequences: 'sometimes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'yes', sexualInterests: 'yes', emotionalIntimacy: 'yes' } },
+            { ref: 4, page1: { awareConsequences: 'yes', stableBehaviour: 'sometimes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'sometimes', sexualInterests: 'yes', emotionalIntimacy: 'yes' } },
+            { ref: 5, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'sometimes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'yes', sexualInterests: 'sometimes', emotionalIntimacy: 'yes' } },
+            { ref: 6, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'sometimes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'yes', sexualInterests: 'yes', emotionalIntimacy: 'sometimes' } },
+            { ref: 7, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'some', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'no', sexualInterests: 'yes', emotionalIntimacy: 'yes' } },
+            { ref: 8, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'some', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'yes', sexualInterests: 'no', emotionalIntimacy: 'yes' } },
+            { ref: 9, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'some', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'yes', sexualInterests: 'yes', emotionalIntimacy: 'no' } },
+            { ref: 10, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'sometimes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'unknown', sexualInterests: 'yes', emotionalIntimacy: 'yes' } },
+            { ref: 11, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'sometimes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'yes', sexualInterests: 'unknown', emotionalIntimacy: 'yes' } },
+            { ref: 12, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'sometimes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'yes', sexualInterests: 'yes', emotionalIntimacy: 'unknown' } },
+            { ref: 13, page1: { awareConsequences: 'yes', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'sometimes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'no', sexualInterests: 'no', emotionalIntimacy: 'no' } },
+            { ref: 14, page1: { awareConsequences: 'no', stableBehaviour: 'yes', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'unsure', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'yes' }, page4: { sexualPreoccupation: 'sometimes', sexualInterests: 'sometimes', emotionalIntimacy: 'sometimes' } },
+            { ref: 15, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'yes', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'sometimes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 16, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'yes', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 17, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'yes', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 18, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'yes', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 19, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'yes', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 20, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'yes', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 21, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'yes', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 22, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'no', impulse: 'yes', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 23, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'no', impulse: 'no', hostileOrientation: 'yes', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 24, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'no', impulse: 'no', hostileOrientation: 'no', acceptSupervision: 'yes', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 25, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'no', impulse: 'no', hostileOrientation: 'no', acceptSupervision: 'no', supportCriminalBehaviour: 'yes' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
+            { ref: 26, page1: { awareConsequences: 'no', stableBehaviour: 'no', activitiesLinkedOffending: 'no', influenced: 'no', ableSolveProblems: 'no', understandOthers: 'no', manipulativeBehaviour: 'no', manageTemper: 'no', violence: 'no', impulse: 'no', hostileOrientation: 'no', acceptSupervision: 'no', supportCriminalBehaviour: 'no' }, page3: { riskOfSexualHarm: 'no' }, page4: null },
         ]
 
         for (const test of testCases) {
@@ -109,7 +109,7 @@ for (const mode of ['community']) {//, 'custody']) {
 
         expect(failed).toBe(0)
 
-        await paTest(assessmentPk, san.thinking, oasys, assessment, san)
+        await paTest(assessmentPk, 'thinking', oasys, assessment, san)
         await user.logout()
     })
 }
@@ -131,15 +131,15 @@ async function scenario(test: TestCase, san: San) {
     await san.thinking.page1.acceptSupervision.setValue(test.page1.acceptSupervision)
     await san.thinking.page1.supportCriminalBehaviour.setValue(test.page1.supportCriminalBehaviour)
     await san.thinking.saveAndContinue()
-    if (test.page2) {
-        await san.thinking.page4.wantChanges.setValue('madeChanges')
+    if (test.page3) {
+        await san.thinking.page2.wantChanges.setValue('madeChanges')
         await san.thinking.saveAndContinue()
-        await san.thinking.page2.riskOfSexualHarm.setValue(test.page2.riskOfSexualHarm)
+        await san.thinking.page3.riskOfSexualHarm.setValue(test.page3.riskOfSexualHarm)
         await san.thinking.saveAndContinue()
-        if (test.page3) {
-            await san.thinking.page3.sexualPreoccupation.setValue(test.page3.sexualPreoccupation)
-            await san.thinking.page3.sexualInterests.setValue(test.page3.sexualInterests)
-            await san.thinking.page3.emotionalIntimacy.setValue(test.page3.emotionalIntimacy)
+        if (test.page4) {
+            await san.thinking.page4.sexualPreoccupation.setValue(test.page4.sexualPreoccupation)
+            await san.thinking.page4.sexualInterests.setValue(test.page4.sexualInterests)
+            await san.thinking.page4.emotionalIntimacy.setValue(test.page4.emotionalIntimacy)
             await san.thinking.saveAndContinue()
         }
     }
@@ -197,12 +197,12 @@ async function checkAnswers(assessmentPk: number, test: TestCase, assessment: As
 
 function mapping6_11(test: TestCase): string {
 
-    return test.page2?.riskOfSexualHarm?.toUpperCase()
+    return test.page3?.riskOfSexualHarm?.toUpperCase()
 }
 
 function mapping6_12(test: TestCase): string {
 
-    switch (test.page3?.emotionalIntimacy) {
+    switch (test.page4?.emotionalIntimacy) {
         case 'yes':
             return '2'
         case 'sometimes':
@@ -357,7 +357,7 @@ function mapping11_9(test: TestCase): string {
 
 function mapping11_11(test: TestCase): string {
 
-    switch (test.page3?.sexualPreoccupation) {
+    switch (test.page4?.sexualPreoccupation) {
         case 'yes':
             return '2'
         case 'sometimes':
@@ -371,7 +371,7 @@ function mapping11_11(test: TestCase): string {
 
 function mapping11_12(test: TestCase): string {
 
-    switch (test.page3?.sexualInterests) {
+    switch (test.page4?.sexualInterests) {
         case 'yes':
             return '2'
         case 'sometimes':

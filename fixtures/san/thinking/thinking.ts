@@ -22,11 +22,13 @@ export class Thinking extends BaseSanSection {
         await this.goto()
         await this.page1.populateMinimal()
         await this.saveAndContinue()
+        await this.page2.wantChanges.setValue('madeChanges')
+        await this.saveAndContinue()
         if (params?.o1_30Yes) {
             await this.saveAndContinue()
-            await this.page3.populateMinimal()
+            await this.page4.populateMinimal()
         } else {
-            await this.page2.populateMinimal()
+            await this.page3.populateMinimal()
         }
         await this.saveAndContinue()
         if (!skipPa) {
@@ -53,15 +55,15 @@ export class Thinking extends BaseSanSection {
         await this.page1.acceptSupervision.setValue('no')
         await this.page1.supportCriminalBehaviour.setValue('no')
         await this.saveAndContinue()
-        await this.page4.wantChanges.setValue('madeChanges')
+        await this.page2.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         if (!params?.o1_30Yes) {
-            await this.page2.riskOfSexualHarm.setValue('yes')
+            await this.page3.riskOfSexualHarm.setValue('yes')
         }
         await this.saveAndContinue()
-        await this.page3.sexualPreoccupation.setValue('unknown')
-        await this.page3.sexualInterests.setValue('no')
-        await this.page3.emotionalIntimacy.setValue('sometimes')
+        await this.page4.sexualPreoccupation.setValue('unknown')
+        await this.page4.sexualInterests.setValue('no')
+        await this.page4.emotionalIntimacy.setValue('sometimes')
     }
 
     async populateForOpd() {
@@ -82,9 +84,9 @@ export class Thinking extends BaseSanSection {
         await this.page1.acceptSupervision.setValue('no')
         await this.page1.supportCriminalBehaviour.setValue('no')
         await this.saveAndContinue()
-        await this.page4.wantChanges.setValue('madeChanges')
+        await this.page2.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
-        await this.page2.riskOfSexualHarm.setValue('no')
+        await this.page3.riskOfSexualHarm.setValue('no')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateWithRiskOfHarm()
@@ -109,15 +111,15 @@ export class Thinking extends BaseSanSection {
         await this.page1.acceptSupervision.setValue('no')
         await this.page1.supportCriminalBehaviour.setValue('yes')
         await this.saveAndContinue()
-        await this.page4.wantChanges.setValue('madeChanges')
+        await this.page2.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         if (!params?.o1_30Yes) {
-            await this.page2.riskOfSexualHarm.setValue('yes')
+            await this.page3.riskOfSexualHarm.setValue('yes')
         }
         await this.saveAndContinue()
-        await this.page3.emotionalIntimacy.setValue('yes')
-        await this.page3.sexualPreoccupation.setValue('yes')
-        await this.page3.sexualInterests.setValue('yes')
+        await this.page4.emotionalIntimacy.setValue('yes')
+        await this.page4.sexualPreoccupation.setValue('yes')
+        await this.page4.sexualInterests.setValue('yes')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()
@@ -141,9 +143,9 @@ export class Thinking extends BaseSanSection {
         await this.page1.acceptSupervision.setValue('no')
         await this.page1.supportCriminalBehaviour.setValue('yes')
         await this.saveAndContinue()
-        await this.page4.wantChanges.setValue('madeChanges')
+        await this.page2.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
-        await this.page2.riskOfSexualHarm.setValue('no')
+        await this.page3.riskOfSexualHarm.setValue('no')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()
         await this.practitionerAnalysis.populateMinimal()

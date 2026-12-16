@@ -59,7 +59,7 @@ export class Textbox<T> {
     async getValue(): Promise<string> {
 
         const statusAndValue = await this.getStatusAndValue()
-        return statusAndValue.value
+        return statusAndValue.value == '' ? null : statusAndValue.value
     }
 
     async checkStatus(status: ElementStatus) {

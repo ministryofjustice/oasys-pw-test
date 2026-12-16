@@ -16,7 +16,7 @@ test(`Mapping test V2: accommodation (community)`, async ({ oasys, user, offende
 
     sanMode = 'community'
     const mappingTestOffender = await getMappingTestOffender()
-    await user.admin.login( providers.prob.san)
+    await user.admin.login(providers.prob.san)
 
     // Delete previous assessments so no data gets cloned
     await offender.searchAndSelectByPnc(mappingTestOffender.pnc)
@@ -75,7 +75,7 @@ test(`Mapping test V2: accommodation (community)`, async ({ oasys, user, offende
     await san.accommodation.saveAndContinue()
     await san.accommodation.locationSuitable.setValue('yes')
     await san.accommodation.saveAndContinue()
-    await san.accommodation.accommodationSuitable.setValue('yes')
+    await san.accommodation.accommodationSuitableCommunity.setValue('yes')
     await san.accommodation.saveAndContinue()
     await san.accommodation.wantChanges.setValue('madeChanges')
     await san.accommodation.saveAndContinue()
@@ -98,7 +98,7 @@ async function scenario(test: TestCase, san: San) {
         if (test.locationSuitable == 'no') {
             await san.accommodation.saveAndContinue()
         }
-        await san.accommodation.accommodationSuitable.setValue(test.accommodationSuitable)
+        await san.accommodation.accommodationSuitableCommunity.setValue(test.accommodationSuitable)
         await san.accommodation.saveAndContinue()
     }
 }

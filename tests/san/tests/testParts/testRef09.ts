@@ -39,7 +39,7 @@ export function testRef9(offender1: OffenderDef, pks: number[]) {
         await san.accommodation.saveAndContinue()
         await san.accommodation.accommodationSettled.setValue('no')
         await san.accommodation.saveAndContinue()
-        await san.accommodation.accommodationSuitable.setValue('concerns')
+        await san.accommodation.accommodationSuitableCommunity.setValue('concerns')
         await san.accommodation.saveAndContinue()
         await san.accommodation.openPractitionerAnalysis()
         await san.accommodation.markAsComplete()

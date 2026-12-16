@@ -31,32 +31,32 @@ test(`Mapping test V2: accommodation (custody)`, async ({ oasys, user, offender,
     let failed = 0
 
     const testCases: TestCase[] = [
-        {ref: 1, plansForRelease: null, locationSuitable: null, accommodationSuitable: null } ,
-        {ref: 2, plansForRelease: 'no', locationSuitable: null, accommodationSuitable: null } ,
-        {ref: 3, plansForRelease: 'yes', locationSuitable: 'yes', accommodationSuitable: 'yes' } ,
-        {ref: 4, plansForRelease: 'yes', locationSuitable: 'yes', accommodationSuitable: 'no' } ,
-        {ref: 5, plansForRelease: 'yes', locationSuitable: 'yes', accommodationSuitable: 'concerns' } ,
-        {ref: 6, plansForRelease: 'yes', locationSuitable: 'yes', accommodationSuitable: 'unknown' } ,
-        {ref: 7, plansForRelease: 'yes', locationSuitable: 'no', accommodationSuitable: 'yes' } ,
-        {ref: 8, plansForRelease: 'yes', locationSuitable: 'no', accommodationSuitable: 'no' } ,
-        {ref: 9, plansForRelease: 'yes', locationSuitable: 'no', accommodationSuitable: 'concerns' } ,
-        {ref: 10, plansForRelease: 'yes', locationSuitable: 'no', accommodationSuitable: 'unknown' } ,
-        {ref: 11, plansForRelease: 'yes', locationSuitable: 'unknown', accommodationSuitable: 'yes' } ,
-        {ref: 12, plansForRelease: 'yes', locationSuitable: 'unknown', accommodationSuitable: 'no' } ,
-        {ref: 13, plansForRelease: 'yes', locationSuitable: 'unknown', accommodationSuitable: 'concerns' } ,
-        {ref: 14, plansForRelease: 'yes', locationSuitable: 'unknown', accommodationSuitable: 'unknown' } ,
-        {ref: 15, plansForRelease: 'unknown', locationSuitable: 'yes', accommodationSuitable: 'yes' } ,
-        {ref: 16, plansForRelease: 'unknown', locationSuitable: 'yes', accommodationSuitable: 'no' } ,
-        {ref: 17, plansForRelease: 'unknown', locationSuitable: 'yes', accommodationSuitable: 'concerns' } ,
-        {ref: 18, plansForRelease: 'unknown', locationSuitable: 'yes', accommodationSuitable: 'unknown' } ,
-        {ref: 19, plansForRelease: 'unknown', locationSuitable: 'no', accommodationSuitable: 'yes' } ,
-        {ref: 20, plansForRelease: 'unknown', locationSuitable: 'no', accommodationSuitable: 'no' } ,
-        {ref: 21, plansForRelease: 'unknown', locationSuitable: 'no', accommodationSuitable: 'concerns' } ,
-        {ref: 22, plansForRelease: 'unknown', locationSuitable: 'no', accommodationSuitable: 'unknown' } ,
-        {ref: 23, plansForRelease: 'unknown', locationSuitable: 'unknown', accommodationSuitable: 'yes' } ,
-        {ref: 24, plansForRelease: 'unknown', locationSuitable: 'unknown', accommodationSuitable: 'no' } ,
-        {ref: 25, plansForRelease: 'unknown', locationSuitable: 'unknown', accommodationSuitable: 'concerns' } ,
-        {ref: 26, plansForRelease: 'unknown', locationSuitable: 'unknown', accommodationSuitable: 'unknown' } ,
+        { ref: 1, plansForRelease: null, locationSuitable: null, accommodationSuitable: null },
+        { ref: 2, plansForRelease: 'no', locationSuitable: null, accommodationSuitable: null },
+        { ref: 3, plansForRelease: 'yes', locationSuitable: 'yes', accommodationSuitable: 'yes' },
+        { ref: 4, plansForRelease: 'yes', locationSuitable: 'yes', accommodationSuitable: 'no' },
+        { ref: 5, plansForRelease: 'yes', locationSuitable: 'yes', accommodationSuitable: 'concerns' },
+        { ref: 6, plansForRelease: 'yes', locationSuitable: 'yes', accommodationSuitable: 'unknown' },
+        { ref: 7, plansForRelease: 'yes', locationSuitable: 'no', accommodationSuitable: 'yes' },
+        { ref: 8, plansForRelease: 'yes', locationSuitable: 'no', accommodationSuitable: 'no' },
+        { ref: 9, plansForRelease: 'yes', locationSuitable: 'no', accommodationSuitable: 'concerns' },
+        { ref: 10, plansForRelease: 'yes', locationSuitable: 'no', accommodationSuitable: 'unknown' },
+        { ref: 11, plansForRelease: 'yes', locationSuitable: 'unknown', accommodationSuitable: 'yes' },
+        { ref: 12, plansForRelease: 'yes', locationSuitable: 'unknown', accommodationSuitable: 'no' },
+        { ref: 13, plansForRelease: 'yes', locationSuitable: 'unknown', accommodationSuitable: 'concerns' },
+        { ref: 14, plansForRelease: 'yes', locationSuitable: 'unknown', accommodationSuitable: 'unknown' },
+        { ref: 15, plansForRelease: 'unknown', locationSuitable: 'yes', accommodationSuitable: 'yes' },
+        { ref: 16, plansForRelease: 'unknown', locationSuitable: 'yes', accommodationSuitable: 'no' },
+        { ref: 17, plansForRelease: 'unknown', locationSuitable: 'yes', accommodationSuitable: 'concerns' },
+        { ref: 18, plansForRelease: 'unknown', locationSuitable: 'yes', accommodationSuitable: 'unknown' },
+        { ref: 19, plansForRelease: 'unknown', locationSuitable: 'no', accommodationSuitable: 'yes' },
+        { ref: 20, plansForRelease: 'unknown', locationSuitable: 'no', accommodationSuitable: 'no' },
+        { ref: 21, plansForRelease: 'unknown', locationSuitable: 'no', accommodationSuitable: 'concerns' },
+        { ref: 22, plansForRelease: 'unknown', locationSuitable: 'no', accommodationSuitable: 'unknown' },
+        { ref: 23, plansForRelease: 'unknown', locationSuitable: 'unknown', accommodationSuitable: 'yes' },
+        { ref: 24, plansForRelease: 'unknown', locationSuitable: 'unknown', accommodationSuitable: 'no' },
+        { ref: 25, plansForRelease: 'unknown', locationSuitable: 'unknown', accommodationSuitable: 'concerns' },
+        { ref: 26, plansForRelease: 'unknown', locationSuitable: 'unknown', accommodationSuitable: 'unknown' },
     ]
 
     for (const test of testCases) {
@@ -113,7 +113,7 @@ async function scenario(test: TestCase, san: San) {
         if (test.locationSuitable == 'no') {
             await san.accommodation.saveAndContinue()
         }
-        await san.accommodation.accommodationSuitable.setValue(test.accommodationSuitable)
+        await san.accommodation.accommodationSuitableCustody.setValue(test.accommodationSuitable)
         await san.accommodation.saveAndContinue()
     }
 }

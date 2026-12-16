@@ -1,4 +1,4 @@
-import { BaseSanSection, sanWantChangesOptions, sanYesConcernsNoUnknownOptions, sanYesNoOptions, sanYesNoUnknownOptions } from '../sanSection'
+import { BaseSanSection, sanWantChangesOptions, sanYesConcernsNoOptions, sanYesConcernsNoUnknownOptions, sanYesNoOptions, sanYesNoUnknownOptions } from '../sanSection'
 import { Element } from 'classes'
 import { PractitionerAnalysis } from '../pages'
 
@@ -23,8 +23,8 @@ export class Accommodation extends BaseSanSection {
     // page 4 - optional reasons if location is not suitable
 
     // page 5
-    readonly accommodationSuitable = new Element.Radiogroup<SanYesConcernsNoUnknown>(this.page, '#[sanMode]_suitable_housing', sanYesConcernsNoUnknownOptions)
-    // NOTE - unknown for custody only
+    readonly accommodationSuitableCommunity = new Element.Radiogroup<SanYesConcernsNo>(this.page, '#community_suitable_housing', sanYesConcernsNoOptions)
+    readonly accommodationSuitableCustody = new Element.Radiogroup<SanYesConcernsNoUnknown>(this.page, '#custody_suitable_housing', sanYesConcernsNoUnknownOptions)
 
     // page 6 - optional reasons if accommodation not suitable
     // page 7 - if no accommodation
@@ -49,7 +49,11 @@ export class Accommodation extends BaseSanSection {
         }
         await this.locationSuitable.setValue('yes')
         await this.saveAndContinue()
-        await this.accommodationSuitable.setValue('yes')
+        if (sanMode == 'custody') {
+            await this.accommodationSuitableCustody.setValue('yes')
+        } else {
+            await this.accommodationSuitableCommunity.setValue('yes')
+        }
         await this.saveAndContinue()
         await this.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
@@ -87,7 +91,11 @@ export class Accommodation extends BaseSanSection {
         }
         await this.locationSuitable.setValue('yes')
         await this.saveAndContinue()
-        await this.accommodationSuitable.setValue('yes')
+        if (sanMode == 'custody') {
+            await this.accommodationSuitableCustody.setValue('yes')
+        } else {
+            await this.accommodationSuitableCommunity.setValue('yes')
+        }
         await this.wantChanges.setValue('madeChanges')
         await this.saveAndContinue()
         await this.openPractitionerAnalysis()

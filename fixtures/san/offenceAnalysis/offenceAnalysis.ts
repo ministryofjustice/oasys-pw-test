@@ -25,6 +25,10 @@ export class OffenceAnalysis extends BaseSanSection {
         await this.page2.populateMinimal()
         await this.saveAndContinue()
         await this.page3.populateMinimal()
+
+        await this.saveAndContinue()
+        await this.openPractitionerAnalysis()
+
         await this.markAsComplete()
     }
 
@@ -42,6 +46,10 @@ export class OffenceAnalysis extends BaseSanSection {
         await this.page2.howManyOthers.setValue('0')
         await this.saveAndContinue()
         await this.page3.impact.setValue('no')
+
+        await this.saveAndContinue()
+        await this.openPractitionerAnalysis()
+        await this.markAsComplete()
     }
 
     async populateForOpd() {
@@ -63,6 +71,9 @@ export class OffenceAnalysis extends BaseSanSection {
         await this.page3.escalation.setValue('no')
         await this.page3.riskSeriousHarm.setValue('yes')
         await this.page3.riskSeriousHarmYesDetails.setValue('Risk of serious harm')
+
+        await this.saveAndContinue()
+        await this.openPractitionerAnalysis()
         await this.markAsComplete()
     }
 

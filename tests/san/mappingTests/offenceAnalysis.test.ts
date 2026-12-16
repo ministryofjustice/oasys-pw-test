@@ -74,7 +74,7 @@ for (const mode of ['community']) {//, 'custody']) {
             { ref: 11, page1: { offenceDescription: 'Offence description', offenceElements: ['excessiveViolence', 'sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], weaponDetails: 'A weapon', reason: 'Reason', motivations: ['financial', 'hatred', 'power', 'sexual', 'thrill', 'other'], motivationOther: 'Other motivation' }, page2: { howManyOthers: '11-15' }, page3: { leader: 'yes', leaderYesDetails: 'Leader yes details', leaderNoDetails: null, impact: 'no', responsibility: 'yes', responsibilityYesDetails: utils.oasysString(4000), responsibilityNoDetails: null, patterns: null, escalation: null, riskSeriousHarm: null, riskSeriousHarmYesDetails: null, riskSeriousHarmNoDetails: null } },
             { ref: 12, page1: { offenceDescription: 'Offence description', offenceElements: ['sexualElement', 'stalking', 'victimTargeted', 'violence', 'weapon'], weaponDetails: 'Knife', reason: 'Reason', motivations: ['hatred', 'power', 'sexual', 'thrill', 'other'], motivationOther: 'Other motivation' }, page2: { howManyOthers: '15+' }, page3: { leader: 'no', leaderYesDetails: null, leaderNoDetails: 'Leader no details', impact: 'no', responsibility: 'yes', responsibilityYesDetails: 'Responsibility yes details', responsibilityNoDetails: null, patterns: null, escalation: null, riskSeriousHarm: null, riskSeriousHarmYesDetails: null, riskSeriousHarmNoDetails: null } },
             { ref: 13, page1: { offenceDescription: 'Offence description', offenceElements: ['stalking', 'victimTargeted', 'violence', 'weapon'], weaponDetails: utils.oasysString(96), reason: 'Reason', motivations: ['power', 'sexual', 'thrill', 'other', 'emotional'], motivationOther: 'Other motivation' }, page2: { howManyOthers: '0' }, page3: { leader: null, leaderYesDetails: null, leaderNoDetails: null, impact: 'yes', responsibility: 'no', responsibilityYesDetails: null, responsibilityNoDetails: null, patterns: utils.oasysString(4000), escalation: null, riskSeriousHarm: null, riskSeriousHarmYesDetails: null, riskSeriousHarmNoDetails: null } },
-            { ref: 14, page1: { offenceDescription: 'Offence description', offenceElements: ['victimTargeted', 'violence', 'weapon'], weaponDetails: utils.oasysString(2000), reason: 'Reason', motivations: ['sexual', 'thrill', 'other'], motivationOther: 'Other motivation' }, page2: { howManyOthers: '1' }, page3: { leader: 'yes', leaderYesDetails: 'Leader yes details', leaderNoDetails: null, impact: 'yes', responsibility: 'no', responsibilityYesDetails: null, responsibilityNoDetails: 'Responsibility no details', patterns: 'Patterns of offending', escalation: 'yes', riskSeriousHarm: null, riskSeriousHarmYesDetails: null, riskSeriousHarmNoDetails: null } },
+            { ref: 14, page1: { offenceDescription: 'Offence description', offenceElements: ['victimTargeted', 'violence', 'weapon'], weaponDetails: utils.oasysString(200), reason: 'Reason', motivations: ['sexual', 'thrill', 'other'], motivationOther: 'Other motivation' }, page2: { howManyOthers: '1' }, page3: { leader: 'yes', leaderYesDetails: 'Leader yes details', leaderNoDetails: null, impact: 'yes', responsibility: 'no', responsibilityYesDetails: null, responsibilityNoDetails: 'Responsibility no details', patterns: 'Patterns of offending', escalation: 'yes', riskSeriousHarm: null, riskSeriousHarmYesDetails: null, riskSeriousHarmNoDetails: null } },
             { ref: 15, page1: { offenceDescription: 'Offence description', offenceElements: ['violence', 'weapon'], weaponDetails: 'Knife', reason: 'Reason', motivations: ['thrill', 'other'], motivationOther: 'Other motivation' }, page2: { howManyOthers: '2' }, page3: { leader: 'no', leaderYesDetails: null, leaderNoDetails: utils.oasysString(4000), impact: 'no', responsibility: 'no', responsibilityYesDetails: null, responsibilityNoDetails: 'Responsibility no details', patterns: 'Patterns of offending', escalation: 'no', riskSeriousHarm: 'yes', riskSeriousHarmYesDetails: null, riskSeriousHarmNoDetails: null } },
             { ref: 16, page1: { offenceDescription: 'Offence description', offenceElements: ['weapon'], weaponDetails: 'Knife', reason: 'Reason', motivations: ['other'], motivationOther: 'Other motivation' }, page2: { howManyOthers: '3' }, page3: { leader: 'yes', leaderYesDetails: 'Leader yes details', leaderNoDetails: null, impact: 'no', responsibility: 'yes', responsibilityYesDetails: 'Responsibility yes details', responsibilityNoDetails: null, patterns: 'Patterns of offending', escalation: 'na', riskSeriousHarm: 'yes', riskSeriousHarmYesDetails: utils.oasysString(4000), riskSeriousHarmNoDetails: null } },
             { ref: 17, page1: { offenceDescription: 'Offence description', offenceElements: ['arson'], weaponDetails: null, reason: 'Reason', motivations: ['addictions'], motivationOther: null }, page2: { howManyOthers: '4' }, page3: { leader: 'no', leaderYesDetails: null, leaderNoDetails: 'Leader no details', impact: 'yes', responsibility: 'yes', responsibilityYesDetails: 'Responsibility yes details', responsibilityNoDetails: null, patterns: 'Patterns of offending', escalation: 'yes', riskSeriousHarm: 'yes', riskSeriousHarmYesDetails: 'Risk of harm yes details', riskSeriousHarmNoDetails: null } },
@@ -115,7 +115,7 @@ for (const mode of ['community']) {//, 'custody']) {
             console.log(`Ref ${test.ref} ${scenarioFailed ? 'FAILED' : 'Passed'}`)
 
             // Reset 1.30 if required ready for the next scenario
-            if (test.ref < testCases.length - 1 && (test.page1.offenceElements.includes('sexualElement') || test.page1.motivations.includes('sexual'))) {
+            if (test.ref < testCases.length - 1 && (test.page1.offenceElements?.includes('sexualElement') || test.page1.motivations?.includes('sexual'))) {
                 await san.gotoSan('offenceAnalysis', true)
                 await san.offenceAnalysis.backToStart()
                 await san.offenceAnalysis.page1.offenceElements.setValue(['arson'])
@@ -138,15 +138,15 @@ async function scenario(test: TestCase, san: San) {
 
     await san.offenceAnalysis.page1.offenceDescription.setValue(test.page1.offenceDescription)
     await san.offenceAnalysis.page1.offenceElements.setValue(test.page1.offenceElements)
-    if (test.page1.offenceElements.includes('weapon')) {
+    if (test.page1.offenceElements?.includes('weapon')) {
         await san.offenceAnalysis.page1.weaponDetails.setValue(test.page1.weaponDetails)
     }
     await san.offenceAnalysis.page1.motivations.setValue(test.page1.motivations)
-    if (test.page1.motivations.includes('other')) {
+    if (test.page1.motivations?.includes('other')) {
         await san.offenceAnalysis.page1.motivationOther.setValue(test.page1.motivationOther)
     }
     await san.offenceAnalysis.page1.reason.setValue(test.page1.reason)
-    if (test.page1.offenceElements.includes('victimTargeted')) {
+    if (test.page1.offenceElements?.includes('victimTargeted')) {
         await san.offenceAnalysis.page1.victimTargetedDetails.setValue('Some details')
     }
     await san.offenceAnalysis.page1.victimType.setValue(['other'])
@@ -235,7 +235,7 @@ async function checkAnswers(assessmentPk: number, test: TestCase, assessment: As
 
 function mapping1_30(test: TestCase): string {
 
-    return test.page1.offenceElements.includes('sexualElement') || test.page1.motivations.includes('sexual') ? 'YES' : null
+    return test.page1.offenceElements?.includes('sexualElement') || test.page1.motivations?.includes('sexual') ? 'YES' : null
 }
 
 function mapping2_1(test: TestCase): string {
@@ -245,7 +245,7 @@ function mapping2_1(test: TestCase): string {
 
 function mapping2_2(test: TestCase, element: OffenceElements): string {
 
-    if (test.page1.offenceElements.includes(element)) {
+    if (test.page1.offenceElements?.includes(element)) {
         return 'YES'
     }
     return 'NO'
@@ -259,13 +259,13 @@ function mapping2_2t(test: TestCase): string {
 function mapping2_3(test: TestCase): string {
 
     let result = ''
-    if (test.page1.offenceElements.includes('victimTargeted')) {
+    if (test.page1.offenceElements?.includes('victimTargeted')) {
         result = 'DIRECTCONT,'
     }
-    if (test.page1.motivations.includes('hatred')) {
+    if (test.page1.motivations?.includes('hatred')) {
         result = `${result}HATE,`
     }
-    if (test.page1.offenceElements.includes('stalking')) {
+    if (test.page1.offenceElements?.includes('stalking')) {
         result = `${result}STALKING,`
     }
     return result == '' ? null : result
@@ -307,7 +307,7 @@ function mapping2_7_1(test: TestCase): string {
 
 function mapping2_7_2(test: TestCase): string {
 
-    return test.page1.motivations.includes('pressure') ? 'YES' : 'NO'
+    return test.page1.motivations?.includes('pressure') ? 'YES' : 'NO'
 }
 
 function mapping2_7_3(test: TestCase): string {
@@ -327,7 +327,7 @@ function mapping2_8(test: TestCase): string {
 
 function mapping2_9(test: TestCase, motivation: Motivations): string {
 
-    if (test.page1.motivations.includes(motivation)) {
+    if (test.page1.motivations?.includes(motivation)) {
         return 'YES'
     }
     return 'NO'

@@ -131,7 +131,7 @@ export class Utils {
     /** 
      * Returns a string with x characters.  The string includes some spaces and carriage returns, and a counter at regular intervals.
      */
-    oasysString(length: number): string {
+    oasysString(length: number, sanMode = false): string {
 
         let result = ''
         let i = 0
@@ -145,7 +145,7 @@ export class Utils {
             let counter = i.toString()
             result += `${letters.substring(0, 10 - counter.length)}${counter}`
 
-            if (lineLength == 400) {
+            if (!sanMode && lineLength == 400) {
                 result += '\n'  // newline counts 2 characters
                 i += 2
                 lineLength = 0

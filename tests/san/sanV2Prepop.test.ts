@@ -125,7 +125,7 @@ async function scenario(test: TestCase, previousTest: TestCase, offender1: Offen
     await oasys.clickButton('Close', true)
     await assessment.lockIncomplete()
 
-    // // Create SAN, check API
+    // Create SAN, check API
     const pk2 = await assessment.createProb({ purposeOfAssessment: 'Review', includeSanSections: 'Yes' })
     await san.queries.checkSanCreateAssessmentCall({
         pk: pk2, previousSanPk: null, previousSpPk: pk1, expectedUser: user.admin,
@@ -134,7 +134,7 @@ async function scenario(test: TestCase, previousTest: TestCase, offender1: Offen
 
     // Open SAN and check value
     await san.gotoSan()
-    // const errors = await checkValues(test, san)
+    const errors = await checkValues(test, san)
 
     // Return to OASys, delete SAN assessment
     await san.returnToOASys()
@@ -145,7 +145,7 @@ async function scenario(test: TestCase, previousTest: TestCase, offender1: Offen
     await assessment.openLatest()
     await assessment.rollBack()
 
-    return []//errors
+    return errors
 }
 
 async function setValue(test: TestCase, question: Question, value: string, sections: Sections) {
@@ -224,7 +224,7 @@ async function setValue(test: TestCase, question: Question, value: string, secti
                 await sections.section4.goto(true)
                 currentSection = 4
             }
-            await sections.section4.o4_4.setValue(oasysAnswerLookup[value as Q012M])
+            await sections.section4.o4_3.setValue(oasysAnswerLookup[value as Q012M])
             break
         case 'o4_8':
             if (currentSection != 4) {
@@ -407,14 +407,18 @@ async function checkValues(test: TestCase, san: San): Promise<string[]> {
     // Accommodation - 3.4
     await san.accommodation.somewhereToLive.setValue('yes')
     await san.accommodation.saveAndContinue()
+    await san.accommodation.accommodationSettled.setValue('yes')
+    await san.accommodation.saveAndContinue()
     await san.accommodation.locationSuitable.setValue('yes')
     await san.accommodation.saveAndContinue()
-    const accommodationSuitable = await san.accommodation.accommodationSuitable.getValue()
+    const accommodationSuitable = await san.accommodation.accommodationSuitableCommunity.getValue()  // TODO handle custody mode
     checkValue('accommodationSuitable', sanAccommodationSuitable(test), accommodationSuitable, errors)
 
     // Employment and education - 4.3, 4.9
     await san.employment.goto()
-    await san.employment.page1.employmentStatus.setValue('employed')
+    await san.employment.page1.employmentStatus.setValue('unemployed')
+    await san.employment.saveAndContinue()
+    await san.employment.page2.unemployedEverHadAJob.setValue('yes')
     await san.employment.saveAndContinue()
     const employmentHistory = await san.employment.page3.employmentHistory.getValue()
     const anyQual = await san.employment.page3.anyQual.getValue()
@@ -499,8 +503,10 @@ async function checkValues(test: TestCase, san: San): Promise<string[]> {
     checkValue('supportCriminalBehaviour', sanSupportCriminalBehaviour(test), supportCriminalBehaviour, errors)
     await san.thinking.page1.populateMinimal()
     await san.thinking.saveAndContinue()
+    await san.thinking.page2.wantChanges.setValue('madeChanges')
+    await san.thinking.saveAndContinue()
 
-    const riskOfSexualHarm = await san.thinking.page2.riskOfSexualHarm.getValue()
+    const riskOfSexualHarm = await san.thinking.page3.riskOfSexualHarm.getValue()
     checkValue('riskOfSexualHarm', sanRiskOfSexualHarm(test), riskOfSexualHarm, errors)
 
     // Offence analysis - 1.30, 2.1, 2.6, 2.7, 2.7.1, 2.8, 2.11, 2.12, 2.99
@@ -827,7 +833,7 @@ function sanSupportCriminalBehaviour(test: TestCase): SanYesSometimesNo {
 
 function sanRiskOfSexualHarm(test: TestCase): SanYesNo {
 
-    return test.o1_30?.toLowerCase() as SanYesNo
+    return test.o1_30 == 'YES' ? 'yes' : null
 }
 
 function sanOffenceDescription(test: TestCase): string {

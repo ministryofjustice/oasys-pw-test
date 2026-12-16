@@ -8,7 +8,7 @@ test('Example test - create a prison offender and a SAN 3.2 assessment', async (
     const offender1 = await offender.createPrisFromStandardOffender()
     await assessment.createPris({ purposeOfAssessment: 'Start custody', assessmentLayer: 'Full (Layer 3)', includeSanSections: 'Yes' })
 
-    await assessment.populateMinimal({ layer: 'Layer 3V2' })
+    await assessment.populateMinimal({ layer: 'Layer 3V2', provider: 'pris' })
 
     await signing.signAndLock()
 

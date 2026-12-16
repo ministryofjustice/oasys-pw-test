@@ -9,7 +9,7 @@ export class Page2 extends BaseSanEditPage {
     psychTreatment = new Element.Radiogroup<SanYesNoUnknown>(this.page, '#health_wellbeing_psychiatric_treatment', sanYesNoUnknownOptions)
     learningDifficulties = new Element.Radiogroup<SanSignificantSomeNoUnknown>(this.page, '#health_wellbeing_learning_difficulties',sanSignificantSomeNoUnknownOptions )
     coping = new Element.Radiogroup<SanYesSomeNo>(this.page, '#health_wellbeing_coping_day_to_day_life', sanYesSomeNoOptions)
-    gambling = new Element.CheckboxGroup<Gambling>(this.page, '#health_wellbeing_gambling', ['own', 'someoneElse', '-', 'no', 'unknown'])
+    gambling = new Element.CheckboxGroup<Gambling>(this.page, '#health_wellbeing_gambling', ['own', 'someoneElse', 'no', 'unknown'])
     attitude = new Element.Radiogroup<SanPositiveMixedNegative>(this.page, '#health_wellbeing_attitude_towards_self', sanPositiveMixedNegativeOptions)
     selfHarmed = new Element.Radiogroup<SanYesNo>(this.page, '#health_wellbeing_self_harmed', sanYesNoOptions)
     selfHarmedDetails = new Element.Textbox(this.page, '#health_wellbeing_self_harmed_yes_details')

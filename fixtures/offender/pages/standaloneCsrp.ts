@@ -174,10 +174,10 @@ export class StandaloneCsrp extends OasysPage {
     qPrevious = new Element.Checkbox(this.page, '#itm_KETAMINE_PREV_USE_NO')
     qPreviouslyInjected = new Element.Checkbox(this.page, '#itm_KETAMINE_PREV_INJ_NO')
     /** R Mephedrone */
-    rCurrent = new Element.Select(this.page, '#itm_8_2_17_1')
-    rCurrentlyInjected = new Element.Checkbox(this.page, '#itm_8_2_17_2_YES')
-    rPrevious = new Element.Checkbox(this.page, '#itm_8_2_17_3_YES')
-    rPreviouslyInjected = new Element.Checkbox(this.page, '#itm_8_2_17_4_YES')
+    rCurrent = new Element.Select(this.page, '#itm_MEPHEDRONE_CURR_USE')
+    rCurrentlyInjected = new Element.Checkbox(this.page, '#itm_MEPHEDRONE_CURR_INJ_NO')
+    rPrevious = new Element.Checkbox(this.page, '#itm_MEPHEDRONE_PREV_USE_NO')
+    rPreviouslyInjected = new Element.Checkbox(this.page, '#itm_MEPHEDRONE_PREV_INJ_NO')
     /** N Other */
     nCurrent = new Element.Select<DrugsUsage>(this.page, '#itm_OTHER_CURR_USE')
     nCurrentlyInjected = new Element.Checkbox(this.page, '#itm_OTHER_CURR_INJ_NO')

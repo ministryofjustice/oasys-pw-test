@@ -81,6 +81,7 @@ for (const mode of ['community']) {//, 'custody']) {
 
         // Complete everything needed for PA
         await san.gotoSan('alcohol', true)
+        await san.alcohol.backToStart()
         await san.alcohol.page2.populateMinimal()
         await san.alcohol.saveAndContinue()
         await san.alcohol.page3.anythingHelped.setValue('no')
